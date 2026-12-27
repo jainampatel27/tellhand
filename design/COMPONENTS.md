@@ -9,7 +9,7 @@ Every component needs a hover, pressed, focused and disabled state, and works wi
 | [Bar](#bar) | [Setup window](#setup-window) | [Button](#button) | [Marks](#marks) |
 | [Sheet](#sheet) | [Sky](#sky) | [Text link](#text-link) | [Cursor](#cursor) |
 | [Voice shape](#voice-shape) | [Progress rail](#progress-rail) | [Status circle](#status-circle) | [Highlight ring](#highlight-ring) |
-| [Approval](#approval) | [AI choice](#ai-choice) | [Row](#row) | |
+| [Approval](#approval) | [AI choice](#ai-choice) | [Row](#row) | [Big words](#big-words) |
 | [Notice](#notice) | [Microphone button](#microphone-button) | [Switch](#switch) | |
 | [Reply](#reply) | [Card](#card) | [Segmented control](#segmented-control) | |
 | [Settings page](#settings-page) | [Key or address field](#key-or-address-field) | [Choice list](#choice-list) | |
@@ -79,23 +79,23 @@ A row of bars that rise with the voice. It proves the microphone works, so it mu
 
 ## Approval
 
-`.pic` is its picture · see `ask-send`, `ask-click`, `ask-pay`
+`.asks`, and `.pic` is its picture · see `ask-send`, `ask-click`, `ask-pay`
 
-A sheet that asks one question.
+One question, as large words in the middle of the screen. It has no panel, and the same dark edge as [Big words](#big-words). Smaller words also get a dark glow, because people have to read them before they answer.
 
-1. **The question**, `heading`. It names the action and what it touches: “Send this to Sam?”, “Pay $95.00?”
-2. **Exactly what**, `label` in `text-2`. The real words, amount or place. Never a summary by the AI of its own plan.
+1. **The question**, `big`. It names the action and what it touches: “Send this to Sam?”, “Pay $95.00?”
+2. **Exactly what**, `title`. The real words, amount or place. Never a summary by the AI of its own plan.
 3. **A picture**, 104 high, when Tellhand will click something whose name might mislead. It’s a crop of the real screen with the target ringed.
-4. **Two buttons**, equal width. The way out is on the left and says what it does: “Don’t send”. **Allow** is on the right.
+4. **The answers**, underlined words in `title`: **Stop**, then the way out, which says what it does: “Don’t send”, then **Allow** on the right. A faint patch behind each one catches clicks between its letters.
 5. **What to say**, when voice is on: “Say ‘Allow’ or ‘Don’t send’”. Paying and deleting say “Click Allow to pay. Voice can’t approve this.”
 
 **Behavior.** Focus starts on the way out, so a stray Return can’t approve anything. The buttons ignore clicks for the first 400 ms. Escape and 24 seconds of silence mean no. If what’s on the screen changes while it’s open, the question closes and Tellhand looks again.
 
-**Security.** Text from a page or from the AI is shown as plain text, with line breaks and hidden characters made visible. It can’t change the question, the buttons or the size of the sheet. Long text scrolls, and Allow stays off until its end has been reached.
+**Security.** Text from a page or from the AI is shown as plain text, with line breaks and hidden characters made visible. It can’t change the question or the answers. Long text scrolls, and Allow stays off until its end has been reached.
 
 **Accessibility.** `alertdialog`, labelled by the question and described by the details.
 
-**In the app.** `app/controls/review.html`, `review.js` and `question.js`. It’s a separate window that covers the bar, so nothing in the bar can answer. It never takes the keyboard from the app you’re using. Running a command and a shortcut Tellhand doesn’t know need a hand too, like paying and deleting.
+**In the app.** `app/controls/review.html`, `review.js` and `question.js`. It’s a separate window, so nothing in the bar can answer. It never takes the keyboard from the app you’re using. Running a command and a shortcut Tellhand doesn’t know need a hand too, like paying and deleting.
 
 ## Notice
 
@@ -294,6 +294,16 @@ Drawn over other apps, so they need to stand out on any background: `accent` wit
 They appear in 500 ms, take no clicks and are left out of Tellhand’s own screenshots. Labels stay on one line up to 280 wide, then wrap.
 
 **In the app.** `app/overlay.html`, `app/overlay.js`, `app/label.css`, `app/controls/numbers.js`.
+
+## Big words
+
+`.big` · see `big-reply`, `big-long`
+
+The AI’s answer in `big` type, centered two thirds down the screen. White with a 7 px dark edge and a soft shadow, and no panel. Words fade in 70 ms apart, and ones that are already there don’t move. They stay 2 to 8 seconds, depending on length, then fade in `move`.
+
+They take no clicks, are left out of Tellhand’s own screenshots and are hidden from screen readers, because the bar announces the same thing. Only the AI’s own answer is shown this way. What the person said, built-in commands and problems stay in the bar. An [approval](#approval) looks the same but waits for an answer.
+
+**In the app.** `app/big.js`, `app/words.html`, `app/words.js`, `app/words.css`.
 
 ## Cursor
 

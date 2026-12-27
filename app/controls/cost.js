@@ -322,6 +322,11 @@ const editing =
 const commands =
   /^(?:primary|ctrl|alt|shift)(?:\+(?:primary|ctrl|alt|shift))?\+(?:tab|left|right|up|down|home|end|pageup|pagedown|[a-z0-9,./=[\]-])$/i;
 
+// On Windows, these only place windows, change the sound or show a menu.
+// Nothing gets closed, changed or sent. Closing a window isn't here, so it asks.
+const arranging =
+  /^(?:meta\+(?:left|right|up|down|d|tab)|ctrl\+escape|fullscreen|volumeup|volumedown|volumemute|playpause|nexttrack|previoustrack|minimizewindow|maximizewindow|restorewindow)$/;
+
 // Return and Space press whatever is focused, so they need to know where.
 function submits(step, app) {
   if (!app) return "unknown";
@@ -343,6 +348,9 @@ function key(step, app, platform) {
       return null;
     return "delete";
   }
+  if (platform === "win32" && arranging.test(chord)) return null;
+  if (platform === "darwin" && /^volume(?:up|down|mute)$/.test(chord))
+    return null;
   if (!commands.test(chord)) return editing.test(chord) ? null : "unknown";
   // Match the held keys, without changing the chord shown or sent. Keep
   // unfamiliar combinations above on the stricter "unknown" review path.

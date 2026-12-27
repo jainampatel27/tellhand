@@ -1,45 +1,64 @@
+/* The question is only words over the screen, like an answer. A dark edge keeps
+   them clear on any window. */
 main {
-  border-radius: var(--radius-sheet);
+  box-sizing: border-box;
+  color: var(--color-primary);
   overflow: hidden;
-  width: 352px;
-}
-header {
-  align-items: center;
-  display: flex;
-  gap: 9px;
-  height: 42px;
-  padding: 0 6px 0 7px;
-}
-header img {
-  border-radius: var(--radius-small);
-  height: 28px;
-  width: 28px;
-}
-#waiting {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 24px;
+  paint-order: stroke fill;
+  text-align: center;
+  text-shadow:
+    0 2px 4px var(--color-shadow),
+    0 6px 28px var(--color-shadow);
+  -webkit-text-stroke: 5px var(--color-on-light);
 }
 #wave {
-  height: 26px;
-  width: 56px;
+  display: none;
 }
-section {
-  padding: 4px 16px 16px;
+#title {
+  font-size: var(--size-big);
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-text-stroke-width: 7px;
+}
+/* The exact words must be readable over anything, so they get a dark glow. */
+#details,
+#answers button,
+#how {
+  text-shadow:
+    0 0 3px var(--color-on-light),
+    0 0 8px var(--color-on-light),
+    0 0 8px var(--color-on-light),
+    0 0 14px var(--color-on-light),
+    0 0 14px var(--color-on-light),
+    0 0 22px var(--color-on-light),
+    0 0 22px var(--color-on-light);
+  -webkit-text-stroke-width: 3px;
 }
 #details {
-  max-height: 160px;
+  font-size: var(--size-title);
+  line-height: 1.35;
+  margin: 8px 0 12px;
+  max-height: 184px;
   overflow: auto;
+  overflow-wrap: anywhere;
+  /* Room for the glow, which scrolling would cut off. */
+  padding: 4px 24px 8px;
+  text-wrap: pretty;
   white-space: pre-wrap;
 }
 #picture {
   background: var(--color-well);
   border-radius: var(--radius-tile);
   height: 104px;
-  margin-bottom: 14px;
+  margin: 12px auto 16px;
   overflow: hidden;
   position: relative;
+  width: 320px;
 }
 #preview {
   display: block;
@@ -59,10 +78,43 @@ section {
   transform: translate(-50%, -50%);
   width: 40px;
 }
+#answers {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+/* Words you can click. The faint patch catches clicks between the letters, which
+   would otherwise reach the app behind. */
+#answers button {
+  background: var(--color-fill);
+  border: 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font: inherit;
+  font-size: var(--size-title);
+  font-weight: 640;
+  min-height: 48px;
+  paint-order: inherit;
+  padding: 4px 20px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+#answers button:hover {
+  background: var(--color-fill-hover);
+}
+#answers button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+#answers button:disabled {
+  color: var(--color-key-side);
+  text-decoration: none;
+}
 #how {
-  color: var(--color-text-2);
-  font-size: var(--size-caption);
-  padding-top: 12px;
+  font-size: var(--size-heading);
+  margin: 0;
+  padding-top: 16px;
 }
 #how:empty {
   display: none;

@@ -28,6 +28,9 @@ const macKeys = {
   enter: "Return",
   backspace: "Delete",
   delete: "Forward Delete",
+  volumeup: "Volume Up",
+  volumedown: "Volume Down",
+  volumemute: "Mute",
   pageup: "Page Up",
   pagedown: "Page Down",
 };
@@ -37,6 +40,17 @@ const otherKeys = {
   enter: "Enter",
   pageup: "Page Up",
   pagedown: "Page Down",
+  volumeup: "Volume Up",
+  volumedown: "Volume Down",
+  volumemute: "Mute",
+  playpause: "Play/Pause",
+  nexttrack: "Next Track",
+  previoustrack: "Previous Track",
+  fullscreen: "F11",
+  minimizewindow: "Minimize",
+  maximizewindow: "Maximize",
+  restorewindow: "Restore",
+  closewindow: "Close Window",
 };
 function keyNames(chord, platform = process.platform) {
   const mac = platform === "darwin";

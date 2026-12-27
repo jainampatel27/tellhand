@@ -36,6 +36,7 @@ const generic = new Set([
   ...folders,
   ...["calendar", "mail", "notes", "files", "settings", "music", "camera"],
   ...["messages", "photos", "maps", "reminders", "terminal"],
+  ...["clock", "weather", "x"],
 ]);
 // Names models often use for the same programs.
 const aliases = {
@@ -51,6 +52,21 @@ const aliases = {
   "microsoft teams": "teams",
   "microsoft powerpoint": "powerpoint",
   "microsoft outlook": "outlook",
+  "microsoft onenote": "onenote",
+  "microsoft paint": "paint",
+  "ms paint": "paint",
+  "mozilla firefox": "firefox",
+  "brave browser": "brave",
+  "windows terminal": "terminal",
+  "snip tool": "snipping tool",
+  store: "microsoft store",
+  "windows store": "microsoft store",
+  "alarms and clock": "clock",
+  "vlc player": "vlc",
+  "vlc media player": "vlc",
+  "windows settings": "settings",
+  twitter: "x",
+  stackoverflow: "stack overflow",
   "whats app": "whatsapp",
   "face time": "facetime",
   "chat gpt": "chatgpt",
@@ -78,11 +94,25 @@ function appName(text) {
 const openHint =
   "Use open only for listed app, site and folder names. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app. For another website, open browser, press primary+l, type its address and press enter.";
 const shortcutHint =
-  "Use press for one key or chord such as down, enter, primary+l or primary+c. Modifiers (primary for Cmd or Ctrl, ctrl, alt, shift, meta) cannot be pressed alone.";
+  "Use press for one key or chord such as down, enter, primary+l or primary+c. Modifiers (primary for Cmd or Ctrl, ctrl, alt, shift, meta) cannot be pressed alone." +
+  (process.platform === "win32"
+    ? " volumeup, volumedown, volumemute, playpause, nexttrack, previoustrack, fullscreen, minimizewindow, maximizewindow, restorewindow and closewindow work too, without modifiers."
+    : process.platform === "darwin"
+      ? " volumeup, volumedown and volumemute work too, without modifiers."
+      : "");
 
+// These change the sound or the window in front, and never go with a modifier.
+const named =
+  {
+    darwin: "volumeup|volumedown|volumemute|",
+    win32:
+      "volumeup|volumedown|volumemute|playpause|nexttrack|previoustrack|fullscreen|minimizewindow|maximizewindow|restorewindow|closewindow|",
+  }[process.platform] || "";
 // Every desktop driver accepts these chords.
 const chordPattern =
-  "(?:(?:primary|ctrl|alt|shift|meta)\\s*\\+\\s*){0,4}(?:[a-z0-9,./=[\\]-]|space|enter|tab|escape|backspace|delete|home|end|left|right|up|down|pageup|pagedown)";
+  "(?:" +
+  named +
+  "(?:(?:primary|ctrl|alt|shift|meta)\\s*\\+\\s*){0,4}(?:[a-z0-9,./=[\\]-]|space|enter|tab|escape|backspace|delete|home|end|left|right|up|down|pageup|pagedown))";
 const chordOnly = new RegExp("^" + chordPattern + "$", "i");
 // Models and people spell the same keys many ways. Map every alias onto a
 // canonical chord the drivers and chordPattern already accept.
@@ -169,6 +199,14 @@ function spoken(input) {
     .replace(/\s+/g, " ");
   return withoutCommandPrefix(text).replace(/,? please$/, "");
 }
+// A complete command can also start with “um” or “I want to”, or end with “now”.
+function plain(input) {
+  return withoutCommandPrefix(
+    spoken(input).replace(/^(?:(?:um+|uh+|er+|so),? )+/, ""),
+  )
+    .replace(/^(?:i want to|i want you to|i'd like to|i’d like to) /, "")
+    .replace(/(?<=\S) (?:right )?now$/, "");
+}
 function cleanTranscript(input, language) {
   const line = input.trim();
   // A literal period can be the key in an otherwise complete shortcut.
@@ -205,7 +243,7 @@ function local(input, language, platform = process.platform) {
     const arrow = /^按下?向([左右上下])[键鍵][。！.!]?$/.exec(input.trim());
     if (arrow) return { action: "press", text: arrows[arrow[1]] };
   }
-  const text = spoken(input);
+  const text = plain(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
     /^(open|launch|start|go to|switch to) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?(?: for me)?$/.exec(
@@ -622,6 +660,7 @@ module.exports = {
   chineseCommands,
   cleanTranscript,
   spoken,
+  plain,
   withoutCommandPrefix,
   local,
   navigation,

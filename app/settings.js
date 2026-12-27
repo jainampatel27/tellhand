@@ -425,6 +425,15 @@ const pages = {
           attempt((on) => set("autoListen", on)),
         ),
       hearing(),
+      prefs.canSpeak &&
+        toggles(
+          tr("Read answers aloud"),
+          tr("With a voice on {computer}. It works offline.", {
+            computer: here(),
+          }),
+          prefs.speakReplies,
+          attempt((on) => set("speakReplies", on)),
+        ),
     ];
   },
   language() {

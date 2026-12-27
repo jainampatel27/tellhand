@@ -2,13 +2,14 @@
 
 # Every screen
 
-111 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+113 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (16)
 - [Permissions](#permissions) (5)
 - [Practice](#practice) (5)
 - [The bar](#the-bar) (11)
+- [Big words](#big-words) (2)
 - [Asking first](#asking-first) (8)
 - [On screen marks](#on-screen-marks) (4)
 - [Settings](#settings) (21)
@@ -296,6 +297,20 @@
 `bar-missed` · No error, just another go.
 
 [Open it](prototype.html#bar-missed)
+
+## Big words
+
+### Short answer
+
+`big-reply` · Only words over the screen. They fade by themselves, and clicks go straight through.
+
+[Open it](prototype.html#big-reply)
+
+### Long answer
+
+`big-long` · Only the first sentence is big. The rest stays in the bar to scroll and copy.
+
+[Open it](prototype.html#big-long)
 
 ## Asking first
 

@@ -26,7 +26,7 @@ ipcRenderer.once("proposal", async (_, data) => {
   get("details").hidden = !data.details;
   get("cancel").textContent = data.no;
   get("allow").textContent = data.yes;
-  get("stop").setAttribute("aria-label", data.stop);
+  get("stop").textContent = data.stop;
   get("wave").hidden = !data.spoken;
   if (data.picture) {
     const image = get("preview");

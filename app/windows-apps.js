@@ -8,6 +8,7 @@ const office = (exe) => [
   "Microsoft Office/Office16/" + exe,
 ];
 const chrome = "Google/Chrome/Application/chrome.exe";
+const brave = "BraveSoftware/Brave-Browser/Application/brave.exe";
 const apps = {
   chrome: { label: "Google Chrome", paths: [chrome], user: chrome },
   edge: {
@@ -16,6 +17,55 @@ const apps = {
   },
   word: { label: "Word", paths: office("WINWORD.EXE") },
   excel: { label: "Excel", paths: office("EXCEL.EXE") },
+  powerpoint: { label: "PowerPoint", paths: office("POWERPNT.EXE") },
+  onenote: { label: "OneNote", paths: office("ONENOTE.EXE") },
+  // The classic one if it's there, otherwise the one that comes with Windows.
+  outlook: {
+    label: "Outlook",
+    paths: office("OUTLOOK.EXE"),
+    id: "Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows",
+  },
+  firefox: { label: "Firefox", paths: ["Mozilla Firefox/firefox.exe"] },
+  brave: { label: "Brave", paths: [brave], user: brave },
+  zoom: { label: "Zoom", paths: ["Zoom/bin/Zoom.exe"] },
+  vlc: { label: "VLC", paths: ["VideoLAN/VLC/vlc.exe"] },
+  steam: { label: "Steam", paths: ["Steam/steam.exe"] },
+  notion: { label: "Notion", paths: [], user: "Programs/Notion/Notion.exe" },
+  figma: { label: "Figma", paths: [], user: "Figma/Figma.exe" },
+  cursor: { label: "Cursor", paths: [], user: "Programs/cursor/Cursor.exe" },
+  paint: { label: "Paint", id: "Microsoft.Paint_8wekyb3d8bbwe!App" },
+  photos: { label: "Photos", id: "Microsoft.Windows.Photos_8wekyb3d8bbwe!App" },
+  terminal: {
+    label: "Terminal",
+    id: "Microsoft.WindowsTerminal_8wekyb3d8bbwe!App",
+  },
+  "snipping tool": {
+    label: "Snipping Tool",
+    id: "Microsoft.ScreenSketch_8wekyb3d8bbwe!App",
+  },
+  "microsoft store": {
+    label: "Microsoft Store",
+    id: "Microsoft.WindowsStore_8wekyb3d8bbwe!App",
+  },
+  clock: { label: "Clock", id: "Microsoft.WindowsAlarms_8wekyb3d8bbwe!App" },
+  weather: { label: "Weather", id: "Microsoft.BingWeather_8wekyb3d8bbwe!App" },
+  "sticky notes": {
+    label: "Sticky Notes",
+    id: "Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App",
+  },
+  "sound recorder": {
+    label: "Sound Recorder",
+    id: "Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe!App",
+  },
+  "media player": {
+    label: "Media Player",
+    id: "Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic",
+  },
+  // Explorer starts these, as a double-click would. Task Manager needs that to
+  // get the rights it asks for.
+  "task manager": { label: "Task Manager", system: "Taskmgr.exe" },
+  "control panel": { label: "Control Panel", system: "control.exe" },
+  "recycle bin": { label: "Recycle Bin", place: "shell:RecycleBinFolder" },
   vscode: {
     label: "VS Code",
     paths: ["Microsoft VS Code/Code.exe"],
@@ -71,24 +121,38 @@ async function openWindowsApp(
     if (/^[a-z]:[\\/]/i.test(root) && !root.split(/[\\/]/).includes(".."))
       candidates.push(path.join(root, relative));
   };
+  for (const root of new Set([
+    env.ProgramFiles,
+    env.ProgramW6432,
+    env["ProgramFiles(x86)"],
+  ]))
+    for (const relative of app.paths ?? []) add(root, relative);
+  if (app.user) add(env.LOCALAPPDATA, app.user);
+  let file = candidates.find(exists);
   const args = [];
-  if (app.id) {
-    try {
-      if (installed(app.id.split("!")[0])) add(env.SystemRoot, "explorer.exe");
-    } catch {
-      throw Error("Could not check whether " + app.label + " is installed.");
+  // Explorer hands these over. It isn't the app that should get input.
+  const handed = !file && !!(app.id || app.system || app.place);
+  if (handed) {
+    candidates.length = 0;
+    if (app.id) {
+      try {
+        if (installed(app.id.split("!")[0]))
+          add(env.SystemRoot, "explorer.exe");
+      } catch {
+        throw Error("Could not check whether " + app.label + " is installed.");
+      }
+      args.push("shell:AppsFolder\\" + app.id);
+    } else {
+      add(env.SystemRoot, "explorer.exe");
+      if (app.system) {
+        add(env.SystemRoot, "System32/" + app.system);
+        const program = candidates.pop();
+        if (!program || !exists(program)) candidates.length = 0;
+        args.push(program);
+      } else args.push(app.place);
     }
-    args.push("shell:AppsFolder\\" + app.id);
-  } else {
-    for (const root of new Set([
-      env.ProgramFiles,
-      env.ProgramW6432,
-      env["ProgramFiles(x86)"],
-    ]))
-      for (const relative of app.paths) add(root, relative);
-    if (app.user) add(env.LOCALAPPDATA, app.user);
+    file = candidates.find(exists);
   }
-  const file = candidates.find(exists);
   if (!file)
     throw Error(
       app.label + " was not found in a standard Windows installation.",
@@ -101,8 +165,7 @@ async function openWindowsApp(
     });
     await once(child, "spawn");
     child.unref();
-    // Store apps use Explorer to launch. It isn't the app that should get input.
-    if (!app.id) return path.basename(file);
+    if (!handed) return path.basename(file);
   } catch {
     // A spawn error can contain the user's full installation path.
     throw Error("Could not open " + app.label + ".");

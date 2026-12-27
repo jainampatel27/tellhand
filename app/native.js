@@ -12,6 +12,7 @@ const {
 } = require("./input-guard");
 const { normalizeShortcut } = require("./commands");
 const { macKeys } = require("./mac-keys");
+const { macSound, sounds } = require("./mac-sound");
 const mac = process.platform === "darwin";
 const keys = {
   enter: [36, 13],
@@ -48,6 +49,25 @@ const keys = {
 [29, 18, 19, 20, 21, 23, 22, 26, 28, 25].forEach(
   (code, i) => (keys[i] = [code, 48 + i]),
 );
+
+if (!mac) {
+  Object.assign(keys, {
+    fullscreen: [null, 122],
+    volumemute: [null, 173],
+    volumedown: [null, 174],
+    volumeup: [null, 175],
+    nexttrack: [null, 176],
+    previoustrack: [null, 177],
+    playpause: [null, 179],
+  });
+}
+// What the buttons of a window's title bar ask it to do.
+const arrange = {
+  minimizewindow: 0xf020,
+  maximizewindow: 0xf030,
+  restorewindow: 0xf120,
+  closewindow: 0xf060,
+};
 
 function quartz() {
   const lib = ffi.load(
@@ -276,11 +296,17 @@ function windows() {
   // Page Up through the arrows and Delete share scan codes with the keypad.
   // Without the extended flag, Num Lock makes Windows release Shift around them.
   // The Windows key has only an extended code.
-  const extended = new Set([33, 34, 35, 36, 37, 38, 39, 40, 46, 91]);
+  const extended = new Set([
+    ...[33, 34, 35, 36, 37, 38, 39, 40, 46, 91],
+    ...[173, 174, 175, 176, 177, 179],
+  ]);
   // Web apps, games and remote desktops tell keys apart by their scan code. It
   // depends on the keyboard of the window that gets the key.
   const scan = (code) =>
     scanCode(code, 0, layout(owner(active(), null))) & 0xff;
+  const post = lib.func(
+    "bool PostMessageW(void *, uint32_t, uintptr_t, intptr_t)",
+  );
   function key(code, down, unicode = false) {
     // A key that is down has to come up again, whatever is in front by then.
     if (down) mayUse(active());
@@ -297,6 +323,19 @@ function windows() {
   return {
     active,
     focus,
+    arrange(command) {
+      const window = active();
+      mayUse(window);
+      // Closing the desktop would offer to shut down the computer. Neither it nor
+      // the taskbar is a window to arrange. 0x112 is WM_SYSCOMMAND.
+      if (
+        !window ||
+        !standing(window) ||
+        /^(?:Progman|WorkerW|Shell_.*TrayWnd)$/.test(className(window)) ||
+        !post(window, 0x112, command, 0)
+      )
+        throw Error(blocked);
+    },
     // The taskbar has the keyboard for a moment while it moves between apps.
     // The icons that don't fit on it open in a window of their own.
     passing: (window) =>
@@ -508,6 +547,15 @@ function windows() {
 const driver = mac ? quartz() : windows();
 driver.press = (value) => {
   const chord = normalizeShortcut(value).split("+");
+  if (mac && chord.length === 1 && sounds.includes(chord[0]))
+    return macSound(chord[0]);
+  if (!mac && chord.length === 1 && Object.hasOwn(arrange, chord[0]))
+    return driver.arrange(arrange[chord[0]]);
+  // One press of a volume key is only 2%, which is hard to hear.
+  const times = /^volume(?:up|down)$/.test(chord[0]) ? 5 : 1;
+  for (let i = 0; i < times; i++) press([...chord]);
+};
+function press(chord) {
   const modifiers = {
     primary: 1 << 20,
     meta: 1 << 20,
@@ -551,5 +599,5 @@ driver.press = (value) => {
     }
   }
   if (releaseError) throw releaseError;
-};
+}
 module.exports = driver;

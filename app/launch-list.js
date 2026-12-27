@@ -42,12 +42,44 @@ const sites = {
   instagram: { url: "https://www.instagram.com/", label: "Instagram" },
   facebook: { url: "https://www.facebook.com/", label: "Facebook" },
   reddit: { url: "https://www.reddit.com/", label: "Reddit" },
+  "google calendar": {
+    url: "https://calendar.google.com/",
+    label: "Google Calendar",
+  },
+  "google sheets": {
+    url: "https://sheets.google.com/",
+    label: "Google Sheets",
+  },
+  "google slides": {
+    url: "https://slides.google.com/",
+    label: "Google Slides",
+  },
+  "google photos": {
+    url: "https://photos.google.com/",
+    label: "Google Photos",
+  },
+  "google translate": {
+    url: "https://translate.google.com/",
+    label: "Google Translate",
+  },
+  chatgpt: { url: "https://chatgpt.com/", label: "ChatGPT" },
+  claude: { url: "https://claude.ai/", label: "Claude" },
+  "whatsapp web": { url: "https://web.whatsapp.com/", label: "WhatsApp Web" },
+  wikipedia: { url: "https://www.wikipedia.org/", label: "Wikipedia" },
+  "stack overflow": {
+    url: "https://stackoverflow.com/",
+    label: "Stack Overflow",
+  },
+  x: { url: "https://x.com/", label: "X" },
+  pinterest: { url: "https://www.pinterest.com/", label: "Pinterest" },
+  twitch: { url: "https://www.twitch.tv/", label: "Twitch" },
   netflix: { url: "https://www.netflix.com/", label: "Netflix" },
 };
 // What the bar calls it.
-function label(name, platform = process.platform) {
+function label(name) {
+  // An app has the same name on every system.
   const item =
-    (platform === "darwin" && Object.hasOwn(macApps, name) && macApps[name]) ||
+    (Object.hasOwn(macApps, name) && macApps[name]) ||
     (Object.hasOwn(sites, name) && sites[name]);
   return item
     ? (item.label ?? item.app)
@@ -63,9 +95,7 @@ async function openMacApp(name, run, visit) {
   } catch {
     if (url) return void (await visit(url));
     // The error of the system can contain a private path.
-    throw Error(
-      "Could not open " + label(name, "darwin") + ". Is it installed?",
-    );
+    throw Error("Could not open " + label(name) + ". Is it installed?");
   }
   return app + ".app";
 }

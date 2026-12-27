@@ -31,7 +31,7 @@ Cite these by number in reviews.
 6. **Stop is always one step away** while Tellhand is listening, working, recording or waiting. It’s a white circle in the same place every time.
 7. **Say where things go.** When a voice, screen, key or message leaves the computer, name who receives it on the same screen.
 8. **Whole rows are buttons.** If a row has a switch or a “Turn on”, clicking anywhere on it works, including the circle.
-9. **Small until needed.** The bar is 240 by 42. It grows only to show something, and shrinks back.
+9. **Small until needed.** The bar is 240 by 42. It grows only to show something, and shrinks back. [Big words](design/COMPONENTS.md#big-words) are the one exception: they’re large, but have no panel and go away by themselves.
 10. **No raw values.** Colors, text sizes and corners come from the tokens. If none fits, change the tokens in their own commit and say why.
 11. **Nothing smaller than 13 px,** nothing below 4.5:1 contrast for words, and no meaning carried by color alone.
 12. **Feel native.** Use each system’s words, corner shapes, menus and keys. Never draw a fake system dialog in the real app.
@@ -87,6 +87,7 @@ Use the system font: San Francisco on a Mac, Segoe UI on Windows, the desktop’
 
 | Token | Size | Weight | Used for |
 | --- | --- | --- | --- |
+| `big` | 48 | 640 | The AI’s answers, and questions, over the screen |
 | `display` | 36 | 640 | One heading per setup screen |
 | `title` | 26 | 640 | Practice, the recommended choice |
 | `heading` | 17 | 630 | Headings in sheets and cards |
@@ -209,6 +210,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | The button says “Allow” | “Allow once” suggests there’s a hidden “always” |
 | Tellhand waits 24 seconds, then cancels | Nobody should come back to find something was sent |
 | Practice happens on the real desktop | Dark mode and tidying screenshots are useful, and easy to undo |
+| The AI’s answers and its questions are large words on the screen, without a panel | You can read them without looking for the bar. A dark edge keeps them clear on any window |
 | Graphite instead of night blue and mountains | A neutral surface suits any desktop, and leaves color free to mean something |
 | Tellhand never restarts by itself to update | It could be in the middle of something |
 | Updates are on for everyone, after one message that names GitHub | Most people never look for one, and a notification is easy to miss. Nobody should learn later that Tellhand contacted someone |
@@ -230,6 +232,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Your own server on the home network | Yes | – |
 | Tray, taskbar and Dock choice | Yes | Test on Windows |
 | Pointer, box, underline and numbers | Yes | – |
+| [Big words](design/COMPONENTS.md#big-words) | Mac and Windows 11 | Test on a Mac. On Linux and Windows 10 the bar shows answers |
 | [Cursor](design/COMPONENTS.md#cursor) and [highlight ring](design/COMPONENTS.md#highlight-ring) | No | The app uses the pointer mark for both |
 | The helper follows the System Settings window | No | It stays at the bottom of the screen |
 | Keys encrypted on the computer | Yes | – |

@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 // in its own process, so the platform override stays here.
 Object.defineProperty(process, "platform", { value: "win32" });
 const sent = [];
+const posted = [];
 const geometry = {
   GetSystemMetrics: (index) => [-2560, -720, 4480, 2160][index - 76],
   ClipCursor: () => 1,
@@ -31,7 +32,9 @@ const user32 = {
             sent.push(Buffer.from(input));
             return geometry.sent ?? count;
           }
-        : () => 1,
+        : signature.includes("PostMessageW")
+          ? (...args) => posted.push(args)
+          : () => 1,
 };
 const koffi = require.resolve("koffi");
 require.cache[koffi] = {
@@ -518,4 +521,50 @@ test("Windows marks navigation keys as extended so Shift survives Num Lock", () 
   driver.type("!%&'(");
   for (const { vk, flags } of events())
     assert.ok(vk === 0 && (flags === 4 || flags === 6));
+});
+
+test("volume keys move far enough to hear, and other sound keys go once", () => {
+  driver.press("volumeup");
+  assert.deepEqual(
+    events(),
+    Array.from({ length: 5 }, () => [
+      { vk: 175, flags: 1 },
+      { vk: 175, flags: 3 },
+    ]).flat(),
+  );
+  driver.press("volumemute");
+  assert.deepEqual(events(), [
+    { vk: 173, flags: 1 },
+    { vk: 173, flags: 3 },
+  ]);
+  assert.throws(() => driver.press("ctrl+closewindow"), /Unsupported shortcut/);
+});
+
+test("window actions reach the window in front, never the desktop or taskbar", (t) => {
+  let name = "Notepad";
+  t.mock.method(geometry, "IsWindowVisible", () => 1);
+  t.mock.method(geometry, "IsIconic", () => 0);
+  t.mock.method(geometry, "DwmGetWindowAttribute", () => 1);
+  t.mock.method(geometry, "GetClassNameW", (window, out) => {
+    out.write(name + "\0", "utf16le");
+    return name.length;
+  });
+  for (const [action, command] of [
+    ["minimizewindow", 0xf020],
+    ["maximizewindow", 0xf030],
+    ["restorewindow", 0xf120],
+    ["closewindow", 0xf060],
+  ]) {
+    driver.press(action);
+    assert.deepEqual(posted.splice(0), [[1, 0x112, command, 0]]);
+  }
+  for (name of [
+    "Progman",
+    "WorkerW",
+    "Shell_TrayWnd",
+    "Shell_SecondaryTrayWnd",
+  ])
+    assert.throws(() => driver.press("closewindow"), name);
+  assert.deepEqual(posted, []);
+  assert.deepEqual(events(), []);
 });

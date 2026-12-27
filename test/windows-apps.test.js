@@ -260,3 +260,61 @@ test(
     );
   },
 );
+
+test("Windows' own tools start through Explorer, from fixed places only", async () => {
+  const explorer = "C:\\Windows\\explorer.exe";
+  for (const [name, arg] of [
+    ["task manager", "C:\\Windows\\System32\\Taskmgr.exe"],
+    ["control panel", "C:\\Windows\\System32\\control.exe"],
+    ["recycle bin", "shell:RecycleBinFolder"],
+  ])
+    // Explorer isn't the app that should get input.
+    assert.equal(
+      await openWindowsApp(name, {
+        env,
+        exists: () => true,
+        run: launch(explorer, [arg]),
+      }),
+      undefined,
+    );
+  await assert.rejects(
+    openWindowsApp("task manager", {
+      env,
+      exists: (file) => file === explorer,
+      run: assert.fail,
+    }),
+    /Task Manager was not found/,
+  );
+});
+
+test("Outlook prefers the Office program and falls back to the packaged one", async () => {
+  const file =
+    "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE";
+  assert.equal(
+    await openWindowsApp("outlook", {
+      env,
+      exists: (candidate) => candidate === file,
+      installed: assert.fail,
+      run: launch(file),
+    }),
+    "OUTLOOK.EXE",
+  );
+  const explorer = "C:\\Windows\\explorer.exe";
+  await openWindowsApp("outlook", {
+    env,
+    exists: (candidate) => candidate === explorer,
+    installed: () => true,
+    run: launch(explorer, [
+      "shell:AppsFolder\\Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows",
+    ]),
+  });
+  await assert.rejects(
+    openWindowsApp("outlook", {
+      env,
+      exists: (candidate) => candidate === explorer,
+      installed: () => false,
+      run: assert.fail,
+    }),
+    /Outlook was not found/,
+  );
+});

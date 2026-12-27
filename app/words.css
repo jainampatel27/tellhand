@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  overflow: hidden;
+}
+/* No panel. A dark edge keeps white words clear on any window. */
+#words {
+  box-sizing: border-box;
+  color: var(--color-primary);
+  font-family: system-ui, sans-serif;
+  font-size: var(--size-big);
+  font-weight: 640;
+  left: 50%;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin: 0;
+  max-height: 60vh;
+  max-width: min(84vw, 1100px);
+  overflow-wrap: anywhere;
+  padding: 24px;
+  paint-order: stroke fill;
+  position: absolute;
+  text-align: center;
+  text-shadow:
+    0 2px 4px var(--color-shadow),
+    0 6px 28px var(--color-shadow);
+  text-wrap: balance;
+  top: 67%;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--motion-move) var(--ease-out);
+  width: max-content;
+  -webkit-text-stroke: 7px var(--color-on-light);
+}
+#words.gone {
+  opacity: 0;
+}
+#words span {
+  animation: word var(--motion-move) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #words,
+  #words span {
+    animation: none;
+    transition: none;
+  }
+}

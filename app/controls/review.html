@@ -12,41 +12,20 @@
     <title>Tellhand</title>
   </head>
   <body>
-    <main
-      class="surface"
-      role="alertdialog"
-      aria-labelledby="title"
-      aria-describedby="details"
-    >
-      <header>
-        <img alt="" src="../../assets/icon.svg" />
-        <span id="waiting"></span>
-        <canvas id="wave" hidden></canvas>
-        <button id="stop" class="rnd stop" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect
-              x="7"
-              y="7"
-              width="10"
-              height="10"
-              rx="2.5"
-              fill="currentColor"
-            />
-          </svg>
-        </button>
-      </header>
-      <section>
-        <h1 id="title" class="sh" dir="auto"></h1>
-        <p id="details" class="sp2" dir="auto" tabindex="0"></p>
-        <div id="picture" hidden>
-          <img id="preview" alt="" /><i id="ring" hidden></i>
-        </div>
-        <div class="two">
-          <button id="cancel" class="btn sec" type="button"></button>
-          <button id="allow" class="btn pri" type="button" disabled></button>
-        </div>
-        <p id="how"></p>
-      </section>
+    <main role="alertdialog" aria-labelledby="title" aria-describedby="details">
+      <span id="waiting" class="sr"></span>
+      <canvas id="wave" hidden></canvas>
+      <h1 id="title" dir="auto"></h1>
+      <p id="details" dir="auto" tabindex="0"></p>
+      <div id="picture" hidden>
+        <img id="preview" alt="" /><i id="ring" hidden></i>
+      </div>
+      <div id="answers">
+        <button id="stop" type="button"></button>
+        <button id="cancel" type="button"></button>
+        <button id="allow" type="button" disabled></button>
+      </div>
+      <p id="how"></p>
     </main>
     <script src="../wave.js"></script>
     <script src="wave-view.js"></script>

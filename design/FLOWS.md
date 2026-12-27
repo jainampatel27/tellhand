@@ -178,6 +178,15 @@ Stop works from every state and goes straight to Idle.
 | Reply | There’s an answer | They ask again or choose **Close** to clear the finished reply and hide the bar | `bar-reply`, `bar-long` |
 | Learn a workflow | They type `learn workflow` with a name. The bar shows the step count and Stop. | `review workflow` shows the proposed steps below an editable command. Enter saves it. An invalid edit stays in the bar. Stop, Escape or `cancel workflow` discards it. | `bar-typing`, `bar-reply`, `bar-done` |
 
+### Big words
+
+| Shown | When | Ends when | Screen |
+| --- | --- | --- | --- |
+| A short answer | It fits. The bar stays small | It has been up long enough to read | `big-reply` |
+| The first sentence | The answer is longer, asks something or has a link. The bar shows all of it | It has been up long enough to read | `big-long` |
+
+With **Read answers aloud** on, the start of the answer is also spoken. Stop, an approval, a problem or a new typed request removes them and silences the voice at once. If they can’t be kept out of an AI’s pictures, as on Linux and Windows 10, the bar shows the text instead.
+
 ### Asking first
 
 | Action | Asks by default | What the question shows | Screen |

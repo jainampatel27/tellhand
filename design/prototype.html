@@ -35,6 +35,7 @@
         --color-key-side: #9a9da4;
         --color-daylight: #f1f1f3;
         --color-on-light-2: #50535a;
+        --size-big: 48px;
         --size-display: 36px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -2712,6 +2713,114 @@
         box-shadow: 0 15px #dbe5f0;
       }
       /* marks drawn on the person's screen */
+      /* An answer. No panel, just a dark edge. */
+      .big {
+        position: absolute;
+        z-index: 6;
+        left: 50%;
+        top: 67%;
+        transform: translate(-50%, -50%);
+        box-sizing: border-box;
+        width: max-content;
+        max-width: 84%;
+        padding: 24px;
+        color: var(--color-primary);
+        -webkit-text-stroke: 7px var(--color-on-light);
+        paint-order: stroke fill;
+        text-shadow:
+          0 2px 4px var(--color-shadow),
+          0 6px 28px var(--color-shadow);
+        font-size: var(--size-big);
+        font-weight: 640;
+        letter-spacing: -0.012em;
+        line-height: 1.2;
+        text-align: center;
+        text-wrap: balance;
+        pointer-events: none;
+      }
+      /* A question is words too, with answers you can click. */
+      #dock:has(.asks) {
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .asks {
+        width: 680px;
+        color: var(--color-primary);
+        -webkit-text-stroke: 5px var(--color-on-light);
+        paint-order: stroke fill;
+        text-shadow:
+          0 2px 4px var(--color-shadow),
+          0 6px 28px var(--color-shadow);
+        text-align: center;
+      }
+      .asks > b {
+        display: block;
+        font-size: var(--size-big);
+        font-weight: 640;
+        letter-spacing: -0.012em;
+        line-height: 1.2;
+        text-wrap: balance;
+        -webkit-text-stroke-width: 7px;
+      }
+      /* The exact words must be readable over anything, so they get a dark glow. */
+      .asks > p,
+      .asks .answers button,
+      .asks .hear {
+        text-shadow:
+          0 0 3px var(--color-on-light),
+          0 0 8px var(--color-on-light),
+          0 0 8px var(--color-on-light),
+          0 0 14px var(--color-on-light),
+          0 0 14px var(--color-on-light),
+          0 0 22px var(--color-on-light),
+          0 0 22px var(--color-on-light);
+        -webkit-text-stroke-width: 3px;
+      }
+      .asks > p {
+        font-size: var(--size-title);
+        line-height: 1.35;
+        margin: 12px 0 20px;
+      }
+      .asks .pic {
+        width: 320px;
+        margin: 0 auto 16px;
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+      }
+      .asks .answers {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      .asks .answers button {
+        min-height: 48px;
+        padding: 4px 20px;
+        border-radius: var(--radius-control);
+        background: var(--color-fill);
+        font-size: var(--size-title);
+        font-weight: 640;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+      }
+      .asks .answers button:hover {
+        background: var(--color-fill-hover);
+      }
+      .asks .hear {
+        justify-content: center;
+        padding-top: 16px;
+        color: inherit;
+        font-size: var(--size-heading);
+      }
+      .big span {
+        animation: word var(--motion-move) var(--ease-out) both;
+        animation-delay: calc(var(--i) * 70ms);
+      }
+      @keyframes word {
+        from {
+          opacity: 0;
+        }
+      }
       .mk {
         position: absolute;
         z-index: 14;
@@ -3560,7 +3669,7 @@
           talk = false;
           if (!$(".gs")) $("#desk").innerHTML = budget();
           $("#over1 .ring")?.remove();
-          $$(".mk").forEach((e) => e.remove());
+          $$(".mk,.big").forEach((e) => e.remove());
           if (m !== "settings") S.page = "main";
           if (S.mode === "settings") $("#menu").hidden = true;
           ({
@@ -3569,6 +3678,14 @@
             listen() {
               dock(bar("listen"));
               talk = true;
+            },
+            bigreply() {
+              dock(bar("idle", "Ask a follow-up…"));
+              big("You’re $205 over, mostly on groceries.");
+            },
+            biglong() {
+              V.daily("long");
+              big("You’re $205 over budget in December.");
             },
             work: () => dock(bar("work", "Reading your budget", { w: 340 })),
             reply: () => {
@@ -3857,10 +3974,7 @@
       const b1 = (l, a) => `<button class="btn sec" ${a}>${l}</button>`,
         b2 = (l, a) => `<button class="btn pri" ${a}>${l}</button>`;
       const approval = (h, p, no = "Cancel", pic = "", hand = "") =>
-        sheet(
-          bar("wait", "Waiting for you"),
-          `<b class="sh">${h}</b><p class="sp2">${p}</p>${pic}<div class="two"><button class="btn sec" id="no">${no}</button><button class="btn pri" id="yes">Allow</button></div>${hand ? `<div class="hear">${hand}</div>` : S.voice ? `<div class="hear">${I.mic}Say “Allow” or “${no}”</div><button class="proto" id="said" style="margin-top:10px">Mock: say “Allow”</button>` : ""}`,
-        );
+        `<div class="asks"><b>${h}</b><p>${p}</p>${pic}<div class="answers"><button data-a="stop">Stop</button><button id="no">${no}</button><button id="yes">Allow</button></div>${hand ? `<div class="hear">${hand}</div>` : S.voice ? `<div class="hear">${I.mic}Say “Allow” or “${no}”</div><button class="proto" id="said" style="margin-top:10px">Mock: say “Allow”</button>` : ""}</div>`;
       function ask(h, p, no, pic, hand) {
         dock(approval(h, p, no, pic, hand));
         const t = tok;
@@ -3995,6 +4109,15 @@
           height: b.bottom - a.top,
         };
       };
+      function big(text) {
+        const e = document.createElement("div");
+        e.className = "big";
+        e.innerHTML = text
+          .split(" ")
+          .map((w, i) => `<span style="--i:${i}">${w}</span>`)
+          .join(" ");
+        $("#desk").append(e);
+      }
       function marks(l) {
         $$("#desk .dw").forEach((e) =>
           e.getAnimations().forEach((a) => a.finish()),
@@ -4129,7 +4252,7 @@
                     ),
                   )
                 : `<p class="tip">${S.live ? `${S.ai} hears you directly while Live conversation is on.` : `Speech is turned into text on ${here()}. The sound is never saved or sent.`}</p>`
-            }`,
+            }${line("Read answers aloud", `With a voice on ${here()}. It works offline.`, sw(S.set.aloud, "aloud", "Read answers aloud"))}`,
           );
         },
         lang() {
@@ -5603,6 +5726,23 @@
               "Didn’t catch that",
               "No error, just another go.",
               () => mode("missed"),
+            ],
+          ],
+        ],
+        [
+          "Big words",
+          [
+            [
+              "big-reply",
+              "Short answer",
+              "Only words over the screen. They fade by themselves, and clicks go straight through.",
+              () => mode("bigreply"),
+            ],
+            [
+              "big-long",
+              "Long answer",
+              "Only the first sentence is big. The rest stays in the bar to scroll and copy.",
+              () => mode("biglong"),
             ],
           ],
         ],

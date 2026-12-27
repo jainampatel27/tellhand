@@ -324,7 +324,7 @@ function fail(e) {
     right: { label: tr("OK"), act: "dismiss" },
   });
 }
-function finish({ kind, text, notice: problem }) {
+function finish({ kind, text, notice: problem, big }) {
   clearTimeout(startErrorTimer);
   if (kind === "notice") return notice(problem);
   if (kind === "paused") return show("paused", text);
@@ -336,6 +336,14 @@ function finish({ kind, text, notice: problem }) {
     doneTimer = setTimeout(() => {
       show(voice ? "listening" : "idle");
     }, 5000);
+    return refresh();
+  }
+  // A short answer is already large on the screen.
+  if (kind === "reply" && big) {
+    closeSheet();
+    show(voice ? "listening" : "idle");
+    hint = tr("Ask a follow-up…");
+    announce(withoutMarks(text));
     return refresh();
   }
   if (kind === "reply") {

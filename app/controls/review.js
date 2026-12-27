@@ -278,7 +278,8 @@ function smallChange(old, current, area, except) {
 let pending,
   counter = 0;
 const shortcut = "CommandOrControl+Shift+Enter";
-const width = 352;
+// Large enough for one or two lines of large words.
+const widest = 900;
 const wait = 24000;
 // A click that was already on its way shouldn't answer a new question.
 const settle = 400;
@@ -320,7 +321,6 @@ function approve(
   {
     locale = "en",
     display,
-    anchor,
     globalKeys = true,
     listen,
     onClick,
@@ -339,24 +339,20 @@ function approve(
   return new Promise((resolve) => {
     const { workArea } = display || screen.getPrimaryDisplay();
     const { x, y, height } = workArea;
-    // Drop down from the bar, so the question looks like part of it.
-    const center = anchor?.center ?? x + workArea.width / 2;
-    const top = anchor?.top ?? y + 7;
+    const width = Math.min(widest, workArea.width - 24);
     const panel = new BrowserWindow({
       focusable: false,
       frame: false,
       transparent: true,
       resizable: false,
-      hasShadow: mac,
+      hasShadow: false,
       show: false,
       skipTaskbar: true,
       alwaysOnTop: true,
       width,
       height: 200,
-      x: Math.round(
-        Math.max(x, Math.min(center - width / 2, x + workArea.width - width)),
-      ),
-      y: Math.round(top),
+      x: Math.round(x + (workArea.width - width) / 2),
+      y: Math.round(y + height / 2 - 100),
       webPreferences: {
         sandbox: true,
         contextIsolation: true,
@@ -397,7 +393,7 @@ function approve(
         ...panel.getBounds(),
         width,
         height: tall,
-        y: Math.round(Math.max(y, Math.min(top, y + height - tall))),
+        y: Math.round(y + (height - tall) / 2),
       });
       onVisible?.(true);
       panel.showInactive();

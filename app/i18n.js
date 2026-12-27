@@ -669,6 +669,12 @@ const korean = {
   "Pause when I move the mouse": "마우스를 움직이면 일시 정지",
   Easily: "민감하게",
   Less: "둔감하게",
+  "Read answers aloud": "답변을 소리 내어 읽기",
+  "With a voice on {computer}. It works offline.":
+    "{computer}에 있는 음성을 사용합니다. 오프라인에서도 작동합니다.",
+  "Tellhand will read answers aloud.": "Tellhand가 답변을 소리 내어 읽습니다.",
+  "Tellhand couldn’t change the volume.":
+    "Tellhand가 음량을 바꾸지 못했습니다.",
   "Slower mouse": "느린 마우스",
   "So you can follow along": "움직임을 따라 볼 수 있게",
   "Share button names": "버튼 이름 공유",
@@ -1695,6 +1701,11 @@ const simplifiedChinese = {
   "Pause when I move the mouse": "移动鼠标时暂停",
   Easily: "灵敏",
   Less: "迟缓",
+  "Read answers aloud": "朗读回答",
+  "With a voice on {computer}. It works offline.":
+    "使用{computer}上的语音，离线也能用。",
+  "Tellhand will read answers aloud.": "Tellhand 会朗读回答。",
+  "Tellhand couldn’t change the volume.": "Tellhand 无法更改音量。",
   "Slower mouse": "放慢鼠标",
   "So you can follow along": "方便你看清操作",
   "Share button names": "共享按钮名称",
@@ -2737,6 +2748,11 @@ const traditionalChinese = {
   "Pause when I move the mouse": "移動滑鼠時暫停",
   Easily: "靈敏",
   Less: "較不靈敏",
+  "Read answers aloud": "朗讀回答",
+  "With a voice on {computer}. It works offline.":
+    "使用{computer}上的語音，離線也能用。",
+  "Tellhand will read answers aloud.": "Tellhand 會朗讀回答。",
+  "Tellhand couldn’t change the volume.": "Tellhand 無法變更音量。",
   "Slower mouse": "放慢滑鼠",
   "So you can follow along": "方便你看清操作",
   "Share button names": "分享按鈕名稱",

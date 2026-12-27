@@ -138,6 +138,8 @@ const {
   pictureLag,
   wheelRest,
 } = require("./pointer");
+const { BigWords } = require("./big");
+const { Speaker } = require("./say");
 const { createBrowser } = require("./browser");
 const {
   browserCommand,
@@ -264,6 +266,8 @@ const mac = process.platform === "darwin";
 const windows = process.platform === "win32";
 let bar,
   overlay,
+  words,
+  speaker,
   presence,
   setup,
   hotkey,
@@ -315,7 +319,12 @@ const status = (text) => {
   ui("status", text);
 };
 // Show how a request ended: “done”, “reply”, “paused”, “missed” or “notice”.
-function end(kind, data) {
+// Take the large words away and stop reading them aloud.
+function hush() {
+  words?.clear();
+  speaker?.stop();
+}
+function end(kind, data, spoken = false) {
   // On a desktop that Tellhand doesn't support, its own dialogs look like the
   // person taking over. Carrying on would only bring back the same dialog.
   if (
@@ -330,9 +339,17 @@ function end(kind, data) {
       right: { label: tr("OK"), act: "dismiss" },
     };
   }
+  // Problems and questions stay in the bar, with the buttons that solve them.
+  const answered = data && spoken && ["done", "reply"].includes(kind);
+  if (!answered) hush();
+  const big = !!answered && !!words?.answer(data) && kind === "reply";
+  // “Done” alone isn’t worth saying.
+  if (answered && config.speakReplies && !/^done[.!]?$/i.test(data))
+    readAloud(data);
   ui("end", {
     kind,
     ...(kind === "notice" ? { notice: data } : { text: data }),
+    ...(big && { big }),
   });
   // The practice in setup moves on when a request has worked.
   setup?.ended(kind);
@@ -648,12 +665,6 @@ const guard = new Guard({
       allowed = await approve(proposal, tr, {
         locale,
         display: shared(),
-        anchor:
-          driver.gnome ||
-          !workScreen.automatic ||
-          (multiple() && barDisplay().id !== shared().id)
-            ? undefined
-            : layout.anchor(),
         globalKeys,
         listen: spoken ? listenForAnswer : undefined,
         onEnd: (why, question) => {
@@ -661,6 +672,7 @@ const guard = new Guard({
         },
         onStop: () => stop(),
         onVisible: (visible) => {
+          if (visible) hush();
           ui("review", visible);
           visibility.review(visible);
         },
@@ -744,7 +756,7 @@ const numbers = new Numbers({
   hide: clearOverlay,
   click: (step) => act([step]),
   expire: () => {
-    if (!busy && !voice) globalShortcut.unregister("Escape");
+    if (!busy && !voice && !speaker?.busy) globalShortcut.unregister("Escape");
     if (!busy) end("note", tr("Numbers hidden."));
   },
 });
@@ -891,6 +903,11 @@ function change(name, value) {
   if (name === "oneWindow" || name === "shareControls") request = undefined;
   if (name === "automaticUpdates") updates.schedule(value);
   if (name === "show") applyPresence();
+  if (name === "speakReplies") {
+    speaker?.stop();
+    // Hearing it once shows that it works, and how loud it is.
+    if (value) readAloud(tr("Tellhand will read answers aloud."), locale);
+  }
   // These shape a session, so the next request starts a new one.
   if (
     [
@@ -961,6 +978,8 @@ function settings() {
       direct: hearsDirectly(),
     }),
     packagedVoice: !!whisper,
+    speakReplies: !!config.speakReplies,
+    canSpeak: !linux,
     onboarded: !!config.onboarded,
     setupStep: config.setupStep || "",
     platform: process.platform,
@@ -1753,6 +1772,10 @@ async function release() {
   });
   return { forced, window };
 }
+// Esc silences it, also when nothing else is going on.
+function readAloud(text, language = config.language) {
+  if (speaker?.say(text, language, app.getLocale())) watchEscape();
+}
 function watchEscape() {
   if (!globalShortcut.isRegistered("Escape"))
     globalShortcut.register("Escape", () => {
@@ -1765,7 +1788,7 @@ function watchEscape() {
         watchEscape();
         clearTimeout(escapeTimer);
         escapeTimer = setTimeout(() => {
-          if (!busy && !voice && !numbers.active)
+          if (!busy && !voice && !numbers.active && !speaker?.busy)
             globalShortcut.unregister("Escape");
         }, 1050);
         end("note", tr("Stopped. Press Esc again to hide."));
@@ -1953,6 +1976,7 @@ function cancel({ keepWarm = true } = {}) {
   if (!numbers.active) clearOverlay();
 }
 function stop(message = "") {
+  hush();
   const blocked = message && guard.blocked && guard.reason;
   windowOnly.clear();
   candidate = undefined;
@@ -1991,8 +2015,9 @@ function listeningTip() {
 // Ran without the AI.
 const ranHere = (request) =>
   !!request && (request.number !== undefined || isWorkflow(request.text));
-function finish(message, kind = "done") {
+function finish(message, kind = "done", spoken = false) {
   clearThinkingBar();
+  const said = message;
   const here =
     lesson || request === null || (!request && voice) || ranHere(request);
   if (guard.doubtful || (here && guard.unverified)) {
@@ -2032,10 +2057,11 @@ function finish(message, kind = "done") {
   placed = undefined;
   busy = waiting = false;
   if (holding === "interrupted") holding = "clicked";
-  end(kind, message);
+  // Only the AI's own answer is shown large, not a problem that replaced it.
+  end(kind, message, spoken && message === said);
   ui("busy", false);
   if (!voice) {
-    if (!numbers.active) globalShortcut.unregister("Escape");
+    if (!numbers.active && !speaker?.busy) globalShortcut.unregister("Escape");
     releaseScreen();
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
@@ -2453,6 +2479,7 @@ const steps = {
 function progress(text) {
   if (text === "Listening…") return ui("listening");
   if (Object.hasOwn(steps, text)) return status(tr(steps[text]));
+  if (words?.answer(text)) return status(tr("Answering"));
   ui("answering", text);
 }
 let executing;
@@ -3418,6 +3445,7 @@ function connect() {
           acted && message.length <= 48 && !/[\n?]|^Paused\b/.test(message)
             ? "done"
             : "reply",
+          !ranHere(request),
         );
       // A workflow stopped at the step it couldn't confirm. That stays so.
       if (!guard.uncertain || lesson || ranHere(request)) return end();
@@ -3547,6 +3575,9 @@ ipcMain.on("stop", (event, reason) => {
     return stop("Voice stopped. Check your microphone and try again.");
   stop();
 });
+ipcMain.on("said", (event, id) => {
+  if (words && event.sender === words.win.webContents) speaker.ended(id);
+});
 ipcMain.on("quit", (event) => {
   if (event.sender === bar?.webContents) app.quit();
 });
@@ -3557,6 +3588,7 @@ ipcMain.on("hide", () => {
 ipcMain.on("audio", (_, bytes) => {
   if (setup?.trial) return setup.audio(bytes);
   if (!voice) return;
+  if (speaker) bytes = speaker.listen(bytes);
   // While a question is open, nothing said reaches the AI.
   if (reviewing()) answer?.audio(bytes);
   else live?.audio(bytes);
@@ -3587,6 +3619,8 @@ ipcMain.handle("voice", async (event, automatic = false, trialId) => {
   }
 });
 async function startListening(requested, automatic) {
+  // Somebody who opens the microphone wants to speak now.
+  speaker?.stop();
   if (windowOnly.active) {
     if (!automatic)
       end("note", tr("Type your request while One window only is on."));
@@ -3824,10 +3858,10 @@ async function runBrowser(command) {
           const accepted = await approve(browserProposal(control), tr, {
             locale,
             display: primary(),
-            anchor: layout.anchor(),
             globalKeys,
             onStop: () => stop(),
             onVisible: (visible) => {
+              if (visible) hush();
               ui("review", visible);
               visibility.review(visible);
             },
@@ -3996,6 +4030,7 @@ ipcMain.on("command", (event, input, editor) => {
   if (!fromBar(event) || typeof input !== "string") return;
   if (!input.trim()) return;
   if (waylandOnly) return waylandCommand(event, input);
+  hush();
   const handled = manageLearning(input, editor);
   if (handled) return handled;
   const task = desktopCommand(input);
@@ -4231,6 +4266,7 @@ function windowFor(file, options) {
   return win;
 }
 function cleanup() {
+  speaker?.stop();
   clearThinkingBar();
   visibility?.cancelFocus?.();
   browser.close();
@@ -4314,6 +4350,30 @@ else
         leftOut: () => driver.leftOut(overlay.getNativeWindowHandle()),
         showing: () => pointing,
       });
+    // Linux can't leave a window out of the pictures an AI gets.
+    if (!linux) {
+      const win = windowFor("words", {
+        focusable: false,
+        ...primary().bounds,
+      });
+      win.setIgnoreMouseEvents(true);
+      words = new BigWords({
+        win,
+        bounds: () => shared().bounds,
+        ...(windows && {
+          leftOut: () => driver.leftOut(win.getNativeWindowHandle()),
+        }),
+      });
+      speaker = new Speaker({
+        send: (...message) => {
+          if (!win.isDestroyed()) win.webContents.send(...message);
+        },
+        ended: () => {
+          if (!busy && !voice && !numbers.active)
+            globalShortcut.unregister("Escape");
+        },
+      });
+    }
     bar = windowFor("bar", compact);
     if (windows) trueFocus(bar, () => driver.active());
     toBar = mail(bar.webContents);
