@@ -60,6 +60,7 @@ const {
 const { LocalCommands, folders, programs, validate } = require("./commands");
 const { saveFile } = require("./save-file");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
+const { macApps, sites, label, openMacApp } = require("./launch-list");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
@@ -2353,6 +2354,11 @@ async function openProgram(name) {
     if (error) throw Error("Could not open the " + name + " folder.");
     return;
   }
+  const visit = (url) => shell.openExternal(url);
+  const start = (app) => promisify(execFile)("/usr/bin/open", ["-a", app]);
+  if (mac && Object.hasOwn(macApps, name))
+    return openMacApp(name, start, visit);
+  if (Object.hasOwn(sites, name)) return visit(sites[name].url);
   if (linux) {
     await driver.launch(name);
     return;
@@ -2361,7 +2367,7 @@ async function openProgram(name) {
     return openWindowsApp(name);
   const target = programs[name][mac ? 0 : 1];
   if (mac) {
-    await promisify(execFile)("/usr/bin/open", ["-a", target]);
+    await start(target);
     return target + ".app";
   }
   if (target.endsWith(".exe")) {
@@ -2403,7 +2409,10 @@ async function openLocal(name, signal) {
 // Whether opening this app brings back a window that's in front already. On
 // Windows, most apps open another one, and text has to wait for that.
 function alreadyThere(name) {
-  const target = programs[name]?.[mac ? 0 : 1];
+  const target =
+    mac && Object.hasOwn(macApps, name)
+      ? macApps[name].app
+      : programs[name]?.[mac ? 0 : 1];
   const app = target && frontApp();
   if (!app) return false;
   if (mac) return app.file === target + ".app";
@@ -2415,7 +2424,7 @@ function alreadyThere(name) {
 function doing({ action, text }) {
   if (action === "open")
     return tr("Opening {name}", {
-      name: text.replace(/^\w/, (c) => c.toUpperCase()),
+      name: label(text),
     });
   return tr(
     {

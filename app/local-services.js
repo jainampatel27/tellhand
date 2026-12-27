@@ -221,7 +221,7 @@ async function discover(provider, request = fetch, checkSpeech = true) {
 // Use nouns only. An echoed hint must never be an executable command. Words of
 // one language pull a clip towards it, so they only go with that language.
 const vocabulary = {
-  en: "Chrome, Gmail, Google Docs, Excel, Slack, YouTube, Spotify, browser, tab, window, folder, desktop, spreadsheet, document, calendar, settings, button, workflow.",
+  en: "Hey Tellhand. Chrome, Gmail, Google Docs, Excel, Slack, YouTube, WhatsApp, VS Code, Spotify, browser, tab, window, folder, desktop, spreadsheet, document, calendar, settings, button, workflow.",
   ar: "الحاسوب، الآلة الحاسبة، المتصفح، البريد، الإعدادات، التقويم.",
   fr: "navigateur, onglet, fenêtre, dossier, bureau, paramètres, bouton.",
   hi: "डेस्कटॉप, कैलकुलेटर, ब्राउज़र, ईमेल, सेटिंग्स, कैलेंडर।",

@@ -256,8 +256,8 @@ const open = { ...press, action: "double_click", effect: "none" };
 test("your own server can correct a plan once on the original screen", async () => {
   for (const [invalid, hint] of [
     [
-      [{ action: "open", text: "YouTube", effect: "none" }],
-      /Unsupported app\. Use open only for listed.*For a website, open browser/,
+      [{ action: "open", text: "Blender", effect: "none" }],
+      /Unsupported app\. Use open only for listed.*For another website, open browser/,
     ],
     [[press], /every step an effect/],
     // The valid first step must not run on its own.
@@ -276,7 +276,7 @@ test("your own server can correct a plan once on the original screen", async () 
         requests.push(JSON.parse(init.body).messages.at(-1).content);
         if (requests.length === 1) return desktop("bad", invalid);
         if (requests.length === 2) return desktop("fixed", [open]);
-        return chat({ content: "YouTube is open." });
+        return chat({ content: "Blender is open." });
       },
       {
         arm: () => ++arms,
@@ -284,9 +284,9 @@ test("your own server can correct a plan once on the original screen", async () 
         bind: (frame) => (steps) => void actions.push({ frame, steps }),
         done: (answer) => answers.push(answer),
       },
-    ).ask("Open a YouTube");
+    ).ask("Open a Blender");
     assert.deepEqual(actions, [{ frame: "frame-1", steps: [open] }]);
-    assert.deepEqual(answers, ["YouTube is open."]);
+    assert.deepEqual(answers, ["Blender is open."]);
     assert.equal(arms, 2);
     assert.deepEqual(requests[1].slice(0, -1), requests[0]);
     assert.match(requests[1].at(-1).text, /^Nothing ran in your last call\./);
@@ -296,7 +296,7 @@ test("your own server can correct a plan once on the original screen", async () 
 });
 
 test("your own server gets no second correction, and none for a control it can’t name", async () => {
-  const app = { action: "open", text: "YouTube", effect: "none" };
+  const app = { action: "open", text: "Blender", effect: "none" };
   for (const [steps, id, expected, count] of [
     [[app], "new", /Unsupported app/, 2],
     [[app], "first", /Duplicate tool request/, 2],
@@ -311,7 +311,7 @@ test("your own server gets no second correction, and none for a control it can�
     let calls = 0;
     await gateway(async () => desktop(calls++ ? id : "first", steps), {
       error: (message) => errors.push(message),
-    }).ask("Open a YouTube");
+    }).ask("Open a Blender");
     assert.equal(calls, count);
     assert.equal(errors.length, 1);
     assert.match(errors[0], expected);
@@ -365,7 +365,7 @@ test("Stop or a changed target discards your own server’s correction", async (
         error: (message) => errors.push(message),
       },
     );
-    await bot.ask("Open a YouTube");
+    await bot.ask("Open a Blender");
     assert.equal(calls, 2);
     assert.deepEqual(
       errors,

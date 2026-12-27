@@ -1,6 +1,7 @@
 const { quickCommand, withoutTrailingPunctuation } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const { windowsApps } = require("./windows-apps");
+const { macApps, sites } = require("./launch-list");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -19,20 +20,42 @@ const programs = {
   textedit: ["TextEdit", "notepad.exe"],
   notepad: ["TextEdit", "notepad.exe"],
 };
-const appNames = [...Object.keys(programs), ...folders];
-if (process.platform === "win32")
-  for (const name of windowsApps)
-    if (!appNames.includes(name)) appNames.push(name);
+// Apps that only one system has on its list.
+const ownApps = (platform) =>
+  ({ win32: windowsApps, darwin: Object.keys(macApps) })[platform] ?? [];
+const appNames = [
+  ...new Set([
+    ...Object.keys(programs),
+    ...folders,
+    ...ownApps(process.platform),
+    ...Object.keys(sites),
+  ]),
+];
+// In an open app, “go to settings” or “start music” can mean something else.
+const generic = new Set([
+  ...folders,
+  ...["calendar", "mail", "notes", "files", "settings", "music", "camera"],
+  ...["messages", "photos", "maps", "reminders", "terminal"],
+]);
 // Names models often use for the same programs.
 const aliases = {
   safari: "browser",
   "web browser": "browser",
   "default browser": "browser",
   "google chrome": "chrome",
+  "chrome browser": "chrome",
+  "google chrome browser": "chrome",
   "microsoft edge": "edge",
   "microsoft word": "word",
   "microsoft excel": "excel",
   "microsoft teams": "teams",
+  "microsoft powerpoint": "powerpoint",
+  "microsoft outlook": "outlook",
+  "whats app": "whatsapp",
+  "face time": "facetime",
+  "chat gpt": "chatgpt",
+  "you tube": "youtube",
+  "google mail": "gmail",
   "visual studio code": "vscode",
   "vs code": "vscode",
   finder: "files",
@@ -53,7 +76,7 @@ function appName(text) {
 }
 // Keep the initial instructions and first-call correction in sync.
 const openHint =
-  "Use open only for listed app and folder names. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app. For a website, open browser, press primary+l, type its address and press enter.";
+  "Use open only for listed app, site and folder names. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app. For another website, open browser, press primary+l, type its address and press enter.";
 const shortcutHint =
   "Use press for one key or chord such as down, enter, primary+l or primary+c. Modifiers (primary for Cmd or Ctrl, ctrl, alt, shift, meta) cannot be pressed alone.";
 
@@ -135,8 +158,9 @@ function normalizeShortcut(value) {
 // Whisper can write the greeting as a sentence, such as “Hey Tellhand. Scroll down.”
 function withoutCommandPrefix(input) {
   return input
+    .replace(/^(?:okay|ok)[,.!]?\s+/i, "")
     .replace(/^(?:hey,?\s+)?tell\s*hand[,.!]?\s+/i, "")
-    .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
+    .replace(/^(?:please,?\s+)?(?:can|could|will|would)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }
 function spoken(input) {
@@ -184,17 +208,24 @@ function local(input, language, platform = process.platform) {
   const text = spoken(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
-    /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+    /^(open|launch|start|go to|switch to) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?(?: for me)?$/.exec(
+      text,
+    );
   if (open) {
-    const name = appName(open[1]);
-    const kind = open[2];
-    if (
+    const [, verb, words, kind] = open;
+    const name = appName(words);
+    const site = kind !== "folder" && Object.hasOwn(sites, name);
+    const listed =
       (kind !== "app" && folders.includes(name)) ||
       (kind !== "folder" &&
-        (Object.hasOwn(programs, name) ||
-          (platform === "win32" && windowsApps.includes(name))))
-    )
-      return { action: "open", text: name };
+        (Object.hasOwn(programs, name) || ownApps(platform).includes(name)));
+    const clear =
+      verb === "open" ||
+      verb === "launch" ||
+      (!generic.has(name) &&
+        // Only a Mac brings back the window that's there already.
+        (verb === "start" || site || platform === "darwin"));
+    if ((listed || site) && clear) return { action: "open", text: name };
   }
   const step = shortcut(text, platform);
   if (step) return step;

@@ -578,7 +578,7 @@ test("open accepts listed programs in any case and common aliases", () => {
 
 test("open still rejects web addresses and anything unlisted", () => {
   for (const text of [
-    "YouTube",
+    "Blender",
     "youtube.com",
     "https://www.youtube.com/",
     "chrome.exe",

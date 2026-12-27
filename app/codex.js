@@ -348,7 +348,8 @@ class Subscription {
     // Recheck the live account catalog before requesting higher usage.
     this.tier = model.tiers.find((t) => t.id === this.speed)?.id;
     // Fast can shorten a direct clip, but still allow a pause for thought.
-    if (this.tier && !this.localVoice) this.speech.pauseBlocks = 45;
+    if (this.tier)
+      this.speech[this.localVoice ? "thinkingBlocks" : "pauseBlocks"] = 45;
     this.selected?.(model.id);
     const tool = desktopTool(this);
     const thread = {

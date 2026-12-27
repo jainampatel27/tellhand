@@ -305,7 +305,7 @@ test("LocalVision gives the model one retry when Tellhand rejects its steps", as
   const replies = [
     {
       answer: "",
-      steps: [{ action: "open", effect: "none", text: "YouTube" }],
+      steps: [{ action: "open", effect: "none", text: "Blender" }],
     },
     { answer: "", steps: [{ action: "open", effect: "none", text: "Safari" }] },
     { answer: "Opened", steps: [] },
@@ -325,7 +325,7 @@ test("LocalVision gives the model one retry when Tellhand rejects its steps", as
       return ok({ message: { content: JSON.stringify(replies.shift()) } });
     },
   );
-  await client.ask("open youtube");
+  await client.ask("open blender");
   assert.deepEqual(errors, []);
   assert.deepEqual(done, ["Opened"]);
   assert.deepEqual(acted, [
@@ -342,7 +342,7 @@ test("LocalVision gets a new retry after every batch that can run", async () => 
     answer: "",
     steps: [{ action: "open", effect: "none", text }],
   });
-  const names = ["YouTube", "Safari", "YouTube", "Calculator"];
+  const names = ["Blender", "Safari", "Blender", "Calculator"];
   const replies = [...names.map(open), { answer: "Opened", steps: [] }];
   const acted = [];
   const { client, errors, done } = setup(
@@ -356,7 +356,7 @@ test("LocalVision gets a new retry after every batch that can run", async () => 
       return ok({ message: { content: JSON.stringify(replies.shift()) } });
     },
   );
-  await client.ask("open youtube and the calculator");
+  await client.ask("open blender and the calculator");
   assert.deepEqual([errors, done], [[], ["Opened"]]);
   assert.deepEqual(acted, ["browser", "calculator"]);
 });
@@ -375,13 +375,13 @@ test("LocalVision stops after a second rejected batch without acting", async () 
         message: {
           content: JSON.stringify({
             answer: "",
-            steps: [{ action: "open", effect: "none", text: "YouTube" }],
+            steps: [{ action: "open", effect: "none", text: "Blender" }],
           }),
         },
       });
     },
   );
-  await client.ask("open youtube");
+  await client.ask("open blender");
   assert.deepEqual(acted, []);
   assert.deepEqual(errors, ["Unsupported app"]);
 });

@@ -23,7 +23,7 @@ open downloads
 - **Voice.** When speech becomes text on your computer, Tellhand checks for a built-in command before asking your AI or taking a screenshot. Try “go to the next tab” or “zoom in”. Other requests send the text and a screenshot to the AI you chose. This is how Mac and Windows start. If **Settings → Voice** says an AI hears you directly, your voice goes there first. On Linux, [start Whisper](local.md#add-voice-with-whisper), and with ChatGPT also turn on **Turn speech into text on this computer**.
 - **Live conversation.** Google or OpenAI hears you directly and can see your screen until you stop. [Privacy details](../SECURITY.md)
 
-Spoken English can include “Hey Tellhand”, “Can you”, “Could you” and “please”. For example, try “Hey Tellhand, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md).
+Spoken English can include “Hey Tellhand”, “Okay”, “Can you”, “Could you” and “please”. For example, try “Hey Tellhand, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md).
 
 ## Keep other windows private
 
@@ -68,11 +68,11 @@ run workflow advance
 
 Running this again on Page 2 stops before clicking **Next**. Use the same checks after `expect` or `wait for`.
 
-| Control | Checks |
-| --- | --- |
-| Tab or radio button | `selected` · `unselected` |
-| Checkbox or switch | `checked` · `unchecked` |
-| Menu item with a submenu | `expanded` · `collapsed` |
+| Control                  | Checks                    |
+| ------------------------ | ------------------------- |
+| Tab or radio button      | `selected` · `unselected` |
+| Checkbox or switch       | `checked` · `unchecked`   |
+| Menu item with a submenu | `expanded` · `collapsed`  |
 
 For example, `expect unchecked Preview` needs a unique **Preview** control that the app explicitly reports as off. Missing state, mixed values and duplicate names cannot satisfy a check. Tellhand checks the state again before the next action, including after an approval. You can use an input such as `wait for selected {{section}}`.
 
@@ -105,52 +105,55 @@ Check the steps below the bar. You can edit the whole command before you save it
 
 ## Open an app or a folder
 
-| Type | Result |
-| --- | --- |
-| `open browser` · `open chrome` · `open files` | Launch the configured browser, Chrome or the file manager. On Windows, Tellhand checks Chrome’s standard system and per-user install folders. On Linux, `open chrome` starts Google Chrome, or Chromium if Chrome isn’t installed. |
-| `open calculator` · `open calendar` · `open notes` · `open discord` | Open the corresponding app if installed. See the [Mac and Windows list](../app/commands.js) or [Linux list](../app/linux.js). |
-| `open safari` · `open finder` · `open up the calculator app` | Common names such as Safari, Finder, File Explorer, Google Chrome and System Settings map to the entries above. `open up` and a trailing `app` are optional. |
-| `open edge` · `open word` · `open excel` · `open vs code` | On Windows, Tellhand looks in the standard install folders for Edge, Office 16 or Microsoft 365, and VS Code. |
-| `open whatsapp` · `open teams` | On Windows, Tellhand opens the packaged version registered for your account. |
-| `open downloads` · `open my pictures folder` | Open a standard folder in the system file manager. Desktop, Documents and Videos also work. The command accepts only these five folder names. |
+| Type                                                                         | Result                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open browser` · `open chrome` · `open files`                                | Launch the configured browser, Chrome or the file manager. On Windows, Tellhand checks Chrome’s standard system and per-user install folders. On Linux, `open chrome` starts Google Chrome, or Chromium if Chrome isn’t installed. |
+| `open calculator` · `open calendar` · `open notes` · `open discord`          | Open the corresponding app if installed. See the [Mac and Windows list](../app/commands.js) or [Linux list](../app/linux.js).                                                                                                      |
+| `open safari` · `open finder` · `open up the calculator app`                 | Common names such as Safari, Finder, File Explorer, Google Chrome and System Settings map to the entries above. `open up` and a trailing `app` are optional.                                                                       |
+| `open edge` · `open word` · `open excel` · `open vs code`                    | On Windows, Tellhand looks in the standard install folders for Edge, Office 16 or Microsoft 365, and VS Code.                                                                                                                      |
+| `open vs code` · `open facetime` · `open terminal` · `open whatsapp`         | On a Mac, these and other apps on the [fixed list](../app/launch-list.js) open if they’re installed. Without the WhatsApp app, WhatsApp’s site opens.                                                                              |
+| `open youtube` · `open gmail` · `go to google maps`                          | Open the home page of a site on the [same list](../app/launch-list.js) in your usual browser. The site gets a normal visit.                                                                                                        |
+| `launch chrome` · `start spotify` · `open slack for me` · `switch to chrome` | Other ways to say `open`. For apps, `switch to` and `go to` work on a Mac only.                                                                                                                                                    |
+| `open whatsapp` · `open teams`                                               | On Windows, Tellhand opens the packaged version registered for your account.                                                                                                                                                       |
+| `open downloads` · `open my pictures folder`                                 | Open a standard folder in the system file manager. Desktop, Documents and Videos also work. The command accepts only these five folder names.                                                                                      |
 
 ## Move around
 
-| Type | What happens |
-| --- | --- |
-| `scroll down` · `scroll up 400` | Scroll under the pointer. The default amount is 600. Accepts integers up to 3000. Actual distance depends on the system. |
-| `scroll down a bit` · `scroll up a little` | A smaller scroll of 200. |
-| `a little more` · `a bit more` | Scroll another 200 in the same direction within 15 seconds of a successful local scroll. An intervening command or **Stop** clears the direction. |
-| `再滚动一点` · `再滾動一點` · `再捲動一點` | The same follow-up works with **Language** set to Automatic or Chinese. Try `向下滚动`, then `再滚动一点`. |
-| `scroll to the top` · `scroll to the bottom` | Jump to the beginning or end in the focused app. |
-| `page up` · `page down` · `press the left arrow key` | Send a page key or any of the four arrows. ChatGPT with local Whisper can send a single arrow key without taking a screenshot. |
-| `按向左键` · `按下向右鍵` | Set **Language** to Automatic or Chinese to send one arrow key. Use 左, 右, 上 or 下 in either script. |
-| `click` · `double click` · `right click` | Click at the current pointer. Place the pointer first, then submit with Enter. |
-| `switch apps` | Send Command+Tab on Mac or Alt+Tab on Windows and Linux. |
+| Type                                                 | What happens                                                                                                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scroll down` · `scroll up 400`                      | Scroll under the pointer. The default amount is 600. Accepts integers up to 3000. Actual distance depends on the system.                          |
+| `scroll down a bit` · `scroll up a little`           | A smaller scroll of 200.                                                                                                                          |
+| `a little more` · `a bit more`                       | Scroll another 200 in the same direction within 15 seconds of a successful local scroll. An intervening command or **Stop** clears the direction. |
+| `再滚动一点` · `再滾動一點` · `再捲動一點`           | The same follow-up works with **Language** set to Automatic or Chinese. Try `向下滚动`, then `再滚动一点`.                                        |
+| `scroll to the top` · `scroll to the bottom`         | Jump to the beginning or end in the focused app.                                                                                                  |
+| `page up` · `page down` · `press the left arrow key` | Send a page key or any of the four arrows. ChatGPT with local Whisper can send a single arrow key without taking a screenshot.                    |
+| `按向左键` · `按下向右鍵`                            | Set **Language** to Automatic or Chinese to send one arrow key. Use 左, 右, 上 or 下 in either script.                                            |
+| `click` · `double click` · `right click`             | Click at the current pointer. Place the pointer first, then submit with Enter.                                                                    |
+| `switch apps`                                        | Send Command+Tab on Mac or Alt+Tab on Windows and Linux.                                                                                          |
 
 ## Work in a browser
 
-| Type | What happens |
-| --- | --- |
-| `new tab` · `reopen closed tab` | Open a tab or restore the most recently closed one. |
+| Type                                                         | What happens                                                                      |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `new tab` · `reopen closed tab`                              | Open a tab or restore the most recently closed one.                               |
 | `next tab` · `previous tab` · `switch to tab 3` · `last tab` | Change tabs. Numbers 1–8 select a position. Most browsers use 9 for the last tab. |
-| `go back` · `go forward` | Use the browser history. |
-| `address bar` · `find on page` | Focus the location field or search within the page. |
-| `zoom in` · `zoom out` · `reset zoom` | Change the page scale or return to the default. |
+| `go back` · `go forward`                                     | Use the browser history.                                                          |
+| `address bar` · `find on page`                               | Focus the location field or search within the page.                               |
+| `zoom in` · `zoom out` · `reset zoom`                        | Change the page scale or return to the default.                                   |
 
 ## Work with text
 
 Focus a scratch document before testing. Commands use the active application's keyboard shortcuts, so a browser can interpret `underline the selection` differently from a word processor.
 
-| Type | What happens |
-| --- | --- |
-| `start of line` · `end of line` | Move the caret. |
-| `select previous word` · `select next word` | Extend the selection by a word. |
-| `select to the start of the line` · `select to the end of the line` | Select from the cursor to the chosen end. |
-| `select all` · `copy selection` | Select everything or copy the selection to the clipboard. |
-| `bold the selection` · `italicize the selection` · `underline the selection` | Toggle formatting in a compatible editor. |
-| `type Hello, world!` | Type the text after the first space. Start the command with `type` to preserve its content. |
-| `press primary+a` | Send Command+A on Mac or Ctrl+A on Windows and Linux. Other modifiers include `ctrl`, `alt`, `shift` and `meta`. |
+| Type                                                                         | What happens                                                                                                     |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `start of line` · `end of line`                                              | Move the caret.                                                                                                  |
+| `select previous word` · `select next word`                                  | Extend the selection by a word.                                                                                  |
+| `select to the start of the line` · `select to the end of the line`          | Select from the cursor to the chosen end.                                                                        |
+| `select all` · `copy selection`                                              | Select everything or copy the selection to the clipboard.                                                        |
+| `bold the selection` · `italicize the selection` · `underline the selection` | Toggle formatting in a compatible editor.                                                                        |
+| `type Hello, world!`                                                         | Type the text after the first space. Start the command with `type` to preserve its content.                      |
+| `press primary+a`                                                            | Send Command+A on Mac or Ctrl+A on Windows and Linux. Other modifiers include `ctrl`, `alt`, `shift` and `meta`. |
 
 ## Your mouse and Tellhand
 
@@ -173,19 +176,19 @@ To stop, press or say **Stop**, or press <kbd>Esc</kbd>.
 
 On Linux, Tellhand drives your real pointer. You can move the mouse while it thinks or types. Before a click or a scroll it waits up to 5 seconds until the pointer has rested for a quarter of a second. Moving the mouse during the click pauses it. If it says “Paused. You took over.” while your hands are off the mouse or stick, open **Settings → More → Pause when I move the mouse**. Changes apply right away.
 
-| Setting | When to use it |
-| --- | --- |
-| Easily | The default. Pauses beyond 5 logical pixels during a click. Before it, 6 pixels count as movement. |
-| Normal | Allows up to 10 logical pixels in both cases. |
-| Less | Allows up to 16 logical pixels in both cases. Before a click, slow drift up to 25 pixels per second doesn’t count as movement either, up to 64 pixels. |
+| Setting | When to use it                                                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Easily  | The default. Pauses beyond 5 logical pixels during a click. Before it, 6 pixels count as movement.                                                     |
+| Normal  | Allows up to 10 logical pixels in both cases.                                                                                                          |
+| Less    | Allows up to 16 logical pixels in both cases. Before a click, slow drift up to 25 pixels per second doesn’t count as movement either, up to 64 pixels. |
 
 ## Capture the screen
 
-| Type | Result |
-| --- | --- |
-| `label Look here` | Show a temporary overlay. The text after `label` is literal. |
+| Type                               | Result                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| `label Look here`                  | Show a temporary overlay. The text after `label` is literal.                          |
 | `screenshot` · `take a screenshot` | Copy an image of the shared screen to the clipboard, replacing the previous contents. |
-| `record 3` | Save a silent WebM to Movies or Videos. Choose 1–15 seconds. |
+| `record 3`                         | Save a silent WebM to Movies or Videos. Choose 1–15 seconds.                          |
 
 If input goes to the wrong window, use **Stop**, refocus the app and try a single shortcut. Open **Settings → Access** and press **Check my computer**. On Windows, keep the target at normal privileges. On Linux, check [desktop tools and Hyprland bindings](linux.md).
 
