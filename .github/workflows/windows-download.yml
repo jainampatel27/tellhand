@@ -27,6 +27,26 @@ jobs:
       - name: Check package sources and install hooks before installation
         run: node scripts/check-lockfile.js
       - run: npm ci --ignore-scripts
+      - name: Use the installer compiler without its batch file
+        # cross-spawn 7.1.2 breaks quotes on the way through makensis.cmd. This
+        # downloads the same pinned bundle, checks its hash and calls the program
+        # itself. Remove it once electron-builder does that.
+        # https://github.com/electron-userland/electron-builder/issues/10689
+        shell: bash
+        run: |
+          node -e '
+            const { existsSync } = require("node:fs");
+            const { dirname, join } = require("node:path");
+            const { build } = require("./package.json");
+            const tools = require("./node_modules/app-builder-lib/out/toolsets/windows.js");
+            tools.getNsisPluginsPath(build.toolsets.nsis).then((plugins) => {
+              const root = dirname(plugins);
+              if (!existsSync(join(root, "Bin", "makensis.exe")))
+                throw Error("makensis.exe is missing");
+              console.log("ELECTRON_BUILDER_NSIS_DIR=" + root);
+            });
+          ' | grep '^ELECTRON_BUILDER_NSIS_DIR=' >> "$GITHUB_ENV"
+          tail -1 "$GITHUB_ENV"
       - name: Build the installer and the ZIP
         run: npm run dist -- --win nsis zip --x64 --publish never
       - name: Recognize speech with the packaged program
