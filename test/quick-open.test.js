@@ -88,7 +88,7 @@ test("common Mac apps and sites are on the list", () => {
   const steps = [{ action: "open", text: "YouTube", effect: "none" }];
   validate(steps);
   assert.equal(steps[0].text, "youtube");
-  assert.equal(label("vscode"), "Visual Studio Code");
+  assert.equal(label("vscode", "darwin"), "Visual Studio Code");
   assert.equal(label("youtube"), "YouTube");
   assert.equal(label("calculator"), "Calculator");
   for (const { url } of Object.values(sites))

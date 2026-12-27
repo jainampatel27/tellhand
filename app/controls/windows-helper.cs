@@ -19,8 +19,8 @@ using System.Windows.Automation;
 [assembly: AssemblyTitle("Tellhand screen controls")]
 [assembly: AssemblyProduct("Tellhand")]
 [assembly: AssemblyDescription("Reads the buttons of the window in front for Tellhand.")]
-[assembly: AssemblyCompany("Saad Kamal and Opensky contributors")]
-[assembly: AssemblyCopyright("Copyright \u00a9 2026 Saad Kamal and Opensky contributors")]
+[assembly: AssemblyCompany("Tellhand contributors, based on Opensky by Saad Kamal and Opensky contributors")]
+[assembly: AssemblyCopyright("Copyright \u00a9 2026 Tellhand contributors, based on Opensky by Saad Kamal and Opensky contributors")]
 [assembly: AssemblyVersion("1.0.0.0")]
 
 public sealed class ControlInfo {
