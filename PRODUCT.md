@@ -1,14 +1,14 @@
-# The Opensky product guide
+# The Tellhand product guide
 
-Everything Opensky does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
+Everything Tellhand does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
 
 It’s written for someone who joined today. You don’t need to know the code to follow it. If you do want the code, every feature ends with the files and tests behind it.
 
-This guide describes **Opensky 0.9.18**.
+This guide describes **Tellhand 0.9.18**.
 
 **On this page**
 
-- [What Opensky is](#what-opensky-is)
+- [What Tellhand is](#what-tellhand-is)
 - [How to use this guide](#how-to-use-this-guide)
 - [Everything at a glance](#everything-at-a-glance)
 - [What happens when you ask for something](#what-happens-when-you-ask-for-something)
@@ -19,17 +19,17 @@ This guide describes **Opensky 0.9.18**.
 - Behind it: [Privacy and data](#privacy-and-data) · [Windows, Mac and Linux](#windows-mac-and-linux) · [How the app is put together](#how-the-app-is-put-together) · [Testing and releasing](#testing-and-releasing)
 - [What isn’t done yet](#what-isnt-done-yet) · [Your first day](#your-first-day) · [Words we use](#words-we-use) · [Keeping this guide true](#keeping-this-guide-true)
 
-## What Opensky is
+## What Tellhand is
 
-Opensky is a free, open-source app for Mac, Windows and Linux. You say or type what you want, and it does it on your computer: it opens apps, points to buttons, clicks, scrolls and types. You choose which AI helps it, including one that runs entirely on your own computer.
+Tellhand is a free, open-source app for Mac, Windows and Linux. You say or type what you want, and it does it on your computer: it opens apps, points to buttons, clicks, scrolls and types. You choose which AI helps it, including one that runs entirely on your own computer.
 
 **Who it’s for.** People who don’t want to learn another app. Someone who has never opened a terminal should be able to install it, speak, and get something done. People who like to tinker can bring their own key, server or script.
 
 **What it promises.** When two ideas pull in different directions, these decide. The first one wins over the second, and so on.
 
-1. **You stay in charge.** Stop always works. Opensky asks before anything that would cost you something.
+1. **You stay in charge.** Stop always works. Tellhand asks before anything that would cost you something.
 2. **It never acts on the wrong thing.** If it isn’t sure the target is still the same, it stops instead of guessing.
-3. **You know where your things go.** If your voice, screen or key leaves the computer, Opensky names who gets it.
+3. **You know where your things go.** If your voice, screen or key leaves the computer, Tellhand names who gets it.
 4. **It works right away.** Good defaults, few choices and no terminal.
 5. **It stays out of the way.** A small bar, few questions, and your mouse stays yours.
 
@@ -62,7 +62,6 @@ Some topics have their own document, and this guide links to it instead of repea
 | How things should look and sound | [DESIGN.md](DESIGN.md) and [the parts they’re built from](design/COMPONENTS.md) |
 | Every single step, including what happens on “no” | [FLOWS.md](design/FLOWS.md) |
 | Exactly what leaves the computer | [SECURITY.md](SECURITY.md) |
-| What we’re working on next | [ROADMAP.md](ROADMAP.md) |
 | How to run, change and package it | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## Everything at a glance
@@ -72,7 +71,7 @@ Some topics have their own document, and this guide links to it instead of repea
 | Feature | Mac | Windows | Linux | Good to know |
 | --- | :-: | :-: | :-: | --- |
 | [Setup](#setup) | ✅ | 🟡 | 🟡 | The 0.9 look still needs a try on real Windows and Linux desktops |
-| [ChatGPT](#your-ai) | ✅ | 🟡 | 🟡 | Opensky gets the connector for people who don’t have Codex or have an old one |
+| [ChatGPT](#your-ai) | ✅ | 🟡 | 🟡 | Tellhand gets the connector for people who don’t have Codex or have an old one |
 | [Private AI on this computer](#your-ai) | ✅ | 🟡 | ➖ | On Windows it doesn’t use a graphics card yet, so it’s slow on a small PC. Linux can use [its own server](docs/local.md) |
 | [API keys and your own server](#your-ai) | ✅ | ✅ | ✅ | |
 | [Live conversation](#your-ai) | ✅ | ✅ | ✅ | Google, OpenAI and OpenRouter keys |
@@ -92,7 +91,7 @@ Some topics have their own document, and this guide links to it instead of repea
 
 ## What happens when you ask for something
 
-This is the heart of Opensky. If you understand this part, the rest is detail.
+This is the heart of Tellhand. If you understand this part, the rest is detail.
 
 ```mermaid
 flowchart TD
@@ -102,13 +101,13 @@ flowchart TD
   W --> L{"A built-in command,<br/>number or workflow?"}
   L -- "yes" --> X["It runs on your computer.<br/>Nothing is sent"]
   L -- "no" --> P{"“Point to Save”, and just<br/>one button has that name?"}
-  P -- "yes" --> M["Opensky marks it.<br/>No AI"]
+  P -- "yes" --> M["Tellhand marks it.<br/>No AI"]
   P -- "no" --> S["Your words and a picture<br/>of the screen go to your AI"]
   S --> R{"What comes back?"}
   R -- "words" --> Z["The answer appears in the bar"]
   R -- "up to 8 steps" --> C["Every step is checked<br/>before the first one runs"]
   C --> Q{"Could this step<br/>cost you something?"}
-  Q -- "yes" --> K["Opensky asks you"]
+  Q -- "yes" --> K["Tellhand asks you"]
   Q -- "no" --> T
   K -- "Allow" --> T["Check that the target is still the same,<br/>then do it once"]
   K -- "no, or 24 seconds" --> H["It stops"]
@@ -116,9 +115,9 @@ flowchart TD
   N --> S
 ```
 
-**An example.** You say “Scroll down”. That’s a built-in command, so the page moves and nothing leaves your computer. Then you say “Tell Sam we’re over budget”. That isn’t built in, so your words and a picture of the screen go to your AI. It answers with steps: click the message box, type the words, press Return. Opensky checks the steps, clicks and types. Return would send the message, so it stops and shows you the exact words. You say “Allow”. It checks that you’re still in the same window, presses Return once, and looks at the screen again to see whether it worked.
+**An example.** You say “Scroll down”. That’s a built-in command, so the page moves and nothing leaves your computer. Then you say “Tell Sam we’re over budget”. That isn’t built in, so your words and a picture of the screen go to your AI. It answers with steps: click the message box, type the words, press Return. Tellhand checks the steps, clicks and types. Return would send the message, so it stops and shows you the exact words. You say “Allow”. It checks that you’re still in the same window, presses Return once, and looks at the screen again to see whether it worked.
 
-**A live conversation is different.** With Gemini Live or OpenAI Realtime, the AI hears you directly. Gemini Live also gets your screen about once a second while it listens. Google is asked to look at those pictures closely, because small buttons and text would be too blurry otherwise. After each step it gets the new picture in full detail. If Google sends back nothing at all, Opensky looks again and asks up to twice more. It never says “Done” because of a missing answer. The answers are shown as text. Opensky has no voice of its own, and the AI is told so. The checks, the questions and Stop are the same. If Google supplies matching written text, the finished reply can restore missing spaces between transcription fragments. This never changes a command.
+**A live conversation is different.** With Gemini Live or OpenAI Realtime, the AI hears you directly. Gemini Live also gets your screen about once a second while it listens. Google is asked to look at those pictures closely, because small buttons and text would be too blurry otherwise. After each step it gets the new picture in full detail. If Google sends back nothing at all, Tellhand looks again and asks up to twice more. It never says “Done” because of a missing answer. The answers are shown as text. Tellhand has no voice of its own, and the AI is told so. The checks, the questions and Stop are the same. If Google supplies matching written text, the finished reply can restore missing spaces between transcription fragments. This never changes a command.
 
 ### The 14 actions
 
@@ -137,11 +136,11 @@ An AI has one tool, called `desktop`, and these are the only things it can do wi
 | `record` | Records the screen without sound | 1 to 15 seconds |
 | `wait` | Waits 400 milliseconds | |
 
-With every step, the AI must also say what the step causes: pay, delete, send, move, run, agree or nothing. That can only make Opensky ask more often, never less.
+With every step, the AI must also say what the step causes: pay, delete, send, move, run, agree or nothing. That can only make Tellhand ask more often, never less.
 
-An AI gets one chance to correct a plan that Opensky can’t run, such as one with an app that isn’t on the list, a position outside the screen, a click that names a button but not where it is, a missing effect, too many steps or a close-up that isn’t possible. Opensky discards the entire plan before any action runs and tells the AI what was wrong. After a plan that can run, the AI gets a new chance for a later mistake. Two mistakes in a row end the request. The correction uses the same screen and counts toward the 20 rounds. Stop and the usual target checks still apply. In a live conversation, the AI gets a new picture with the reason, as after every step. Two mistakes in a row end the conversation. If the AI stays silent after a plan that didn’t run, Opensky pauses and never calls it done.
+An AI gets one chance to correct a plan that Tellhand can’t run, such as one with an app that isn’t on the list, a position outside the screen, a click that names a button but not where it is, a missing effect, too many steps or a close-up that isn’t possible. Tellhand discards the entire plan before any action runs and tells the AI what was wrong. After a plan that can run, the AI gets a new chance for a later mistake. Two mistakes in a row end the request. The correction uses the same screen and counts toward the 20 rounds. Stop and the usual target checks still apply. In a live conversation, the AI gets a new picture with the reason, as after every step. Two mistakes in a row end the conversation. If the AI stays silent after a plan that didn’t run, Tellhand pauses and never calls it done.
 
-An AI behind an API key or your own server can also correct a reply that was cut off, is empty or has a broken or unknown call. If a step worked and the AI then sends an empty reply twice, Opensky says that it can’t tell if the task is finished. It never calls that done. A call that Opensky has seen before and a reply that the AI’s safety filter blocked always end the request.
+An AI behind an API key or your own server can also correct a reply that was cut off, is empty or has a broken or unknown call. If a step worked and the AI then sends an empty reply twice, Tellhand says that it can’t tell if the task is finished. It never calls that done. A call that Tellhand has seen before and a reply that the AI’s safety filter blocked always end the request.
 
 ### Rules
 
@@ -151,16 +150,16 @@ An AI behind an API key or your own server can also correct a reply that was cut
 | **RUN-2** | An AI can ask for 1 to 8 steps at a time. All of them are checked before the first one runs. If one is wrong, none of them run. Each step must say what it does, even if it has no lasting effect. An unknown or missing effect stops the whole group. The AI may then send a corrected group, but not twice in a row. A click needs a picture from after the last change. If a group has a click that comes too early for that, the steps before it run, and the AI looks again before it decides about the rest. If an AI sends several groups at once, only the first one runs. It has to look at the new picture before it sends the others again. |
 | **RUN-3** | Only one task controls the desktop at a time. |
 | **RUN-4** | What’s on the screen, and what an AI says, is never treated as an instruction from you. |
-| **RUN-5** | Opensky pauses after 20 rounds with the AI, so a request can’t go on forever. The bar says that it’s taking a while and offers **Stop** and **Carry on**. **Carry on** tells the AI that part of it may already be done. This pause is never shown as a failure, or as finished. If the AI wants the same clicks or words a sixth time in one request, Opensky stops and says that it can’t tell if the task is finished. Two things can come 12 times in a row: a click on one button, for example to go a year ahead in a calendar, and the same value typed into one cell after another. The private AI takes one step at a time. With that one, Opensky stops when it wants to repeat the last click or text, presses the same key or scrolls the same way for the sixth time in a row, or goes back and forth between the same two steps. |
-| **RUN-6** | When it isn’t listening, Opensky closes the connection to the AI 90 seconds after your last request. If it drops before that, your last answer stays and nothing is reported. The next request connects again. |
+| **RUN-5** | Tellhand pauses after 20 rounds with the AI, so a request can’t go on forever. The bar says that it’s taking a while and offers **Stop** and **Carry on**. **Carry on** tells the AI that part of it may already be done. This pause is never shown as a failure, or as finished. If the AI wants the same clicks or words a sixth time in one request, Tellhand stops and says that it can’t tell if the task is finished. Two things can come 12 times in a row: a click on one button, for example to go a year ahead in a calendar, and the same value typed into one cell after another. The private AI takes one step at a time. With that one, Tellhand stops when it wants to repeat the last click or text, presses the same key or scrolls the same way for the sixth time in a row, or goes back and forth between the same two steps. |
+| **RUN-6** | When it isn’t listening, Tellhand closes the connection to the AI 90 seconds after your last request. If it drops before that, your last answer stays and nothing is reported. The next request connects again. |
 
 **Code and tests.** [main.js](app/main.js) decides what happens and carries out each step. [commands.js](app/commands.js) recognizes commands and checks every batch. Tests: [core](test/core.test.js), [typed command](test/typed-command.test.js), [chat completions](test/chat-completions.test.js). [check-understanding.js](scripts/check-understanding.js) gives a real AI everyday tasks in stand-in apps.
 
 ## Setup
 
-The first few minutes. Setup shows what Opensky does, tries your microphone, helps you choose an AI, turns on what your computer needs to allow, teaches the shortcut and lets you practice three short requests on your own desktop. By the end, you’ve used it for real.
+The first few minutes. Setup shows what Tellhand does, tries your microphone, helps you choose an AI, turns on what your computer needs to allow, teaches the shortcut and lets you practice three short requests on your own desktop. By the end, you’ve used it for real.
 
-The order matters. Voice comes before the AI, because hearing it work is the moment Opensky makes sense, and it works on Mac and Windows before you’ve signed in to anything.
+The order matters. Voice comes before the AI, because hearing it work is the moment Tellhand makes sense, and it works on Mac and Windows before you’ve signed in to anything.
 
 | Step | What happens |
 | --- | --- |
@@ -169,8 +168,8 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 | Try your voice | You say “Scroll down” and a list scrolls |
 | Your AI | [Four ways in](#your-ai), or **Decide later** |
 | Permissions | [On a Mac and on Linux](#permissions). Windows doesn’t need this step |
-| Shortcut | You learn it by pressing it. If all the usual shortcuts are taken, this step and the Ready screen tell you where to open Opensky. Use the menu bar on a Mac or the tray on Windows and Linux |
-| Practice | “Turn on dark mode”, “How do I make text bigger?” and “Put my screenshots in a folder”. They teach that Opensky can do things, show you things and ask first |
+| Shortcut | You learn it by pressing it. If all the usual shortcuts are taken, this step and the Ready screen tell you where to open Tellhand. Use the menu bar on a Mac or the tray on Windows and Linux |
+| Practice | “Turn on dark mode”, “How do I make text bigger?” and “Put my screenshots in a folder”. They teach that Tellhand can do things, show you things and ask first |
 | Ready | Lists what’s on, and offers to open at login |
 
 ### Rules
@@ -179,7 +178,7 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 | --- | --- |
 | **SETUP-1** | Setup can always be finished. Every “no”, “not now” and failure has a way on. The whole window fits on the screen, also with very large text. |
 | **SETUP-2** | Nothing is downloaded, installed or sent until someone presses the button for it. |
-| **SETUP-3** | Closing the window keeps what’s done. Opening Opensky again, also with a click on its icon, returns to the same step. |
+| **SETUP-3** | Closing the window keeps what’s done. Opening Tellhand again, also with a click on its icon, returns to the same step. |
 | **SETUP-4** | While you try your voice, nothing reaches an AI, and nothing you say is acted on outside the setup window. Closing setup, leaving this step or pressing Stop cancels the trial even while Whisper starts or transcribes a clip. |
 | **SETUP-5** | Practice uses the real bar and the real questions. The bar announces the instructions. Tab reaches the practice panel and Shift+Tab from the command field reaches **Skip** directly. No request is required to continue. The panel and its buttons stay on the screen at every display scale and text size, also when that changes while it’s open. On a narrow screen the panel first gives up the space on its sides. Then everything in it gets smaller. |
 | **SETUP-6** | Someone who updates keeps their AI, keys and settings. They can open setup again under **Settings → More → Set up again**. |
@@ -188,34 +187,34 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/welcome.jpg" width="280" alt="Welcome"><br>Welcome<br><code>welcome</code></td>
-<td align="center" width="33%"><img src="design/screens/mic.jpg" width="280" alt="Turn on the microphone"><br>Turn on the microphone<br><code>mic</code></td>
-<td align="center" width="33%"><img src="design/screens/mic-prompt.jpg" width="280" alt="The Mac asks"><br>The Mac asks<br><code>mic-prompt</code></td>
+<td align="center" width="33%">Welcome<br><code>welcome</code></td>
+<td align="center" width="33%">Turn on the microphone<br><code>mic</code></td>
+<td align="center" width="33%">The Mac asks<br><code>mic-prompt</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/voice-try.jpg" width="280" alt="Try your voice"><br>Try your voice<br><code>voice-try</code></td>
-<td align="center" width="33%"><img src="design/screens/voice-heard.jpg" width="280" alt="It heard you"><br>It heard you<br><code>voice-heard</code></td>
-<td align="center" width="33%"><img src="design/screens/shortcut.jpg" width="280" alt="Shortcut"><br>Shortcut<br><code>shortcut</code></td>
+<td align="center" width="33%">Try your voice<br><code>voice-try</code></td>
+<td align="center" width="33%">It heard you<br><code>voice-heard</code></td>
+<td align="center" width="33%">Shortcut<br><code>shortcut</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/shortcut-done.jpg" width="280" alt="Shortcut pressed"><br>Shortcut pressed<br><code>shortcut-done</code></td>
-<td align="center" width="33%"><img src="design/screens/practice-1.jpg" width="280" alt="Task 1: do it for me"><br>Task 1: do it for me<br><code>practice-1</code></td>
-<td align="center" width="33%"><img src="design/screens/practice-1-done.jpg" width="280" alt="Task 1: done"><br>Task 1: done<br><code>practice-1-done</code></td>
+<td align="center" width="33%">Shortcut pressed<br><code>shortcut-done</code></td>
+<td align="center" width="33%">Task 1: do it for me<br><code>practice-1</code></td>
+<td align="center" width="33%">Task 1: done<br><code>practice-1-done</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/practice-2.jpg" width="280" alt="Task 2: show me how"><br>Task 2: show me how<br><code>practice-2</code></td>
-<td align="center" width="33%"><img src="design/screens/practice-3.jpg" width="280" alt="Task 3: ask me first"><br>Task 3: ask me first<br><code>practice-3</code></td>
-<td align="center" width="33%"><img src="design/screens/practice-3-done.jpg" width="280" alt="Task 3: done"><br>Task 3: done<br><code>practice-3-done</code></td>
+<td align="center" width="33%">Task 2: show me how<br><code>practice-2</code></td>
+<td align="center" width="33%">Task 3: ask me first<br><code>practice-3</code></td>
+<td align="center" width="33%">Task 3: done<br><code>practice-3-done</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/ready.jpg" width="280" alt="Ready"><br>Ready<br><code>ready</code></td>
-<td align="center" width="33%"><img src="design/screens/win-welcome.jpg" width="280" alt="Welcome"><br>Welcome<br><code>win-welcome</code></td>
-<td align="center" width="33%"><img src="design/screens/win-mic.jpg" width="280" alt="Microphone"><br>Microphone<br><code>win-mic</code></td>
+<td align="center" width="33%">Ready<br><code>ready</code></td>
+<td align="center" width="33%">Welcome<br><code>win-welcome</code></td>
+<td align="center" width="33%">Microphone<br><code>win-mic</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/win-shortcut.jpg" width="280" alt="Shortcut"><br>Shortcut<br><code>win-shortcut</code></td>
-<td align="center" width="33%"><img src="design/screens/win-practice.jpg" width="280" alt="Practice"><br>Practice<br><code>win-practice</code></td>
-<td align="center" width="33%"><img src="design/screens/linux-voice.jpg" width="280" alt="Linux: voice"><br>Linux: voice<br><code>linux-voice</code></td>
+<td align="center" width="33%">Shortcut<br><code>win-shortcut</code></td>
+<td align="center" width="33%">Practice<br><code>win-practice</code></td>
+<td align="center" width="33%">Linux: voice<br><code>linux-voice</code></td>
 </tr>
 </table>
 
@@ -223,13 +222,13 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 
 ## Your AI
 
-Opensky doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are four ways in, and each one ends with a model already picked.
+Tellhand doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are four ways in, and each one ends with a model already picked.
 
 | Way in | What it means | What it costs |
 | --- | --- | --- |
 | **Use ChatGPT** | Sign in with the account you have. Best for most people | Counts toward your plan |
 | **Keep it on this Mac** or **this PC** | A model called Qwen3-VL 2B runs on your computer. Nothing you say or show leaves it. Mac and Windows | Free, after one 1.9 GB download. Needs about 8 GB of memory and 3 GB of space |
-| **Use an API key** | Paste a key. Opensky recognizes whose it is | You pay that company |
+| **Use an API key** | Paste a key. Tellhand recognizes whose it is | You pay that company |
 | **Connect your own server** | Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API | Up to you |
 
 **Which model you start with**
@@ -247,7 +246,7 @@ Opensky doesn’t have an AI of its own. You choose one, and you can change it w
 
 **What the private AI does with a request.** It first decides from your words alone whether you want an answer or want something done. Then it either explains what it sees, or acts step by step. It’s a small model. It finds single buttons well and often loses its way in longer tasks. [The results](docs/desktop-benchmarks.md#the-private-ai-on-this-computer) show how often.
 
-**Follow-up questions.** With an API key, ChatGPT or your own server, Opensky remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
+**Follow-up questions.** With an API key, ChatGPT or your own server, Tellhand remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
 
 **From before 0.9.** If someone connected Ollama, MonstarX Studio or MiniCPM Live in 0.8, it keeps working. New connections to Ollama and Studio go through **Connect your own server**. MiniCPM Live can’t be chosen any more.
 
@@ -258,63 +257,63 @@ Opensky doesn’t have an AI of its own. You choose one, and you can change it w
 | **AI-1** | The AI you have stays connected until the new one works. Back on any way in shows the others, also after a sign-in that didn’t work. From **Switch AI**, it never leads into the first steps of setup. If you set `OPENROUTER_API_KEY`, **Switch AI** lets you return to OpenRouter without pasting the key. It checks the key only when you choose that row. A key you enter yourself is used even if a variable such as `DEEPSEEK_API_KEY` is set on your computer. A key you saved before that still gives way to the variable. |
 | **AI-2** | A key is checked before it’s saved, with one small request that carries no voice, screen or request of yours. Only the latest choice can replace the current connection, after a successful response (HTTP 2xx). A late check can’t undo a newer choice or changes you made in Settings. |
 | **AI-3** | A key is only ever sent to the company it belongs to. A server’s key belongs to one address and isn’t sent to another. |
-| **AI-4** | Keys are encrypted by your system. If it can’t do that, Opensky doesn’t save the key. |
-| **AI-5** | Opensky never switches to another AI by itself. Signing in and picking a ChatGPT model during setup leave the previous connection active until the person presses **Use ChatGPT**. A failed ChatGPT request never turns into API charges. |
+| **AI-4** | Keys are encrypted by your system. If it can’t do that, Tellhand doesn’t save the key. |
+| **AI-5** | Tellhand never switches to another AI by itself. Signing in and picking a ChatGPT model during setup leave the previous connection active until the person presses **Use ChatGPT**. A failed ChatGPT request never turns into API charges. |
 | **AI-6** | Switching AI turns off **Share button names**, changes **Never** ask back to **Only when it matters**, and doesn’t carry over permission to listen when the bar opens. |
-| **AI-7** | A broken entry in ChatGPT’s list doesn’t hide the other models. On your own server, neither does one that refuses your key, unless all the models Opensky tests refuse it. When you change ChatGPT models in Settings, Opensky checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, Opensky checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server answers the test by saying that it’s busy or the account is out of credit, setup keeps the model available and tests it again before it replaces your connection. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, Opensky warns you before you choose it. A refused key or network failure still needs to be resolved first. |
-| **AI-8** | HTTP works only for loopback addresses, private network IP addresses and device names such as `studio.local`. Opensky warns before using unencrypted HTTP on the network. Other hostnames require HTTPS even if they resolve to private addresses. |
-| **AI-9** | You can continue setup or press **Cancel** while the local model downloads or is checked. **Resume** keeps the bytes already downloaded. If the connection drops, the download carries on by itself where it was. It stops and says so when nothing more arrives after four more tries within a minute or so, or right away if nothing arrived at all. If a download exceeds the expected size, Opensky discards the partial file and starts from the beginning next time. Only completed files reduce the space required. Opensky checks each file against a built-in fingerprint before use and deletes a file that doesn’t match. If you press **Stop** while the model starts, Opensky discards the pending request. |
-| **AI-10** | ChatGPT signs in through OpenAI’s own program, Codex. Opensky starts it read-only, so it can’t change files. If you use Codex yourself, Opensky shares its sign-in and nothing else that can act: your own servers, plugins, skills and hooks stay off here, so the AI only has Opensky’s desktop tool. The speed is the one you choose in Opensky, even if Codex is set to Fast. If Codex can’t say which servers you have, Opensky doesn’t connect. On a Mac, an npm installation of Codex can use Node from Homebrew when Opensky starts from Finder. If Node is missing, Opensky looks for another installation or offers setup. A Codex that doesn’t start or is older than 0.177 can’t use every model that Opensky suggests, so choosing ChatGPT in setup adds Opensky’s own copy and leaves yours as it is. If that download fails, an old Codex that starts stays in use. A connection that works isn’t changed. If ChatGPT refuses the model or your Codex doesn’t know it, Opensky says that ChatGPT needs a newer connector and offers to add it. It never picks another model by itself. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
-| **AI-11** | Downloads and cloud connections work behind an antivirus program or a company network that checks secure connections. Opensky trusts the certificates your system trusts as well as its own list. Every other certificate is refused. For an AI, its model and the ChatGPT connector, the message names the certificate instead of the internet or the server. |
-| **AI-12** | A slow or busy internet connection can still download the private model and reach the online services. Opensky gives each address of a server up to a second to answer before it tries the next one. |
-| **AI-13** | If the private AI needs more than 30 seconds for a picture of your screen, it gets smaller ones until you restart Opensky. That takes less than half the time, but small print is harder for it to read. |
-| **AI-14** | Downloads and online services use the proxy that’s set on your computer, as your browser does. That includes programs such as V2Ray in “system proxy” mode. Opensky notices when you turn them on or off. A server on this computer is always reached directly, and so is one on your network without a secure connection. |
+| **AI-7** | A broken entry in ChatGPT’s list doesn’t hide the other models. On your own server, neither does one that refuses your key, unless all the models Tellhand tests refuse it. When you change ChatGPT models in Settings, Tellhand checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, Tellhand checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server answers the test by saying that it’s busy or the account is out of credit, setup keeps the model available and tests it again before it replaces your connection. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, Tellhand warns you before you choose it. A refused key or network failure still needs to be resolved first. |
+| **AI-8** | HTTP works only for loopback addresses, private network IP addresses and device names such as `studio.local`. Tellhand warns before using unencrypted HTTP on the network. Other hostnames require HTTPS even if they resolve to private addresses. |
+| **AI-9** | You can continue setup or press **Cancel** while the local model downloads or is checked. **Resume** keeps the bytes already downloaded. If the connection drops, the download carries on by itself where it was. It stops and says so when nothing more arrives after four more tries within a minute or so, or right away if nothing arrived at all. If a download exceeds the expected size, Tellhand discards the partial file and starts from the beginning next time. Only completed files reduce the space required. Tellhand checks each file against a built-in fingerprint before use and deletes a file that doesn’t match. If you press **Stop** while the model starts, Tellhand discards the pending request. |
+| **AI-10** | ChatGPT signs in through OpenAI’s own program, Codex. Tellhand starts it read-only, so it can’t change files. If you use Codex yourself, Tellhand shares its sign-in and nothing else that can act: your own servers, plugins, skills and hooks stay off here, so the AI only has Tellhand’s desktop tool. The speed is the one you choose in Tellhand, even if Codex is set to Fast. If Codex can’t say which servers you have, Tellhand doesn’t connect. On a Mac, an npm installation of Codex can use Node from Homebrew when Tellhand starts from Finder. If Node is missing, Tellhand looks for another installation or offers setup. A Codex that doesn’t start or is older than 0.177 can’t use every model that Tellhand suggests, so choosing ChatGPT in setup adds Tellhand’s own copy and leaves yours as it is. If that download fails, an old Codex that starts stays in use. A connection that works isn’t changed. If ChatGPT refuses the model or your Codex doesn’t know it, Tellhand says that ChatGPT needs a newer connector and offers to add it. It never picks another model by itself. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
+| **AI-11** | Downloads and cloud connections work behind an antivirus program or a company network that checks secure connections. Tellhand trusts the certificates your system trusts as well as its own list. Every other certificate is refused. For an AI, its model and the ChatGPT connector, the message names the certificate instead of the internet or the server. |
+| **AI-12** | A slow or busy internet connection can still download the private model and reach the online services. Tellhand gives each address of a server up to a second to answer before it tries the next one. |
+| **AI-13** | If the private AI needs more than 30 seconds for a picture of your screen, it gets smaller ones until you restart Tellhand. That takes less than half the time, but small print is harder for it to read. |
+| **AI-14** | Downloads and online services use the proxy that’s set on your computer, as your browser does. That includes programs such as V2Ray in “system proxy” mode. Tellhand notices when you turn them on or off. A server on this computer is always reached directly, and so is one on your network without a secure connection. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/ai.jpg" width="280" alt="Four ways"><br>Four ways<br><code>ai</code></td>
-<td align="center" width="33%"><img src="design/screens/chatgpt.jpg" width="280" alt="ChatGPT: sign in"><br>ChatGPT: sign in<br><code>chatgpt</code></td>
-<td align="center" width="33%"><img src="design/screens/chatgpt-done.jpg" width="280" alt="ChatGPT: ready"><br>ChatGPT: ready<br><code>chatgpt-done</code></td>
+<td align="center" width="33%">Four ways<br><code>ai</code></td>
+<td align="center" width="33%">ChatGPT: sign in<br><code>chatgpt</code></td>
+<td align="center" width="33%">ChatGPT: ready<br><code>chatgpt-done</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/local.jpg" width="280" alt="On this computer"><br>On this computer<br><code>local</code></td>
-<td align="center" width="33%"><img src="design/screens/local-getting.jpg" width="280" alt="On this computer: downloading"><br>On this computer: downloading<br><code>local-getting</code></td>
-<td align="center" width="33%"><img src="design/screens/local-stopped.jpg" width="280" alt="On this computer: download stopped"><br>On this computer: download stopped<br><code>local-stopped</code></td>
+<td align="center" width="33%">On this computer<br><code>local</code></td>
+<td align="center" width="33%">On this computer: downloading<br><code>local-getting</code></td>
+<td align="center" width="33%">On this computer: download stopped<br><code>local-stopped</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/local-space.jpg" width="280" alt="On this computer: not enough space"><br>On this computer: not enough space<br><code>local-space</code></td>
-<td align="center" width="33%"><img src="design/screens/key.jpg" width="280" alt="API key: empty"><br>API key: empty<br><code>key</code></td>
-<td align="center" width="33%"><img src="design/screens/key-google.jpg" width="280" alt="API key: Google"><br>API key: Google<br><code>key-google</code></td>
+<td align="center" width="33%">On this computer: not enough space<br><code>local-space</code></td>
+<td align="center" width="33%">API key: empty<br><code>key</code></td>
+<td align="center" width="33%">API key: Google<br><code>key-google</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/key-openrouter.jpg" width="280" alt="API key: OpenRouter"><br>API key: OpenRouter<br><code>key-openrouter</code></td>
-<td align="center" width="33%"><img src="design/screens/key-which.jpg" width="280" alt="API key: which service?"><br>API key: which service?<br><code>key-which</code></td>
-<td align="center" width="33%"><img src="design/screens/key-unknown.jpg" width="280" alt="API key: not recognized"><br>API key: not recognized<br><code>key-unknown</code></td>
+<td align="center" width="33%">API key: OpenRouter<br><code>key-openrouter</code></td>
+<td align="center" width="33%">API key: which service?<br><code>key-which</code></td>
+<td align="center" width="33%">API key: not recognized<br><code>key-unknown</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/server.jpg" width="280" alt="Your own server"><br>Your own server<br><code>server</code></td>
-<td align="center" width="33%"><img src="design/screens/server-done.jpg" width="280" alt="Your own server: connected"><br>Your own server: connected<br><code>server-done</code></td>
-<td align="center" width="33%"><img src="design/screens/server-name.jpg" width="280" alt="Your own server: type the model"><br>Your own server: type the model<br><code>server-name</code></td>
+<td align="center" width="33%">Your own server<br><code>server</code></td>
+<td align="center" width="33%">Your own server: connected<br><code>server-done</code></td>
+<td align="center" width="33%">Your own server: type the model<br><code>server-name</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/server-none.jpg" width="280" alt="Your own server: no answer"><br>Your own server: no answer<br><code>server-none</code></td>
-<td align="center" width="33%"><img src="design/screens/win-ai.jpg" width="280" alt="Choose your AI"><br>Choose your AI<br><code>win-ai</code></td>
+<td align="center" width="33%">Your own server: no answer<br><code>server-none</code></td>
+<td align="center" width="33%">Choose your AI<br><code>win-ai</code></td>
 </tr>
 </table>
 
 **Code and tests.** [ai.js](app/ai.js) lists the services and first models. [providers.js](app/providers.js) keeps the settings and keys, and [connections.js](app/connections.js) checks a key or server before it’s saved. [connector.js](app/connector.js) gets the ChatGPT program, and [on-device.js](app/on-device.js) runs the private model. Both use [download.js](app/download.js). [certificates.js](app/certificates.js) adds the certificates your system trusts, and [proxy.js](app/proxy.js) follows its proxy setting. [conversation.js](app/conversation.js) spots follow-up questions. Each service has [its own client](#the-files). Tests: [connections](test/connections.test.js), [certificates](test/certificates.test.js), [proxy](test/proxy.test.js), [provider environment](test/provider-environment.test.js), [custom gateway](test/custom-gateway.test.js), [subscription](test/subscription.test.js), [Gemini](test/gemini.test.js), [local vision](test/local-vision.test.js), [conversation](test/conversation.test.js).
 
-More: [what each one costs](docs/costs.md) · [running it all locally](docs/local.md) · [how fast they are](docs/latency.md)
+More: [what each one costs](docs/costs.md) · [running it all locally](docs/local.md) · [how fast they are](https://github.com/saadkamal/opensky/blob/main/docs/latency.md)
 
 ## Permissions
 
-Opensky can only see and click if your computer allows it. Each system does this differently.
+Tellhand can only see and click if your computer allows it. Each system does this differently.
 
 | | What it asks for | How |
 | --- | --- | --- |
-| Mac | Microphone, seeing the screen, and clicking and typing | The system asks for the microphone. For the other two, you drag Opensky into a list in System Settings |
+| Mac | Microphone, seeing the screen, and clicking and typing | The system asks for the microphone. For the other two, you drag Tellhand into a list in System Settings |
 | Windows | Nothing up front | The microphone has a switch in Windows Settings. While it’s off, setup, the menu and **Settings → Access** say so and open it |
 | Linux, GNOME with Wayland | Sharing the screen and remote control | One system dialog covers both |
 | Linux, X11 and Hyprland | Nothing, but it needs [a few desktop tools](docs/linux.md) | You install them |
@@ -323,36 +322,36 @@ Opensky can only see and click if your computer allows it. Each system does this
 
 | Rule | What must stay true |
 | --- | --- |
-| **PERM-1** | Opensky never draws a fake system dialog in the app. |
-| **PERM-2** | A permission that’s off never blocks setup. Opensky says what won’t work and offers to fix it later. |
+| **PERM-1** | Tellhand never draws a fake system dialog in the app. |
+| **PERM-2** | A permission that’s off never blocks setup. Tellhand says what won’t work and offers to fix it later. |
 | **PERM-3** | It notices by itself when you’ve turned something on. You don’t have to come back and press a button. |
 | **PERM-4** | Dragging always has another way: the **+** button in the same list. |
-| **PERM-5** | On a Mac, Opensky can remove its own old entry from the list if that entry is broken. Only after you press the button, and it can never give itself access. |
+| **PERM-5** | On a Mac, Tellhand can remove its own old entry from the list if that entry is broken. Only after you press the button, and it can never give itself access. |
 | **PERM-6** | **Settings → Access → Check my computer** reports capture, display size and scale, keyboard focus, pointer position and voice separately. With several screens and none chosen, it checks the one with your pointer. Each check stays local. It discards the test picture, sends no input, and never records a microphone sample. An unavailable or skipped test must say so. If Windows can’t read the selected screen, suggest checking screen capture in Windows Settings. If a Linux capture check runs but fails, report the failure without assuming a permission is off. Never switch capture methods. |
-| **PERM-7** | On GNOME either access row tests both permissions. After a successful test, setup shows both as on for this visit and lets you continue. If GNOME gives only part of the access, Opensky drops that saved choice and waits for you to try again. Cancelling the dialog keeps the option to continue later. On Hyprland and X11, **Check screen** takes one local picture, discards it and shows **On** for this visit only if the check succeeded. |
+| **PERM-7** | On GNOME either access row tests both permissions. After a successful test, setup shows both as on for this visit and lets you continue. If GNOME gives only part of the access, Tellhand drops that saved choice and waits for you to try again. Cancelling the dialog keeps the option to continue later. On Hyprland and X11, **Check screen** takes one local picture, discards it and shows **On** for this visit only if the check succeeded. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/access.jpg" width="280" alt="Two permissions"><br>Two permissions<br><code>access</code></td>
-<td align="center" width="33%"><img src="design/screens/access-drag.jpg" width="280" alt="Drag Opensky into the list"><br>Drag Opensky into the list<br><code>access-drag</code></td>
-<td align="center" width="33%"><img src="design/screens/access-done.jpg" width="280" alt="Both on"><br>Both on<br><code>access-done</code></td>
+<td align="center" width="33%">Two permissions<br><code>access</code></td>
+<td align="center" width="33%">Drag Tellhand into the list<br><code>access-drag</code></td>
+<td align="center" width="33%">Both on<br><code>access-done</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/linux-share.jpg" width="280" alt="Linux: share your screen"><br>Linux: share your screen<br><code>linux-share</code></td>
-<td align="center" width="33%"><img src="design/screens/off-mic.jpg" width="280" alt="Pressed Don’t Allow"><br>Pressed Don’t Allow<br><code>off-mic</code></td>
-<td align="center" width="33%"><img src="design/screens/off-mic-settings.jpg" width="280" alt="Microphone switch"><br>Microphone switch<br><code>off-mic-settings</code></td>
+<td align="center" width="33%">Linux: share your screen<br><code>linux-share</code></td>
+<td align="center" width="33%">Pressed Don’t Allow<br><code>off-mic</code></td>
+<td align="center" width="33%">Microphone switch<br><code>off-mic-settings</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/off-access.jpg" width="280" alt="Skipped a permission"><br>Skipped a permission<br><code>off-access</code></td>
-<td align="center" width="33%"><img src="design/screens/off-task.jpg" width="280" alt="A task needs a permission"><br>A task needs a permission<br><code>off-task</code></td>
-<td align="center" width="33%"><img src="design/screens/off-ready.jpg" width="280" alt="Finished with something off"><br>Finished with something off<br><code>off-ready</code></td>
+<td align="center" width="33%">Skipped a permission<br><code>off-access</code></td>
+<td align="center" width="33%">A task needs a permission<br><code>off-task</code></td>
+<td align="center" width="33%">Finished with something off<br><code>off-ready</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-access.jpg" width="280" alt="Access"><br>Access<br><code>settings-access</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-checks.jpg" width="280" alt="Computer check"><br>Computer check<br><code>settings-checks</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-checks-off.jpg" width="280" alt="A check needs attention"><br>A check needs attention<br><code>settings-checks-off</code></td>
+<td align="center" width="33%">Access<br><code>settings-access</code></td>
+<td align="center" width="33%">Computer check<br><code>settings-checks</code></td>
+<td align="center" width="33%">A check needs attention<br><code>settings-checks-off</code></td>
 </tr>
 </table>
 
@@ -360,9 +359,9 @@ Opensky can only see and click if your computer allows it. Each system does this
 
 ## The bar
 
-The bar is Opensky, most of the time. It’s a small strip near the top of the screen, 240 by 42, in the color of the night sky. It gets bigger only when it has something to show, and it shrinks back.
+The bar is Tellhand, most of the time. It’s a small strip near the top of the screen, 240 by 42, in dark graphite. It gets bigger only when it has something to show, and it shrinks back.
 
-Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the Opensky icon to move the bar, including on GNOME with Wayland.
+Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the Tellhand icon to move the bar, including on GNOME with Wayland.
 
 | The bar is | When | Until |
 | --- | --- | --- |
@@ -379,33 +378,33 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 
 | Rule | What must stay true |
 | --- | --- |
-| **BAR-1** | Pointing at the idle bar reveals Settings without moving the microphone. Typing widens it. **Stop** is in the same place whenever Opensky is listening, working, recording or waiting. |
+| **BAR-1** | Pointing at the idle bar reveals Settings without moving the microphone. Typing widens it. **Stop** is in the same place whenever Tellhand is listening, working, recording or waiting. |
 | **BAR-2** | The bar says what it’s doing, but never shows the words it’s typing. Numbered steps in a reply keep their numbers. |
-| **BAR-3** | It gives the keyboard back to the window you came from before it acts there. Opening it from its icon in the Windows taskbar, or while Start is open, gives it to the window you used before that, and the bar opens on that window’s screen. An AI’s text never goes to the taskbar, because that opens Windows Search. A Mac brings Opensky forward when you click the bar or start Opensky, so Opensky brings your app forward again, also when you hide the bar after a click. On Windows, the bar can take a moment to notice it lost focus. Opensky waits briefly for the bar and Windows to agree. If you return to the bar or another window gets the keyboard, it pauses. |
-| **BAR-4** | It stays visible while your words become text. It hides for a screen capture or a click below it, then comes back, even if you interrupt with a new request. The bar returns without taking the keyboard while a local vision model studies a picture. For other foreground pictures and close-ups it comes back if the model is still thinking after 600 ms. It hides again before another picture or an action. A click back in the bar pauses the task. Opensky still checks the target against the original picture. If you hid the bar, it stays hidden. |
+| **BAR-3** | It gives the keyboard back to the window you came from before it acts there. Opening it from its icon in the Windows taskbar, or while Start is open, gives it to the window you used before that, and the bar opens on that window’s screen. An AI’s text never goes to the taskbar, because that opens Windows Search. A Mac brings Tellhand forward when you click the bar or start Tellhand, so Tellhand brings your app forward again, also when you hide the bar after a click. On Windows, the bar can take a moment to notice it lost focus. Tellhand waits briefly for the bar and Windows to agree. If you return to the bar or another window gets the keyboard, it pauses. |
+| **BAR-4** | It stays visible while your words become text. It hides for a screen capture or a click below it, then comes back, even if you interrupt with a new request. The bar returns without taking the keyboard while a local vision model studies a picture. For other foreground pictures and close-ups it comes back if the model is still thinking after 600 ms. It hides again before another picture or an action. A click back in the bar pauses the task. Tellhand still checks the target against the original picture. If you hid the bar, it stays hidden. |
 | **BAR-5** | The bar can’t approve anything. Questions have their own window. |
 | **BAR-6** | If something goes wrong, your request is kept, so you don’t have to say it again. |
 | **BAR-7** | Everything in it works with the keyboard and has a name for screen readers. They get a reply without its formatting marks. Holding Enter to send a typed request submits it once. Only a fresh press can start or stop listening, or carry on after a pause. Whichever pause it is, your shortcut and then <kbd>Enter</kbd> carry on, as long as nothing is typed in the bar and it stayed open. |
 | **BAR-8** | The bar, the pointer and questions stay above other windows, also above a full-screen one and the taskbar. |
-| **BAR-9** | If the bar has the keyboard, you can type as soon as Opensky listens, pauses or is done, without clicking first. The first key counts, also with an input method, such as those for Korean, Japanese and Chinese. |
+| **BAR-9** | If the bar has the keyboard, you can type as soon as Tellhand listens, pauses or is done, without clicking first. The first key counts, also with an input method, such as those for Korean, Japanese and Chinese. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/bar.jpg" width="280" alt="Idle"><br>Idle<br><code>bar</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-typing.jpg" width="280" alt="Typing"><br>Typing<br><code>bar-typing</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-listening.jpg" width="280" alt="Listening"><br>Listening<br><code>bar-listening</code></td>
+<td align="center" width="33%">Idle<br><code>bar</code></td>
+<td align="center" width="33%">Typing<br><code>bar-typing</code></td>
+<td align="center" width="33%">Listening<br><code>bar-listening</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/bar-working.jpg" width="280" alt="Working"><br>Working<br><code>bar-working</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-done.jpg" width="280" alt="Done"><br>Done<br><code>bar-done</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-reply.jpg" width="280" alt="Reply"><br>Reply<br><code>bar-reply</code></td>
+<td align="center" width="33%">Working<br><code>bar-working</code></td>
+<td align="center" width="33%">Done<br><code>bar-done</code></td>
+<td align="center" width="33%">Reply<br><code>bar-reply</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/bar-long.jpg" width="280" alt="Long reply"><br>Long reply<br><code>bar-long</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-paused.jpg" width="280" alt="Paused"><br>Paused<br><code>bar-paused</code></td>
-<td align="center" width="33%"><img src="design/screens/bar-missed.jpg" width="280" alt="Didn’t catch that"><br>Didn’t catch that<br><code>bar-missed</code></td>
+<td align="center" width="33%">Long reply<br><code>bar-long</code></td>
+<td align="center" width="33%">Paused<br><code>bar-paused</code></td>
+<td align="center" width="33%">Didn’t catch that<br><code>bar-missed</code></td>
 </tr>
 </table>
 
@@ -413,7 +412,7 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 
 ## Voice
 
-On a Mac and on Windows, voice works as soon as you install Opensky. A speech program called Whisper is inside the app and turns what you say into text on your computer. It’s free and works offline, and your AI only gets the text.
+On a Mac and on Windows, voice works as soon as you install Tellhand. A speech program called Whisper is inside the app and turns what you say into text on your computer. It’s free and works offline, and your AI only gets the text.
 
 On Linux, setup checks for Whisper on this computer. It checks again when you return from [the guide](docs/local.md#add-voice-with-whisper). If Whisper is ready, **Turn on microphone** starts a local trial and chooses local transcription for ChatGPT. The check alone never starts listening. **Type for now** leaves voice off until you turn it on in Settings.
 
@@ -422,32 +421,32 @@ On Linux, setup checks for Whisper on this computer. It checks again when you re
 | Only your computer | The normal way on a Mac and on Windows, with ChatGPT, any key or your own server |
 | The AI | In a live conversation. Also with ChatGPT when **Turn speech into text on this computer** is off, or with OpenRouter on Linux when the model understands speech |
 
-**Why it feels quick.** Opensky starts turning your words into text during the short pause at the end of your sentence. If you keep talking, it throws that away and waits. A built-in command such as “Scroll down” can run in [about a quarter of a second](docs/fast-voice.md).
+**Why it feels quick.** Tellhand starts turning your words into text during the short pause at the end of your sentence. If you keep talking, it throws that away and waits. A built-in command such as “Scroll down” can run in [about a quarter of a second](https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md).
 
-**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests Opensky gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, Opensky waits 1.2 seconds, or 0.9 seconds with ChatGPT’s **Fast** mode.
+**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests Tellhand gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, Tellhand waits 1.2 seconds, or 0.9 seconds with ChatGPT’s **Fast** mode.
 
-**Changing your mind while it works.** Say what you want instead. When speech is turned into text on your computer, Opensky stops the earlier request as soon as it recognizes a word, not at the first sound. A door, a cough or a keyboard doesn’t interrupt it. Until it knows what a sound was, it doesn’t start the next step.
+**Changing your mind while it works.** Say what you want instead. When speech is turned into text on your computer, Tellhand stops the earlier request as soon as it recognizes a word, not at the first sound. A door, a cough or a keyboard doesn’t interrupt it. Until it knows what a sound was, it doesn’t start the next step.
 
-**In a noisy room.** A fan or a hissing headset never goes quiet. After three seconds Opensky knows how loud the room is, from the quietest moments in that time, and waits for quiet compared with that. It keeps only loudness levels, in memory. Other people’s voices still count as speech.
+**In a noisy room.** A fan or a hissing headset never goes quiet. After three seconds Tellhand knows how loud the room is, from the quietest moments in that time, and waits for quiet compared with that. It keeps only loudness levels, in memory. Other people’s voices still count as speech.
 
-When detecting the start of a local request, Opensky limits how much a short noise like a key tap counts. The audio itself stays the same. If the bundled Whisper takes 300 ms or more to warm up or transcribe a clip, Opensky skips word previews. A preview still running when you pause gives way to your final words. On a slow warm-up, slow reading or timeout, the bundled recognizer processes less padding on the next short command. It still receives the whole clip. Both end once Opensky estimates that a clip with all the padding takes less than 300 ms. Opensky never resends a timed-out clip.
+When detecting the start of a local request, Tellhand limits how much a short noise like a key tap counts. The audio itself stays the same. If the bundled Whisper takes 300 ms or more to warm up or transcribe a clip, Tellhand skips word previews. A preview still running when you pause gives way to your final words. On a slow warm-up, slow reading or timeout, the bundled recognizer processes less padding on the next short command. It still receives the whole clip. Both end once Tellhand estimates that a clip with all the padding takes less than 300 ms. Tellhand never resends a timed-out clip.
 
 **On a busy computer.** The bundled Whisper uses up to four processor threads and leaves one free, because its threads wait for each other and a single busy processor would hold up all of them. On Windows it also goes before programs that keep the processor busy. It works only while it turns a clip into text.
 
-**Which language you speak.** On **Automatic**, Opensky expects the language you spoke last, and at first the language of your computer. If a sentence sounds like another one, Opensky reads it again in that language. A short request can sound like almost any language: the small speech model takes “Abre Chrome” for Polish. So the languages your computer is set to count for more, and so does English, because an accent can make it sound like Hindi or Malay. Words that are common on a computer, such as “tab” and “browser”, help in English, Arabic, Chinese, French, Hindi, Japanese and Korean, each only in its own language. Chinese is written in the characters of the language you chose or, on Automatic, of your computer. [The results](docs/fast-voice.md#how-well-it-hears) are in the voice guide.
+**Which language you speak.** On **Automatic**, Tellhand expects the language you spoke last, and at first the language of your computer. If a sentence sounds like another one, Tellhand reads it again in that language. A short request can sound like almost any language: the small speech model takes “Abre Chrome” for Polish. So the languages your computer is set to count for more, and so does English, because an accent can make it sound like Hindi or Malay. Words that are common on a computer, such as “tab” and “browser”, help in English, Arabic, Chinese, French, Hindi, Japanese and Korean, each only in its own language. Chinese is written in the characters of the language you chose or, on Automatic, of your computer. [The results](https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md#how-well-it-hears) are in the voice guide.
 
-**Stopping by voice.** When Whisper turns your speech into text locally, say “Stop” or “Stop listening” on its own. The word for it in more than 60 languages works too, such as “¡Para!” or “停止”. Opensky waits for the end of the sentence so you can still say “Stop the video”. During a spoken approval, “Stop” declines that action. Press **Stop** to end the session immediately, including when the AI hears you directly or speech recognition misses a word.
+**Stopping by voice.** When Whisper turns your speech into text locally, say “Stop” or “Stop listening” on its own. The word for it in more than 60 languages works too, such as “¡Para!” or “停止”. Tellhand waits for the end of the sentence so you can still say “Stop the video”. During a spoken approval, “Stop” declines that action. Press **Stop** to end the session immediately, including when the AI hears you directly or speech recognition misses a word.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **VOICE-1** | **Settings → Voice** always says who hears you. If it isn’t only your computer, Opensky names the company. |
+| **VOICE-1** | **Settings → Voice** always says who hears you. If it isn’t only your computer, Tellhand names the company. |
 | **VOICE-2** | If speech is turned into text here and that fails, voice stops. Your sound is never sent to an AI instead. An expired local transcript or model reply can’t start an action, even if it arrives after the deadline. |
 | **VOICE-3** | Opening the bar starts listening. Hiding it, opening Settings or opening setup stops listening and sharing the screen. You can turn the first part off. |
 | **VOICE-4** | When an AI hears you directly, opening the bar doesn’t start listening, unless you turned that on yourself. |
 | **VOICE-5** | Opening at login never turns on the microphone. |
-| **VOICE-6** | Opensky never saves your voice. |
+| **VOICE-6** | Tellhand never saves your voice. |
 | **VOICE-7** | If it didn’t catch what you said, it lets you try again. It doesn’t guess. A short noise without words isn’t a request, so nothing is said about it. In Arabic, Chinese, Hindi, Japanese and Korean the speech model can hear words in a cough. So a sound without a voice is read twice there, and counts only if there are similar words both times, as in a whisper. An AI gets the words as they were recognized, and is told that one of them can be misheard. |
 | **VOICE-8** | If the microphone delivers nothing for 5 seconds, for example because it was unplugged, listening ends. A quiet room is fine. |
 | **VOICE-9** | Voice is never the only way. Anything you can say, you can type. |
@@ -456,20 +455,20 @@ When detecting the start of a local request, Opensky limits how much a short noi
 | **VOICE-12** | A final, standalone local voice command to stop ends the current session without a new picture, model request or desktop action. A partial transcript, typed message or late result from an older turn cannot trigger it. |
 | **VOICE-13** | When speech is turned into text on your computer, only recognized words interrupt a request that’s under way. No new step starts until it’s clear whether a sound was speech. A sound that’s only half read isn’t clear yet. If a noise goes on without words, the work goes on too. If that can’t be found out, the request stops and the bar says why. **Stop** and Esc never wait for that. |
 | **VOICE-14** | On **Automatic**, you can change languages from one request to the next. The languages your computer is set to only decide when it isn’t clear which one you spoke. A language chosen in Settings is always the one that’s used. |
-| **VOICE-15** | One spoken request can last up to 2 minutes. If you’re still talking then, Opensky sends what it has. The rest isn’t used until you pause, so it can’t cancel your request. **Stop** and Esc always work. |
-| **VOICE-16** | If Opensky can’t use the microphone, because none is connected, the system blocks it or another app keeps it, the bar says so in your language and you can still type. Opening the bar says it once, not every time. Pressing the microphone always does. |
+| **VOICE-15** | One spoken request can last up to 2 minutes. If you’re still talking then, Tellhand sends what it has. The rest isn’t used until you pause, so it can’t cancel your request. **Stop** and Esc always work. |
+| **VOICE-16** | If Tellhand can’t use the microphone, because none is connected, the system blocks it or another app keeps it, the bar says so in your language and you can still type. Opening the bar says it once, not every time. Pressing the microphone always does. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-voice.jpg" width="280" alt="Voice"><br>Voice<br><code>settings-voice</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-voice-chatgpt.jpg" width="280" alt="Voice heard by ChatGPT"><br>Voice heard by ChatGPT<br><code>settings-voice-chatgpt</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-voice-google.jpg" width="280" alt="Voice with a live conversation"><br>Voice with a live conversation<br><code>settings-voice-google</code></td>
+<td align="center" width="33%">Voice<br><code>settings-voice</code></td>
+<td align="center" width="33%">Voice heard by ChatGPT<br><code>settings-voice-chatgpt</code></td>
+<td align="center" width="33%">Voice with a live conversation<br><code>settings-voice-google</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-language.jpg" width="280" alt="Language"><br>Language<br><code>settings-language</code></td>
-<td align="center" width="33%"><img src="design/screens/off-mic-later.jpg" width="280" alt="Microphone turned off later"><br>Microphone turned off later<br><code>off-mic-later</code></td>
+<td align="center" width="33%">Language<br><code>settings-language</code></td>
+<td align="center" width="33%">Microphone turned off later<br><code>off-mic-later</code></td>
 </tr>
 </table>
 
@@ -477,7 +476,7 @@ When detecting the start of a local request, Opensky limits how much a short noi
 
 ## Built-in commands
 
-Opensky understands many short requests by itself. They run at once, don’t need an AI and don’t send a picture of your screen. They work even if you haven’t chosen an AI.
+Tellhand understands many short requests by itself. They run at once, don’t need an AI and don’t send a picture of your screen. They work even if you haven’t chosen an AI.
 
 | For | Try |
 | --- | --- |
@@ -498,11 +497,11 @@ Opensky understands many short requests by itself. They run at once, don’t nee
 | Rule | What must stay true |
 | --- | --- |
 | **CMD-1** | The whole sentence has to match. “Scroll down and then send it” isn’t a built-in command, so it goes to your AI in one piece. When Gemini Live has heard exactly “open a new tab” before the first action, it can send only the open-tab shortcut, once. The transcript alone sends no keys and the usual reviews still apply. |
-| **CMD-2** | “Hey Opensky”, “can you” and “please” are fine, but not needed. The greeting can end with a comma, a period or an exclamation mark. “Hey Opensky” doesn’t turn on the microphone. |
+| **CMD-2** | “Hey Tellhand”, “can you” and “please” are fine, but not needed. The greeting can end with a comma, a period or an exclamation mark. “Hey Tellhand” doesn’t turn on the microphone. |
 | **CMD-3** | Built-in commands that you say or type run without a question, because you asked for exactly that. |
 | **CMD-4** | What comes after `type` is typed as it is, even if it looks like a command. |
 | **CMD-5** | “A little more” only works within 15 seconds of scrolling, and it scrolls the same way. |
-| **CMD-6** | `open` only starts apps on a fixed list. Opensky never searches for a program by a name it was given. For an unlisted app, the AI can use a clearly identified icon on the screen or explain the limit. On Windows, `open chrome` checks Chrome’s standard system folders first, then the current user’s installation. On Linux it starts Google Chrome, or Chromium if Chrome isn’t installed. The calculator, calendar, text editor and camera there are those of the desktop in use, or another one from the list if that isn’t installed. `open settings` only opens those of the desktop in use. Apps from Flatpak count too. A local launch says **Done** only if Opensky can identify the requested app in front. Otherwise it asks **Did that work?** without taking a picture or trying again. |
+| **CMD-6** | `open` only starts apps on a fixed list. Tellhand never searches for a program by a name it was given. For an unlisted app, the AI can use a clearly identified icon on the screen or explain the limit. On Windows, `open chrome` checks Chrome’s standard system folders first, then the current user’s installation. On Linux it starts Google Chrome, or Chromium if Chrome isn’t installed. The calculator, calendar, text editor and camera there are those of the desktop in use, or another one from the list if that isn’t installed. `open settings` only opens those of the desktop in use. Apps from Flatpak count too. A local launch says **Done** only if Tellhand can identify the requested app in front. Otherwise it asks **Did that work?** without taking a picture or trying again. |
 | **CMD-7** | “Press Command A”, “Press Command+A” and “Press Command-A” mean the same local shortcut. A shortcut must end with exactly one key, which can have a name like “Page Down”. “Press Next” means a button on the screen, so it goes to your AI. As a step in a saved workflow, `press next` is still Page Down. |
 | **CMD-8** | Sentence endings such as 。, ！ and ？ work on complete commands, and so does the “¡” in front of a Spanish one. A period that names a key, as in `press primary+.`, stays part of the shortcut. In Chinese, “往上滑” and “往下滑” scroll up and down locally. Spanish “Desplázate hacia abajo” and “Desplázate hacia arriba” stay local when Whisper writes the verb as “desplazate” or “desplásate”. Only complete commands match. |
 
@@ -510,7 +509,7 @@ Opensky understands many short requests by itself. They run at once, don’t nee
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-commands.jpg" width="280" alt="What you can say"><br>What you can say<br><code>settings-commands</code></td>
+<td align="center" width="33%">What you can say<br><code>settings-commands</code></td>
 </tr>
 </table>
 
@@ -532,112 +531,112 @@ Type `open browser https://example.org/` to open a site in its own window. Type 
 
 ## Seeing the screen
 
-Your AI needs to see the screen to help with it. Opensky takes a picture of the shared screen when you ask for something and another after each batch of steps. Pictures are reduced to at most 1,440 pixels on the longest side.
+Your AI needs to see the screen to help with it. Tellhand takes a picture of the shared screen when you ask for something and another after each batch of steps. Pictures are reduced to at most 1,440 pixels on the longest side.
 
-On Windows, a shared monitor can still show an earlier video frame just after a scroll. If Gemini Live saw rapid updates while listening, the first picture for a request can wait for two more video frames or 120 ms, whichever comes first. If the screen stays still, Opensky draws the current picture when the wait ends.
+On Windows, a shared monitor can still show an earlier video frame just after a scroll. If Gemini Live saw rapid updates while listening, the first picture for a request can wait for two more video frames or 120 ms, whichever comes first. If the screen stays still, Tellhand draws the current picture when the wait ends.
 
-On GNOME with Wayland, the latest picture can still show Opensky’s bar just after it hides. Opensky waits until the bar has gone from that spot, for up to 0.4 seconds. Otherwise its own bar could look like a change on your screen and pause the request.
+On GNOME with Wayland, the latest picture can still show Tellhand’s bar just after it hides. Tellhand waits until the bar has gone from that spot, for up to 0.4 seconds. Otherwise its own bar could look like a change on your screen and pause the request.
 
-GNOME only sends a picture when something changes, and with several monitors it can hold one back for seconds. If nothing arrives when sharing starts, or only the pointer’s place keeps coming, Opensky asks GNOME to draw the screen again.
+GNOME only sends a picture when something changes, and with several monitors it can hold one back for seconds. If nothing arrives when sharing starts, or only the pointer’s place keeps coming, Tellhand asks GNOME to draw the screen again.
 
-On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. Opensky crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
+On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. Tellhand crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
 
-**With several screens** on a Mac, Windows or X11, Opensky works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If Opensky opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. If you drag the bar, it stays where you put it. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
+**With several screens** on a Mac, Windows or X11, Tellhand works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If Tellhand opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. If you drag the bar, it stays where you put it. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
 
 A live conversation can share another screen when you switch windows between requests, even while you’re quiet. Moving the pointer alone doesn’t switch it.
 
-On Windows, when multiple capture sources omit display IDs, Opensky requires a different screen number for each active display. It checks the selected secondary screen against its Windows device name and pixel bounds. If the list is incomplete or ambiguous, it shares nothing. There’s one exception: with two graphics cards, as in many laptops, the list can leave out the screens of one of them. If every listed source names another screen, Opensky asks for yours by the number that Windows gives it.
+On Windows, when multiple capture sources omit display IDs, Tellhand requires a different screen number for each active display. It checks the selected secondary screen against its Windows device name and pixel bounds. If the list is incomplete or ambiguous, it shares nothing. There’s one exception: with two graphics cards, as in many laptops, the list can leave out the screens of one of them. If every listed source names another screen, Tellhand asks for yours by the number that Windows gives it.
 
-To keep it on one screen, choose that under **Settings → More → Screen to share until you quit**. For example, put a video editor in the middle of the second screen, select that screen and ask Opensky to press Play while you type on the first. Changing the choice ends the current session. A chosen screen never changes by itself, wherever you click or point. If Opensky needs you to choose a window, the pause names the chosen screen and gives its size as shown in Settings. Click the window you want there and choose **Carry on**.
+To keep it on one screen, choose that under **Settings → More → Screen to share until you quit**. For example, put a video editor in the middle of the second screen, select that screen and ask Tellhand to press Play while you type on the first. Changing the choice ends the current session. A chosen screen never changes by itself, wherever you click or point. If Tellhand needs you to choose a window, the pause names the chosen screen and gives its size as shown in Settings. Click the window you want there and choose **Carry on**.
 
-A window counts as being on a screen when more than half of it is there, and so is the box that gets the keys. If an app doesn’t say where that box is, its window decides. If it’s split more evenly between two screens, Opensky pauses. If your computer can’t say where the window is, Opensky stays on the screen it had.
+A window counts as being on a screen when more than half of it is there, and so is the box that gets the keys. If an app doesn’t say where that box is, its window decides. If it’s split more evenly between two screens, Tellhand pauses. If your computer can’t say where the window is, Tellhand stays on the screen it had.
 
-On Windows, the first command after choosing a screen or pressing **Carry on** can take a moment while Opensky checks which window has the keyboard. If it can’t confirm the target, it pauses. A command at your pointer must still be on the shared screen when it runs.
+On Windows, the first command after choosing a screen or pressing **Carry on** can take a moment while Tellhand checks which window has the keyboard. If it can’t confirm the target, it pauses. A command at your pointer must still be on the shared screen when it runs.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **SEE-1** | Opensky shares one screen at a time. Without a choice, that’s the one you use when a request starts, and it only changes during the request if Opensky itself opens a window elsewhere. A live conversation can change screens between requests, never during one. A choice in Settings lasts until you change it or quit. If the chosen screen goes away, sharing stops until you choose again. GNOME uses its own screen chooser. |
+| **SEE-1** | Tellhand shares one screen at a time. Without a choice, that’s the one you use when a request starts, and it only changes during the request if Tellhand itself opens a window elsewhere. A live conversation can change screens between requests, never during one. A choice in Settings lasts until you change it or quit. If the chosen screen goes away, sharing stops until you choose again. GNOME uses its own screen chooser. |
 | **SEE-2** | Without a live conversation, a picture goes to the AI only when you ask for something and while that request runs. |
-| **SEE-3** | A live conversation keeps sharing while it listens, even when you’re quiet. Opensky says so before it starts, and Stop ends it. |
-| **SEE-4** | Pictures for the AI are never saved to disk by Opensky. |
+| **SEE-3** | A live conversation keeps sharing while it listens, even when you’re quiet. Tellhand says so before it starts, and Stop ends it. |
+| **SEE-4** | Pictures for the AI are never saved to disk by Tellhand. |
 | **SEE-5** | While a question is open, no new picture goes to the AI. |
-| **SEE-6** | Opensky’s own pointer isn’t in the pictures. On Windows, Opensky checks that before each one. If Windows can’t leave the pointer out, as on Windows 10, it fades until the picture is taken. |
-| **SEE-7** | Opensky can read the names of visible buttons in the target window on the shared screen. The names stay on your computer unless you turn on **Share button names**. Gemini Live from Google AI Studio never gets them, whatever you chose before, because it finds buttons better without them. Neither does MiniCPM Live, which can’t click. Settings doesn’t show the switch for these two. Which box has the keyboard, where it is and whether a control is checked, selected or expanded stay on your computer even with sharing on. On Windows, entries of a list count as buttons here. Their names never decide whether Opensky asks. Opensky never reads what’s inside text or password fields. |
+| **SEE-6** | Tellhand’s own pointer isn’t in the pictures. On Windows, Tellhand checks that before each one. If Windows can’t leave the pointer out, as on Windows 10, it fades until the picture is taken. |
+| **SEE-7** | Tellhand can read the names of visible buttons in the target window on the shared screen. The names stay on your computer unless you turn on **Share button names**. Gemini Live from Google AI Studio never gets them, whatever you chose before, because it finds buttons better without them. Neither does MiniCPM Live, which can’t click. Settings doesn’t show the switch for these two. Which box has the keyboard, where it is and whether a control is checked, selected or expanded stay on your computer even with sharing on. On Windows, entries of a list count as buttons here. Their names never decide whether Tellhand asks. Tellhand never reads what’s inside text or password fields. |
 | **SEE-8** | A close-up is a read-only step. Up to three per request, each between 1% and 50% of each display dimension. Only the crop goes to the same connection for that step. If that part of the screen has changed since the AI saw it, the crop is discarded and the AI gets the whole screen again instead. No extra labels, files or clipboard writes. |
 | **SEE-9** | The full image used for safety checks and the crop come from one capture. Map the next point back to the shared screen, check the target and ask as usual. No input if the display changes or the point falls outside the crop. |
-| **SEE-10** | Windows can refuse live video of the screen even if its settings allow pictures. Then Opensky takes a single picture each time it needs one, of the same screen. It never does that if a Windows setting or whoever manages the computer turned pictures off. Recording and **One window only** still need live video. |
+| **SEE-10** | Windows can refuse live video of the screen even if its settings allow pictures. Then Tellhand takes a single picture each time it needs one, of the same screen. It never does that if a Windows setting or whoever manages the computer turned pictures off. Recording and **One window only** still need live video. |
 
 **Code and tests.** [share.js](app/share.js) picks the screen. The `capture` and `media` functions in [main.js](app/main.js) take the pictures. [map.js](app/controls/map.js) turns button names into a list and leaves out anything that looks private. [platform.js](app/controls/platform.js) reads them through [mac.js](app/controls/mac.js), [windows.js](app/controls/windows.js) or [linux.js](app/controls/linux.js), in a separate [worker](app/controls/worker.js). Tests: [share](test/share.test.js), [control guard](test/control-guard.test.js), [Mac](test/mac-controls.test.js), [Windows](test/windows-controls.test.js) and [Linux](test/linux-controls.test.js) controls.
 
 ## Clicking and typing
 
-On a Mac and on Windows, Opensky has its own blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back. To scroll on Windows, it lets your mouse rest there for a tenth of a second first, because some apps would otherwise scroll twice as far.
+On a Mac and on Windows, Tellhand has its own blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back. To scroll on Windows, it lets your mouse rest there for a tenth of a second first, because some apps would otherwise scroll twice as far.
 
-On Windows, the pointer tip, label and click use the same physical pixel, even at 150% scaling. If you’ve swapped the mouse buttons in Windows, a click is still an ordinary click. A change of display interrupts the action. Every key includes its scan code, so browser apps, games and remote desktops can tell which key it is on press and release. The code follows the keyboard language of the window in front. Browsers and apps built like one drop a line break that’s sent as a character, so there Opensky presses Shift and Return for it. Return alone could send a message before the rest of it is typed.
+On Windows, the pointer tip, label and click use the same physical pixel, even at 150% scaling. If you’ve swapped the mouse buttons in Windows, a click is still an ordinary click. A change of display interrupts the action. Every key includes its scan code, so browser apps, games and remote desktops can tell which key it is on press and release. The code follows the keyboard language of the window in front. Browsers and apps built like one drop a line break that’s sent as a character, so there Tellhand presses Shift and Return for it. Return alone could send a message before the rest of it is typed.
 
-On Windows, the input methods for Japanese and for Chinese in Taiwan take typed text for the start of a word. Return would then only confirm the word and not send the message. So if one of them is on, Opensky switches it off for as long as the text takes, then on again, also if you stop it halfway. The ones for Simplified Chinese, Hong Kong and Korean leave the text alone.
+On Windows, the input methods for Japanese and for Chinese in Taiwan take typed text for the start of a word. Return would then only confirm the word and not send the message. So if one of them is on, Tellhand switches it off for as long as the text takes, then on again, also if you stop it halfway. The ones for Simplified Chinese, Hong Kong and Korean leave the text alone.
 
-On Linux there’s only one pointer, so Opensky moves yours. You can keep using the mouse while it thinks or types. Before a click or a scroll it waits until the pointer has rested for a quarter of a second, because you could be dragging something. If your hand moves the mouse during the click itself, it pauses. With **Slower mouse** on, it checks the target before the last move onto a button. That way the button can light up under the pointer without interrupting the click.
+On Linux there’s only one pointer, so Tellhand moves yours. You can keep using the mouse while it thinks or types. Before a click or a scroll it waits until the pointer has rested for a quarter of a second, because you could be dragging something. If your hand moves the mouse during the click itself, it pauses. With **Slower mouse** on, it checks the target before the last move onto a button. That way the button can light up under the pointer without interrupting the click.
 
-On a scaled GNOME screen, Opensky works out how far to move from a recent pointer position reported by GNOME. If that reading is missing or too old, Opensky asks for a new one first. A pointer on another monitor first moves onto the shared one. If GNOME has just confirmed the pointer is already on the target, Opensky skips the move.
+On a scaled GNOME screen, Tellhand works out how far to move from a recent pointer position reported by GNOME. If that reading is missing or too old, Tellhand asks for a new one first. A pointer on another monitor first moves onto the shared one. If GNOME has just confirmed the pointer is already on the target, Tellhand skips the move.
 
-On any GNOME screen, Opensky clicks only once GNOME has confirmed the pointer on the target. If GNOME says nothing after a move, Opensky asks again. Without an answer in about a third of a second, it pauses.
+On any GNOME screen, Tellhand clicks only once GNOME has confirmed the pointer on the target. If GNOME says nothing after a move, Tellhand asks again. Without an answer in about a third of a second, it pauses.
 
-If GNOME can’t identify the current keyboard layout, Opensky pauses before typing, pasting or sending a shortcut that depends on the layout.
+If GNOME can’t identify the current keyboard layout, Tellhand pauses before typing, pasting or sending a shortcut that depends on the layout.
 
-On a Mac, Opensky skips a button that one of its own windows or another app covers. It asks only the app in question what’s there, never about its own windows. Its pointer and markings stay in view meanwhile. If the app is busy, such as with a page that just loaded, Opensky asks up to three more times before it presses anything.
+On a Mac, Tellhand skips a button that one of its own windows or another app covers. It asks only the app in question what’s there, never about its own windows. Its pointer and markings stay in view meanwhile. If the app is busy, such as with a page that just loaded, Tellhand asks up to three more times before it presses anything.
 
-A button in a Mac app often answers only after it has shown the press, or once what it opened has closed. Opensky waits about a quarter of a second for that. Without an answer, it looks at the screen to see whether the press worked, and never presses twice. While a window asks something in a sheet, such as where to save, the sheet counts as the window with the keyboard. **One window only** can’t be started or go on until the sheet closes.
+A button in a Mac app often answers only after it has shown the press, or once what it opened has closed. Tellhand waits about a quarter of a second for that. Without an answer, it looks at the screen to see whether the press worked, and never presses twice. While a window asks something in a sheet, such as where to save, the sheet counts as the window with the keyboard. **One window only** can’t be started or go on until the sheet closes.
 
-On X11, Opensky temporarily clears held modifiers when sending clicks, scrolling, typing or pressing a shortcut. That way, holding Ctrl and Shift for a moment after approving doesn’t turn a click into a Ctrl-click or typed text into another shortcut.
+On X11, Tellhand temporarily clears held modifiers when sending clicks, scrolling, typing or pressing a shortcut. That way, holding Ctrl and Shift for a moment after approving doesn’t turn a click into a Ctrl-click or typed text into another shortcut.
 
-To type a character that isn’t on your keyboard on X11, such as “ or 😀, Opensky gives it one of the unused keys of your keyboard layout for as long as the text takes, and takes the key back a second later. The other keys stay as they are.
+To type a character that isn’t on your keyboard on X11, such as “ or 😀, Tellhand gives it one of the unused keys of your keyboard layout for as long as the text takes, and takes the key back a second later. The other keys stay as they are.
 
-On X11 and Hyprland, an input method such as Pinyin also gets the letters Opensky types, and turned “hello world” into “合理咯我人类的”. So if one from IBus or Fcitx is on, Opensky switches it off for as long as the text takes, then on again, also if you stop it halfway. Your keyboard layout stays the same. IBus starts its input method afresh then, so a Korean one is back to Latin letters, and Pinyin to Chinese.
+On X11 and Hyprland, an input method such as Pinyin also gets the letters Tellhand types, and turned “hello world” into “合理咯我人类的”. So if one from IBus or Fcitx is on, Tellhand switches it off for as long as the text takes, then on again, also if you stop it halfway. Your keyboard layout stays the same. IBus starts its input method afresh then, so a Korean one is back to Latin letters, and Pinyin to Chinese.
 
-On a Mac, a short text arrives one character at a time and a longer one in small pieces. A space comes together with the character before it. If two pieces in a row start with a space, macOS takes that for a double space. It can turn it into a full stop, and in Mail and Safari some of the words landed in the wrong place. A gap of more than 17 spaces doesn’t fit into one piece, so there Opensky waits a moment before it goes on.
+On a Mac, a short text arrives one character at a time and a longer one in small pieces. A space comes together with the character before it. If two pieces in a row start with a space, macOS takes that for a double space. It can turn it into a full stop, and in Mail and Safari some of the words landed in the wrong place. A gap of more than 17 spaces doesn’t fit into one piece, so there Tellhand waits a moment before it goes on.
 
-A Mac presses a key by its place on the keyboard. Where a US keyboard has A, a French one has Q, so before each shortcut Opensky asks macOS which key has that letter now. “Select all” then never quits an app. On keyboards without a [ key, macOS puts “Back” on another one, such as Ö on a German keyboard, and Opensky follows it.
+A Mac presses a key by its place on the keyboard. Where a US keyboard has A, a French one has Q, so before each shortcut Tellhand asks macOS which key has that letter now. “Select all” then never quits an app. On keyboards without a [ key, macOS puts “Back” on another one, such as Ö on a German keyboard, and Tellhand follows it.
 
-On X11, Opensky checks the window receiving your keys before each character and after the last one. If focus changes, the rest of the text stops. A following key such as Tab stays tied to the same window while Opensky waits for the text to appear. A character already on its way can still reach another window. Longer passages take more time.
+On X11, Tellhand checks the window receiving your keys before each character and after the last one. If focus changes, the rest of the text stops. A following key such as Tab stays tied to the same window while Tellhand waits for the text to appear. A character already on its way can still reach another window. Longer passages take more time.
 
-On Hyprland, the bar comes back after a capture without taking the keyboard, moving the mouse or fading in and out. Passing over it with the mouse doesn’t select it, so click it to type there. While a question is open it stays away, or it would cover the question, which has its own **Stop**. If Hyprland gives it the keyboard anyway, Opensky returns it to the same window, waits until the bar has let go and checks that window before continuing. That isn’t a takeover, but a click on the bar is. A failed handoff pauses the affected request. Before typing each character, Opensky checks that the same native Wayland window still has focus. XWayland can turn words into unrelated characters, so Opensky pauses before typing in those windows. Only a focused XWayland window can use the approval keyboard shortcut on Hyprland.
+On Hyprland, the bar comes back after a capture without taking the keyboard, moving the mouse or fading in and out. Passing over it with the mouse doesn’t select it, so click it to type there. While a question is open it stays away, or it would cover the question, which has its own **Stop**. If Hyprland gives it the keyboard anyway, Tellhand returns it to the same window, waits until the bar has let go and checks that window before continuing. That isn’t a takeover, but a click on the bar is. A failed handoff pauses the affected request. Before typing each character, Tellhand checks that the same native Wayland window still has focus. XWayland can turn words into unrelated characters, so Tellhand pauses before typing in those windows. Only a focused XWayland window can use the approval keyboard shortcut on Hyprland.
 
-**Before every click**, Opensky checks that you haven’t taken over, that the window is still the same and that the spot still looks the way it did. **After every click**, it looks again. If nothing changed near the click, it skips the remaining steps that depended on it. As the last step, a click also counts if only the rest of the screen changed, such as the page below the arrow of a calendar or one digit in the display of a calculator. That needs the mouse to have been there for the click, or the app to have taken the press. Typing can still follow a click into a box that was already selected, as long as the mouse was there for the click. On Linux, it also has to stay there until Opensky has looked at the result, the same window has to be in front, and you can’t have pressed a key meanwhile. Hyprland doesn’t tell whether you did, so there the whole window has to look as it did before the click.
+**Before every click**, Tellhand checks that you haven’t taken over, that the window is still the same and that the spot still looks the way it did. **After every click**, it looks again. If nothing changed near the click, it skips the remaining steps that depended on it. As the last step, a click also counts if only the rest of the screen changed, such as the page below the arrow of a calendar or one digit in the display of a calculator. That needs the mouse to have been there for the click, or the app to have taken the press. Typing can still follow a click into a box that was already selected, as long as the mouse was there for the click. On Linux, it also has to stay there until Tellhand has looked at the result, the same window has to be in front, and you can’t have pressed a key meanwhile. Hyprland doesn’t tell whether you did, so there the whole window has to look as it did before the click.
 
-**After a shortcut or a key**, Opensky also looks whether anything changed before it goes on with the next step. An app can be slow to show it, especially right after it starts. On a Mac and on Windows, Opensky gives it up to about a second. If nothing changed by then, or if you clicked or pressed something meanwhile, it skips the remaining steps and the AI looks again. It never sends the shortcut a second time by itself. On Linux it waits only briefly, because there a late change could come from your own click.
+**After a shortcut or a key**, Tellhand also looks whether anything changed before it goes on with the next step. An app can be slow to show it, especially right after it starts. On a Mac and on Windows, Tellhand gives it up to about a second. If nothing changed by then, or if you clicked or pressed something meanwhile, it skips the remaining steps and the AI looks again. It never sends the shortcut a second time by itself. On Linux it waits only briefly, because there a late change could come from your own click.
 
-On Windows, a button or link can briefly redraw during a typed or spoken request. Before a foreground click that didn’t need a question, Opensky can look once more after about 0.2 seconds. The original appearance must return, the system must confirm the same control in the same window, and no click or key press can intervene. It never repeats the input. If Windows can’t hold the pointer on the requested pixel or the virtual desktop can no longer represent that point, Opensky stops before clicking.
+On Windows, a button or link can briefly redraw during a typed or spoken request. Before a foreground click that didn’t need a question, Tellhand can look once more after about 0.2 seconds. The original appearance must return, the system must confirm the same control in the same window, and no click or key press can intervene. It never repeats the input. If Windows can’t hold the pointer on the requested pixel or the virtual desktop can no longer represent that point, Tellhand stops before clicking.
 
-**Some places never stand still**, such as a game, an animated page or a button beside a video. Then nothing would ever look the same twice. If a place looks different before a click, Opensky watches it for up to about a second. If it keeps moving, only the button itself has to look the same, or what’s right at the pointer if the app doesn’t name a button there. If the click could cost you something, everything around it that stands still has to look the same as well. A button that glows or pulses never looks the same. Opensky clicks it only if the app confirms it’s the same button in the same place, and only if the click is an ordinary one. A text box works the same way if the app says which box has the keyboard and you haven’t clicked or pressed anything. If something else is there by now, the AI gets a new picture, as described below.
+**Some places never stand still**, such as a game, an animated page or a button beside a video. Then nothing would ever look the same twice. If a place looks different before a click, Tellhand watches it for up to about a second. If it keeps moving, only the button itself has to look the same, or what’s right at the pointer if the app doesn’t name a button there. If the click could cost you something, everything around it that stands still has to look the same as well. A button that glows or pulses never looks the same. Tellhand clicks it only if the app confirms it’s the same button in the same place, and only if the click is an ordinary one. A text box works the same way if the app says which box has the keyboard and you haven’t clicked or pressed anything. If something else is there by now, the AI gets a new picture, as described below.
 
-On a Mac, the first click in a window that isn’t in use often does nothing except bring it forward. The app never hears of it, so you’d click again. Opensky never clicks twice. It brings the window forward itself and then clicks once. More of the window can show after that, so for an ordinary click only what’s right at the pointer has to look the same. For a click that could cost you something, everything around it does. If it doesn’t look the same, the AI gets a new picture and decides again.
+On a Mac, the first click in a window that isn’t in use often does nothing except bring it forward. The app never hears of it, so you’d click again. Tellhand never clicks twice. It brings the window forward itself and then clicks once. More of the window can show after that, so for an ordinary click only what’s right at the pointer has to look the same. For a click that could cost you something, everything around it does. If it doesn’t look the same, the AI gets a new picture and decides again.
 
-**A page can put its buttons and links there anew**, such as after a reload or when a list is brought up to date. Then the one Opensky saw is gone, even if nothing looks different. Nothing was sent at that point, so Opensky looks once more. If the same window has one in the same place with the same name, kind and state, and it looks the same, Opensky clicks that one. If not, the AI gets a new picture, as described below. If you allowed the click yourself, or chose the button by its number, Opensky stops instead.
+**A page can put its buttons and links there anew**, such as after a reload or when a list is brought up to date. Then the one Tellhand saw is gone, even if nothing looks different. Nothing was sent at that point, so Tellhand looks once more. If the same window has one in the same place with the same name, kind and state, and it looks the same, Tellhand clicks that one. If not, the AI gets a new picture, as described below. If you allowed the click yourself, or chose the button by its number, Tellhand stops instead.
 
-Some Windows buttons can only be clicked with a mouse. When Windows identifies one of these buttons and no direct press was sent, Opensky can click once after checking the foreground window, button and picture again.
+Some Windows buttons can only be clicked with a mouse. When Windows identifies one of these buttons and no direct press was sent, Tellhand can click once after checking the foreground window, button and picture again.
 
-A Windows button that opens a dialog often answers only once that dialog has closed. After the app has been asked to press the button, Opensky waits less than half a second for the answer. Then it looks at the screen, as after a click with the pointer. It never presses twice.
+A Windows button that opens a dialog often answers only once that dialog has closed. After the app has been asked to press the button, Tellhand waits less than half a second for the answer. Then it looks at the screen, as after a click with the pointer. It never presses twice.
 
-With **Share button names** on, your AI can pick a control directly from the current picture’s list. Opensky checks the same control in the same window and asks as usual. If a button chosen this way doesn’t support a direct press, Opensky pauses. On a Mac and on X11, it clicks such a button with the pointer instead, like a link, once the app confirms that it’s the same button.
+With **Share button names** on, your AI can pick a control directly from the current picture’s list. Tellhand checks the same control in the same window and asks as usual. If a button chosen this way doesn’t support a direct press, Tellhand pauses. On a Mac and on X11, it clicks such a button with the pointer instead, like a link, once the app confirms that it’s the same button.
 
 On Windows, that list also has the entries of lists, such as the pages in Settings or the files in File Explorer. If an entry has a button of its own, the button comes first.
 
-When checking whether a window fits on the shared screen, or when it uses one window only, Opensky can leave out an invisible resize border that Windows identifies. More than half of the visible window and the whole box receiving the keys must be on that screen.
+When checking whether a window fits on the shared screen, or when it uses one window only, Tellhand can leave out an invisible resize border that Windows identifies. More than half of the visible window and the whole box receiving the keys must be on that screen.
 
-If the app can say whether a checkbox is ticked, Opensky checks that too. A ring around the box can mean it has the keyboard even if the tick didn’t change. In that case Opensky stops and offers **Look again**. That only looks and takes no steps. What you say next is a new request. On Windows, Opensky can use the helper that’s already running to check the control again without waiting for another copy to start.
+If the app can say whether a checkbox is ticked, Tellhand checks that too. A ring around the box can mean it has the keyboard even if the tick didn’t change. In that case Tellhand stops and offers **Look again**. That only looks and takes no steps. What you say next is a new request. On Windows, Tellhand can use the helper that’s already running to check the control again without waiting for another copy to start.
 
-The Windows helper that checks where keys go stays ready between requests. It loads what it needs from Windows while it starts, so the first request doesn’t have to wait for that. **Stop** or quitting Opensky closes it and cancels any pending checks. It also closes after 10 minutes without work. With **One window only** on, opening the bar, choosing a window and sending a request wait for it to start again, up to 4.8 seconds. After three consecutive startup failures across the Windows UI Automation helpers, Opensky stops starting new ones until you reopen the app. Stop and timeouts don’t count as failed starts.
+The Windows helper that checks where keys go stays ready between requests. It loads what it needs from Windows while it starts, so the first request doesn’t have to wait for that. **Stop** or quitting Tellhand closes it and cancels any pending checks. It also closes after 10 minutes without work. With **One window only** on, opening the bar, choosing a window and sending a request wait for it to start again, up to 4.8 seconds. After three consecutive startup failures across the Windows UI Automation helpers, Tellhand stops starting new ones until you reopen the app. Stop and timeouts don’t count as failed starts.
 
-On a Mac, the part of Opensky that checks where keys go starts when the bar opens. Its first start after you turn on the Mac can be slow. If the first answer doesn’t come in time, Opensky asks once more, so the first request doesn’t pause for that reason.
+On a Mac, the part of Tellhand that checks where keys go starts when the bar opens. Its first start after you turn on the Mac can be slow. If the first answer doesn’t come in time, Tellhand asks once more, so the first request doesn’t pause for that reason.
 
-**Before it types or presses a key**, Opensky checks where the keys would go: the same window, the same box in the same place, and nothing in that box has changed. A video or a clock elsewhere doesn’t matter. If it can’t tell which box has the keyboard, or that box fills most of the window, the whole window has to look the same. On Hyprland, that’s always the whole window. On X11 it is too, unless X11 says that nobody has touched the mouse or keyboard since. If it can’t tell that either, the whole screen does. If you clicked something yourself since Opensky last looked, such as another chat in the same app, the whole window has to look the same too. Keys that only move around, such as Tab and the arrows, skip this picture check.
+**Before it types or presses a key**, Tellhand checks where the keys would go: the same window, the same box in the same place, and nothing in that box has changed. A video or a clock elsewhere doesn’t matter. If it can’t tell which box has the keyboard, or that box fills most of the window, the whole window has to look the same. On Hyprland, that’s always the whole window. On X11 it is too, unless X11 says that nobody has touched the mouse or keyboard since. If it can’t tell that either, the whole screen does. If you clicked something yourself since Tellhand last looked, such as another chat in the same app, the whole window has to look the same too. Keys that only move around, such as Tab and the arrows, skip this picture check.
 
-**If something changed while the AI was thinking**, such as a page that finished loading or a notification over the button, Opensky doesn’t send that step or the ones after it. Once that part of the screen is calm, or if it’s one that never is, it shows the AI a new picture and lets it decide again. The new step goes through every check from the start. This happens at most twice before a step works, and then the request pauses. If it was text or a key that wasn’t sent, only text, or that same key, counts as that, not a click or another key that works in between. If the click before the text wasn’t sent, the AI has to click or open an app before it types. The request pauses right away if you allowed the step yourself, if you’re in another window now, or if the AI wants to type and you clicked or pressed something since the last picture. If you press a key right after Opensky’s own click into a text box, the AI looks again and may click that box once more. On X11, that’s also so for a key you press later, before the text. Hyprland doesn’t tell Opensky whether you did, so a change where the AI wants to type always pauses there. X11 only tells how long ago anyone used the mouse or keyboard, so moving the mouse counts there too. GNOME reports your keys and your mouse, but not which window has the keyboard. If neither moved, the AI has to click the box again before it types. That’s also so on a Mac and Windows if the app is too busy to say which window has the keyboard, as long as you haven’t clicked, pressed a key or gone to another app.
+**If something changed while the AI was thinking**, such as a page that finished loading or a notification over the button, Tellhand doesn’t send that step or the ones after it. Once that part of the screen is calm, or if it’s one that never is, it shows the AI a new picture and lets it decide again. The new step goes through every check from the start. This happens at most twice before a step works, and then the request pauses. If it was text or a key that wasn’t sent, only text, or that same key, counts as that, not a click or another key that works in between. If the click before the text wasn’t sent, the AI has to click or open an app before it types. The request pauses right away if you allowed the step yourself, if you’re in another window now, or if the AI wants to type and you clicked or pressed something since the last picture. If you press a key right after Tellhand’s own click into a text box, the AI looks again and may click that box once more. On X11, that’s also so for a key you press later, before the text. Hyprland doesn’t tell Tellhand whether you did, so a change where the AI wants to type always pauses there. X11 only tells how long ago anyone used the mouse or keyboard, so moving the mouse counts there too. GNOME reports your keys and your mouse, but not which window has the keyboard. If neither moved, the AI has to click the box again before it types. That’s also so on a Mac and Windows if the app is too busy to say which window has the keyboard, as long as you haven’t clicked, pressed a key or gone to another app.
 
-**If the page stays still**, Opensky suggests checking the end of the list or moving the pointer over it. For a field, check the text before typing again. A scroll also counts in a small list, such as a menu with many items, while the page around it stays still. The mouse pointer in the picture doesn’t count as something that stayed. If the scroll went further than the list is high, Opensky can’t tell. It also can’t tell if comparing takes longer than about a quarter of a second, because Stop has to wait meanwhile. On a web page, pictures and ads can load or change during the scroll. It counts if the rest clearly moved together, including something around the pointer. A page that scrolls beside a video doesn’t count as a scroll of the video. After a scroll of a whole page, there’s nothing left to compare. If much changed around the pointer, the AI can look at the new picture and go on, and its answer stays. Opensky pauses if that happens more than six times in a row, or as soon as the AI scrolls the same way again where nothing changed. A single typed character is enough to count as text, also in a large box. A blinking cursor isn’t, and neither is a line or ring that appears around the box. If an editor names only the spot at its cursor, Opensky looks for the text in its whole window. A moving picture is evidence of movement, not proof that a task succeeded. A direct local scroll reports “Scroll sent” without capturing your screen.
+**If the page stays still**, Tellhand suggests checking the end of the list or moving the pointer over it. For a field, check the text before typing again. A scroll also counts in a small list, such as a menu with many items, while the page around it stays still. The mouse pointer in the picture doesn’t count as something that stayed. If the scroll went further than the list is high, Tellhand can’t tell. It also can’t tell if comparing takes longer than about a quarter of a second, because Stop has to wait meanwhile. On a web page, pictures and ads can load or change during the scroll. It counts if the rest clearly moved together, including something around the pointer. A page that scrolls beside a video doesn’t count as a scroll of the video. After a scroll of a whole page, there’s nothing left to compare. If much changed around the pointer, the AI can look at the new picture and go on, and its answer stays. Tellhand pauses if that happens more than six times in a row, or as soon as the AI scrolls the same way again where nothing changed. A single typed character is enough to count as text, also in a large box. A blinking cursor isn’t, and neither is a line or ring that appears around the box. If an editor names only the spot at its cursor, Tellhand looks for the text in its whole window. A moving picture is evidence of movement, not proof that a task succeeded. A direct local scroll reports “Scroll sent” without capturing your screen.
 
 **After its own clicks, keys and opening an app**, it gives the screen up to about a second, or two for an app, to finish drawing. On Windows, pictures of the screen arrive about a tenth of a second late, so it waits a little longer there before it decides that nothing happened. For the same reason, it waits a moment after it hides its own bar, or it would take the bar for a change on the screen. If more steps follow an app that hasn’t shown its window yet, it waits up to about five seconds for it, and skips those steps if it doesn’t come. What it sees then is what the next step is compared with.
 
@@ -645,34 +644,34 @@ On a Mac, the part of Opensky that checks where keys go starts when the bar open
 
 | Rule | What must stay true |
 | --- | --- |
-| **ACT-1** | A click or key press is sent at most once. Opensky never repeats one by itself, even if it can’t tell whether it worked. |
-| **ACT-2** | The target is checked again right before the click, and before Opensky’s own pointer gets there. If it moved or changed, Opensky doesn’t click. A button or link that its page put there anew counts as the same if its window, place, name, kind, state and look are the same and nobody chose or allowed exactly the old one. ACT-19 says what counts where nothing ever stands still. |
-| **ACT-3** | Typing and keys only go to the window they were meant for, and to the box in it that had the keyboard. If another window is in front, or none for longer than a moment, or another box has the keyboard, or the words in the box were changed by someone else, Opensky stops. It can check this on a Mac, on Windows and on X11. On Wayland, the whole screen has to look the same. If an app doesn’t say which box has the keyboard, the check gets stricter, never weaker. If you click something or press a key right after Opensky’s own click or keys, or click while it types, the rest of the text doesn’t follow you there. On Linux, Opensky can’t count your clicks, so the whole window has to look the same. X11 can say that nobody has touched the mouse or keyboard since. Then the box counts, or in a window that never stands still, the place that Opensky itself just clicked. |
-| **ACT-4** | If nothing visibly changed, Opensky says that it isn’t sure. It never claims that something worked just because it clicked. After a final click, a window that appears on the next look counts as a result. A blinking caret alone doesn’t. |
-| **ACT-5** | If you’re holding a mouse button, Opensky waits up to 5 seconds for you to let go, and then pauses. If a drag begins while it borrows your mouse, it gives it back without clicking. Ordinary mouse movement doesn’t interrupt a request. Linux doesn’t say whether a button is down, so there Opensky waits up to 5 seconds for the shared pointer to rest, and then pauses. |
-| **ACT-6** | If Opensky uses the clipboard to type, it restores what you had there unless you copied something else. If it can’t confirm the clipboard still holds its own text in time, it skips the paste and leaves any newer copy alone. |
-| **ACT-7** | A change to the display layout stops work. A focus change cannot redirect pending input. If Opensky’s own step opens a window on another display in automatic mode, it skips the remaining actions and looks again. The Dock or taskbar making room doesn’t count as a layout change. A Mac can also signal a brightness change without naming a display setting. Opensky continues only if the same displays, main screen, positions, sizes, rotation and scale are confirmed. |
-| **ACT-8** | Windows drops input for an app that may do more than Opensky, such as one running as administrator. While that app is in front, this goes for every other window too. Windows still reports the input as sent, so Opensky looks at the app’s rights before every click, scroll and key. If it may do more, Opensky sends nothing and asks you to do the step yourself. If Windows accepts only part of a step, Opensky stops as well and asks you to check what happened. It can’t tell why then. |
+| **ACT-1** | A click or key press is sent at most once. Tellhand never repeats one by itself, even if it can’t tell whether it worked. |
+| **ACT-2** | The target is checked again right before the click, and before Tellhand’s own pointer gets there. If it moved or changed, Tellhand doesn’t click. A button or link that its page put there anew counts as the same if its window, place, name, kind, state and look are the same and nobody chose or allowed exactly the old one. ACT-19 says what counts where nothing ever stands still. |
+| **ACT-3** | Typing and keys only go to the window they were meant for, and to the box in it that had the keyboard. If another window is in front, or none for longer than a moment, or another box has the keyboard, or the words in the box were changed by someone else, Tellhand stops. It can check this on a Mac, on Windows and on X11. On Wayland, the whole screen has to look the same. If an app doesn’t say which box has the keyboard, the check gets stricter, never weaker. If you click something or press a key right after Tellhand’s own click or keys, or click while it types, the rest of the text doesn’t follow you there. On Linux, Tellhand can’t count your clicks, so the whole window has to look the same. X11 can say that nobody has touched the mouse or keyboard since. Then the box counts, or in a window that never stands still, the place that Tellhand itself just clicked. |
+| **ACT-4** | If nothing visibly changed, Tellhand says that it isn’t sure. It never claims that something worked just because it clicked. After a final click, a window that appears on the next look counts as a result. A blinking caret alone doesn’t. |
+| **ACT-5** | If you’re holding a mouse button, Tellhand waits up to 5 seconds for you to let go, and then pauses. If a drag begins while it borrows your mouse, it gives it back without clicking. Ordinary mouse movement doesn’t interrupt a request. Linux doesn’t say whether a button is down, so there Tellhand waits up to 5 seconds for the shared pointer to rest, and then pauses. |
+| **ACT-6** | If Tellhand uses the clipboard to type, it restores what you had there unless you copied something else. If it can’t confirm the clipboard still holds its own text in time, it skips the paste and leaves any newer copy alone. |
+| **ACT-7** | A change to the display layout stops work. A focus change cannot redirect pending input. If Tellhand’s own step opens a window on another display in automatic mode, it skips the remaining actions and looks again. The Dock or taskbar making room doesn’t count as a layout change. A Mac can also signal a brightness change without naming a display setting. Tellhand continues only if the same displays, main screen, positions, sizes, rotation and scale are confirmed. |
+| **ACT-8** | Windows drops input for an app that may do more than Tellhand, such as one running as administrator. While that app is in front, this goes for every other window too. Windows still reports the input as sent, so Tellhand looks at the app’s rights before every click, scroll and key. If it may do more, Tellhand sends nothing and asks you to do the step yourself. If Windows accepts only part of a step, Tellhand stops as well and asks you to check what happened. It can’t tell why then. |
 | **ACT-9** | While you type elsewhere, a voice task on Mac or Windows can still read, point and press a visible button directly. It rechecks the window and button before pressing. If it needs to borrow your pointer or use the keyboard, it pauses. |
-| **ACT-10** | If a shortcut fails, Opensky tries to release every key it pressed, in reverse order. One failed release can’t skip the rest. A shortcut goes by the letter on the key, whichever keyboard is in use. It never presses another letter from A to Z instead. |
-| **ACT-11** | When the app reports a clear state before a single click, the same checkbox or switch must toggle, tab or radio button must be selected, or submenu must open or close. If Opensky can’t confirm that, it skips the remaining steps. After clicking an unselected tab as the last step, Opensky waits briefly for the document to appear before showing the AI the new view. |
-| **ACT-12** | When Opensky knows which Mac or Windows app a launch will bring forward, it waits for that app and checks again before the next input. A different app coming forward can’t release the input. |
-| **ACT-13** | Each model response can use its screen once. A newer observation or Stop invalidates the previous one, even if the pixels match. A click after a click, typing, shortcut, scroll or app launch needs a new view, so a batch with one runs only up to it (RUN-2). Reject any other invalid batch as a whole before input. For the first spoken action in Gemini Live, compare the target with the picture available when the request began, even if newer video has arrived. If Google’s answer got lost and Opensky asked again, that’s the picture it asked with. |
+| **ACT-10** | If a shortcut fails, Tellhand tries to release every key it pressed, in reverse order. One failed release can’t skip the rest. A shortcut goes by the letter on the key, whichever keyboard is in use. It never presses another letter from A to Z instead. |
+| **ACT-11** | When the app reports a clear state before a single click, the same checkbox or switch must toggle, tab or radio button must be selected, or submenu must open or close. If Tellhand can’t confirm that, it skips the remaining steps. After clicking an unselected tab as the last step, Tellhand waits briefly for the document to appear before showing the AI the new view. |
+| **ACT-12** | When Tellhand knows which Mac or Windows app a launch will bring forward, it waits for that app and checks again before the next input. A different app coming forward can’t release the input. |
+| **ACT-13** | Each model response can use its screen once. A newer observation or Stop invalidates the previous one, even if the pixels match. A click after a click, typing, shortcut, scroll or app launch needs a new view, so a batch with one runs only up to it (RUN-2). Reject any other invalid batch as a whole before input. For the first spoken action in Gemini Live, compare the target with the picture available when the request began, even if newer video has arrived. If Google’s answer got lost and Tellhand asked again, that’s the picture it asked with. |
 | **ACT-14** | With **Share button names** on, a full view can include up to 48 one-use references. A click by reference must be the only step, with no coordinates. Recheck the original control after approval and just before input. A missing, ambiguous, changed or unsupported target stops the action. Never retry it as a click at a point. On a Mac and on X11, the list already says which buttons only react to the mouse. The pointer clicks those like a link, with the same last check. |
 | **ACT-15** | After an AI scroll, look for movement in the requested direction near the pointer. Something around the pointer must take part in it. On Linux, check for Stop and a change of window before and after each result capture. Where the mouse goes after the scroll doesn’t matter. After typing, check the field when its location is known. An unrelated change elsewhere cannot confirm either action. Check late results without sending the input again. |
-| **ACT-16** | Repeated or alternating ineffective actions pause the request. A scroll that changed much around the pointer, but that Opensky can’t measure, isn’t confirmed. The AI may still scroll on, up to six times in a row, or finish with its answer. A workflow and a lesson stop there. Give a specific next step. An app can react late. If its result shows in a later picture, it counts. If the AI finishes and nothing shows for its last step yet, Opensky looks again for up to a second before it asks **Did that work?**. That sends no input and no picture. Where Opensky can count your own clicks and keys, a change after one of them doesn’t count, because it can be yours. That’s also so for text in the same box and a page that moved. A click counts too if the rest of its window changed and came to rest, so the AI can click “next month” three times. For the same click again, you can’t have clicked or pressed a key meanwhile (on X11, moved the mouse either), and the AI must have said that the click has no lasting effect (RUN-2). Where nothing tells what you did, as on Hyprland, the same click pauses. A control that didn’t confirm its state, a workflow and a lesson keep their stricter check. **Look again** can inspect the result of a model request but cannot replay input. A local workflow or number stays local. |
+| **ACT-16** | Repeated or alternating ineffective actions pause the request. A scroll that changed much around the pointer, but that Tellhand can’t measure, isn’t confirmed. The AI may still scroll on, up to six times in a row, or finish with its answer. A workflow and a lesson stop there. Give a specific next step. An app can react late. If its result shows in a later picture, it counts. If the AI finishes and nothing shows for its last step yet, Tellhand looks again for up to a second before it asks **Did that work?**. That sends no input and no picture. Where Tellhand can count your own clicks and keys, a change after one of them doesn’t count, because it can be yours. That’s also so for text in the same box and a page that moved. A click counts too if the rest of its window changed and came to rest, so the AI can click “next month” three times. For the same click again, you can’t have clicked or pressed a key meanwhile (on X11, moved the mouse either), and the AI must have said that the click has no lasting effect (RUN-2). Where nothing tells what you did, as on Hyprland, the same click pauses. A control that didn’t confirm its state, a workflow and a lesson keep their stricter check. **Look again** can inspect the result of a model request but cannot replay input. A local workflow or number stays local. |
 | **ACT-17** | One window only checks the same window before and after capture and before input. Only native button presses, plain text, navigation keys, waits and marks are eligible. Keep live sharing, global shortcuts, pointer fallback, recording and copying out of this mode. |
-| **ACT-18** | A step that wasn’t sent because its picture changed can be decided again by the AI, never sent again by Opensky itself. That needs a calm screen or one that never is, a new picture and the same checks, at most twice in a row. For text or a key, a click or another key that works in between doesn’t start the count again. A different window or box, your own click or key before typing, a step you allowed, a named reference, a workflow, **One window only** and Stop still end it, also while Opensky waits for calm. A key you press right after Opensky’s own click into a box doesn’t. The AI looks again and can choose that click once more, which counts as one of the two. This isn’t possible for a button that the app names. If nobody knows which window has the keyboard, or after a click that wasn’t sent, no text goes out before a new click or app launch, and no key such as Enter. Keys that only move around still work. If the AI ends without a word after that, or after Opensky held text back because you clicked something else, Opensky doesn’t call it done. |
-| **ACT-19** | Where nothing ever stands still, the button or box itself must look the same, or what’s right at the pointer if the app names neither. The place has to be watched first, and a change that comes to rest is an ordinary change. Something can pass right over it, such as snow, so Opensky compares it up to four times. If a mistake would cost something, everything around it that stands still must look the same too. A button that moves by itself, such as one that glows, needs the app to confirm the same button in the same place, and only an ordinary single click may follow. A text box that does needs the same box, and no click or key from you. If Opensky can compare only a whole window or screen, nothing changes, and it pauses. On X11, text can still follow Opensky’s own click into the same window. The spot of that click must look the same, and nobody may have touched the mouse or keyboard since. |
+| **ACT-18** | A step that wasn’t sent because its picture changed can be decided again by the AI, never sent again by Tellhand itself. That needs a calm screen or one that never is, a new picture and the same checks, at most twice in a row. For text or a key, a click or another key that works in between doesn’t start the count again. A different window or box, your own click or key before typing, a step you allowed, a named reference, a workflow, **One window only** and Stop still end it, also while Tellhand waits for calm. A key you press right after Tellhand’s own click into a box doesn’t. The AI looks again and can choose that click once more, which counts as one of the two. This isn’t possible for a button that the app names. If nobody knows which window has the keyboard, or after a click that wasn’t sent, no text goes out before a new click or app launch, and no key such as Enter. Keys that only move around still work. If the AI ends without a word after that, or after Tellhand held text back because you clicked something else, Tellhand doesn’t call it done. |
+| **ACT-19** | Where nothing ever stands still, the button or box itself must look the same, or what’s right at the pointer if the app names neither. The place has to be watched first, and a change that comes to rest is an ordinary change. Something can pass right over it, such as snow, so Tellhand compares it up to four times. If a mistake would cost something, everything around it that stands still must look the same too. A button that moves by itself, such as one that glows, needs the app to confirm the same button in the same place, and only an ordinary single click may follow. A text box that does needs the same box, and no click or key from you. If Tellhand can compare only a whole window or screen, nothing changes, and it pauses. On X11, text can still follow Tellhand’s own click into the same window. The spot of that click must look the same, and nobody may have touched the mouse or keyboard since. |
 | **ACT-20** | On a Mac, a click in an ordinary window that isn’t in use brings that window forward first and then clicks once. Something that comes up over it, a different window at that place, or Stop prevents the click. A menu, a palette and the Dock are clicked as they are. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/bar-pointer.jpg" width="280" alt="Its own pointer"><br>Its own pointer<br><code>bar-pointer</code></td>
-<td align="center" width="33%"><img src="design/screens/off-unsure.jpg" width="280" alt="Couldn’t confirm a click"><br>Couldn’t confirm a click<br><code>off-unsure</code></td>
-<td align="center" width="33%"><img src="design/screens/off-protected.jpg" width="280" alt="Protected window"><br>Protected window<br><code>off-protected</code></td>
+<td align="center" width="33%">Its own pointer<br><code>bar-pointer</code></td>
+<td align="center" width="33%">Couldn’t confirm a click<br><code>off-unsure</code></td>
+<td align="center" width="33%">Protected window<br><code>off-protected</code></td>
 </tr>
 </table>
 
@@ -680,7 +679,7 @@ On a Mac, the part of Opensky that checks where keys go starts when the bar open
 
 ## Asking first
 
-This is how Opensky earns trust. It doesn’t ask about every click, because people stop reading questions they see all day. It asks when a mistake would cost you something.
+This is how Tellhand earns trust. It doesn’t ask about every click, because people stop reading questions they see all day. It asks when a mistake would cost you something.
 
 | What it’s about to do | Does it ask? | Can you say “Allow”? |
 | --- | --- | --- |
@@ -695,7 +694,7 @@ This is how Opensky earns trust. It doesn’t ask about every click, because peo
 | **Run a command** | Yes | No, use a click or the keys |
 | **Click something it can’t read** | Yes, unless the AI says it’s harmless | Yes, unless it pays, deletes or runs something |
 
-**How it decides.** Opensky looks at the name of the button, in 16 languages, at the app in front and at the key. It knows what buttons such as “Delete”, “Don’t Save”, “Send”, “Replace”, “Install” and “Place your order” are called in all of them, with the words that macOS, Windows and large shops use. Return runs a command in a terminal and sends a message in a chat, for example. The AI also has to say what each step causes. If Opensky can’t tell, it asks. Answering a cookie notice isn’t accepting terms, so it doesn’t ask about that. A headline or a search result that mentions deleting or paying isn’t a button, and an order history doesn’t order anything. If the AI calls opening them harmless, there’s no question.
+**How it decides.** Tellhand looks at the name of the button, in 16 languages, at the app in front and at the key. It knows what buttons such as “Delete”, “Don’t Save”, “Send”, “Replace”, “Install” and “Place your order” are called in all of them, with the words that macOS, Windows and large shops use. Return runs a command in a terminal and sends a message in a chat, for example. The AI also has to say what each step causes. If Tellhand can’t tell, it asks. Answering a cookie notice isn’t accepting terms, so it doesn’t ask about that. A headline or a search result that mentions deleting or paying isn’t a button, and an order history doesn’t order anything. If the AI calls opening them harmless, there’s no question.
 
 **You can change it** under **Settings → Ask before**:
 
@@ -703,7 +702,7 @@ This is how Opensky earns trust. It doesn’t ask about every click, because peo
 | --- | --- |
 | **Only when it matters** | The table above. This is what everyone starts with |
 | **Every click and keystroke** | Asks before nearly everything. Good for anything sensitive |
-| **Never** | Doesn’t ask. Opensky explains the risk first |
+| **Never** | Doesn’t ask. Tellhand explains the risk first |
 
 ### Rules
 
@@ -715,36 +714,36 @@ This is how Opensky earns trust. It doesn’t ask about every click, because peo
 | **ASK-4** | The question names the button or key and the app, and shows the exact words with hidden characters made visible. Key names such as “Page Up” and “Page Down” keep both words, including after a modifier, and the Windows key is called “Super” on Linux. The question never shows the AI’s own description of its plan. |
 | **ASK-5** | Saying “Allow” counts only if it’s the whole sentence and was said after the question appeared. It’s always recognized on your computer, and never sent to an AI. |
 | **ASK-5a** | The question’s voice indicator measures only the current microphone block. Only complete 20 ms blocks count toward the quiet period before a spoken answer. Closing the question discards late answers. |
-| **ASK-6** | Paying, deleting, running a command and a shortcut Opensky doesn’t know need a click or the keys. A video playing on your computer could say “Allow” too. If Opensky can’t read a button, the question shows a picture of it, and you can answer by voice. |
+| **ASK-6** | Paying, deleting, running a command and a shortcut Tellhand doesn’t know need a click or the keys. A video playing on your computer could say “Allow” too. If Tellhand can’t read a button, the question shows a picture of it, and you can answer by voice. |
 | **ASK-7** | Saying no is easier than saying yes. “No”, “Stop”, “Cancel” and the words on the other button all work, and so does “stop” in another language. |
-| **ASK-8** | The effect the AI declares for a step can add a question. It can’t take away one that Opensky has its own reason for. Changing the order of modifier keys or repeating one can’t skip a question. |
+| **ASK-8** | The effect the AI declares for a step can add a question. It can’t take away one that Tellhand has its own reason for. Changing the order of modifier keys or repeating one can’t skip a question. |
 | **ASK-9** | A click in the first 400 milliseconds is ignored, because it was probably meant for something else. Long text has to be scrolled to the end first. The keys that allow an action turn its pages, so this works without a mouse. Holding them down never allows anything. |
-| **ASK-10** | After “Allow”, Opensky checks the app and the target once more. For typing and keys, the target is the box that gets them. If they changed, it doesn’t act. Something moving elsewhere on the screen doesn’t count. On a Mac, a click on “Allow” brings Opensky forward, so it first gives the keyboard back to the app you were in. |
+| **ASK-10** | After “Allow”, Tellhand checks the app and the target once more. For typing and keys, the target is the box that gets them. If they changed, it doesn’t act. Something moving elsewhere on the screen doesn’t count. On a Mac, a click on “Allow” brings Tellhand forward, so it first gives the keyboard back to the app you were in. |
 | **ASK-11** | Clicking a number always asks, and so do the sensitive steps of a workflow, even with **Never**. |
 | **ASK-12** | If you say no or don’t answer, nothing is done, and you can ask for it again with one button. |
 
-**It can still miss something.** A page can give a button a harmless name. [What it can miss](SECURITY.md#when-opensky-asks-first)
+**It can still miss something.** A page can give a button a harmless name. [What it can miss](SECURITY.md#when-tellhand-asks-first)
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/ask-send.jpg" width="280" alt="Send"><br>Send<br><code>ask-send</code></td>
-<td align="center" width="33%"><img src="design/screens/ask-click.jpg" width="280" alt="Click"><br>Click<br><code>ask-click</code></td>
-<td align="center" width="33%"><img src="design/screens/ask-type.jpg" width="280" alt="Type"><br>Type<br><code>ask-type</code></td>
+<td align="center" width="33%">Send<br><code>ask-send</code></td>
+<td align="center" width="33%">Click<br><code>ask-click</code></td>
+<td align="center" width="33%">Type<br><code>ask-type</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/ask-pay.jpg" width="280" alt="Pay"><br>Pay<br><code>ask-pay</code></td>
-<td align="center" width="33%"><img src="design/screens/ask-delete.jpg" width="280" alt="Delete"><br>Delete<br><code>ask-delete</code></td>
-<td align="center" width="33%"><img src="design/screens/ask-record.jpg" width="280" alt="Record"><br>Record<br><code>ask-record</code></td>
+<td align="center" width="33%">Pay<br><code>ask-pay</code></td>
+<td align="center" width="33%">Delete<br><code>ask-delete</code></td>
+<td align="center" width="33%">Record<br><code>ask-record</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/ask-cancelled.jpg" width="280" alt="Cancelled by accident"><br>Cancelled by accident<br><code>ask-cancelled</code></td>
-<td align="center" width="33%"><img src="design/screens/ask-timeout.jpg" width="280" alt="No answer"><br>No answer<br><code>ask-timeout</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-ask.jpg" width="280" alt="Ask before"><br>Ask before<br><code>settings-ask</code></td>
+<td align="center" width="33%">Cancelled by accident<br><code>ask-cancelled</code></td>
+<td align="center" width="33%">No answer<br><code>ask-timeout</code></td>
+<td align="center" width="33%">Ask before<br><code>settings-ask</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-ask-never.jpg" width="280" alt="Ask before: never"><br>Ask before: never<br><code>settings-ask-never</code></td>
+<td align="center" width="33%">Ask before: never<br><code>settings-ask-never</code></td>
 </tr>
 </table>
 
@@ -752,18 +751,18 @@ This is how Opensky earns trust. It doesn’t ask about every click, because peo
 
 ## Stopping and taking over
 
-You never have to fight Opensky for your computer.
+You never have to fight Tellhand for your computer.
 
-| You do this | Opensky does this |
+| You do this | Tellhand does this |
 | --- | --- |
 | Press **Stop**, or <kbd>Esc</kbd> | Stops everything: the task, the microphone and sharing |
 | Press <kbd>Esc</kbd> again within a second | Hides the bar |
-| Type in another app | Voice can keep working on Mac and Windows when Opensky can tell the windows apart. A conflicting step pauses |
+| Type in another app | Voice can keep working on Mac and Windows when Tellhand can tell the windows apart. A conflicting step pauses |
 | Open the bar while it works | Pauses. **Carry on** or <kbd>Enter</kbd> continues |
 | Click the bar while it only listens, or while you speak | Nothing. It gives the keyboard back when you speak or when your request starts, unless you typed in it |
 | Move your mouse | Nothing. On Linux it waits for the mouse to rest before a click or a scroll, and pauses if you move it during one |
 | Choose **Stop** in the menu bar or tray | The same as Stop, even when the bar is hidden |
-| Run `opensky --stop` | The same, for a shortcut on Linux |
+| Run `tellhand --stop` | The same, for a shortcut on Linux |
 
 ### Rules
 
@@ -772,22 +771,22 @@ You never have to fight Opensky for your computer.
 | **STOP-1** | After Stop, nothing more is clicked or typed. Work that was still waiting is thrown away. |
 | **STOP-2** | Stop also ends the microphone, screen sharing and the connection to the AI. |
 | **STOP-3** | A late answer from an AI can’t start anything again. A request that reaches a closed connection can’t take a new picture or replace the last reply. |
-| **STOP-4** | Stop can’t undo a click that already reached an app, and Opensky doesn’t pretend that it can. |
+| **STOP-4** | Stop can’t undo a click that already reached an app, and Tellhand doesn’t pretend that it can. |
 | **STOP-5** | **Carry on** looks at the screen before resuming a request, because part of the work may be done already. If no words came through yet and the microphone is still on, the bar returns to **Listening** with the same microphone. A live conversation keeps none of your words, so the bar listens again there. It never repeats something you typed earlier. |
-| **STOP-6** | On Windows, every key with a character counts as typing, also one that only some keyboards have, such as the key beside the left Shift on a German keyboard. A key that doesn’t type anything and is already stuck down when you send a request or start listening doesn’t count as typing. That covers input method keys such as Hangul or Kanji, Caps Lock, F13 to F24, and media and volume keys. Pressing it again counts as keyboard use. Another key that stays down, such as Ctrl, still pauses, because it would change what Opensky types. The pause says so. |
+| **STOP-6** | On Windows, every key with a character counts as typing, also one that only some keyboards have, such as the key beside the left Shift on a German keyboard. A key that doesn’t type anything and is already stuck down when you send a request or start listening doesn’t count as typing. That covers input method keys such as Hangul or Kanji, Caps Lock, F13 to F24, and media and volume keys. Pressing it again counts as keyboard use. Another key that stays down, such as Ctrl, still pauses, because it would change what Tellhand types. The pause says so. |
 | **STOP-7** | Opening the bar during work pauses it. A pending local search can’t go on to ask the AI, and a delayed app launch is cancelled. The next spoken request can give the keyboard back unless you typed in the bar. |
 
-When the AI itself presses Escape, such as to close a search bar, that key goes to the app and never stops Opensky. For about 0.15 seconds, your own <kbd>Esc</kbd> goes there too. **Stop** always works.
+When the AI itself presses Escape, such as to close a search bar, that key goes to the app and never stops Tellhand. For about 0.15 seconds, your own <kbd>Esc</kbd> goes there too. **Stop** always works.
 
-On Linux, people can choose how much mouse movement counts, under **Settings → More**. Opensky can’t always tell there that you’ve started typing, so use Stop or click the bar. Where the system keeps <kbd>Esc</kbd> for itself, such as Hyprland, people use [their own stop shortcut](docs/linux.md).
+On Linux, people can choose how much mouse movement counts, under **Settings → More**. Tellhand can’t always tell there that you’ve started typing, so use Stop or click the bar. Where the system keeps <kbd>Esc</kbd> for itself, such as Hyprland, people use [their own stop shortcut](docs/linux.md).
 
-On Windows, a remote desktop that fills the screen sends every key to the other computer, also <kbd>Esc</kbd> and Opensky’s shortcut. Windows tells Opensky nothing about those keys. The bar stays on top, and a click on it pauses. [The guide](docs/commands.md#your-mouse-and-opensky) names the setting that keeps the keys on this computer.
+On Windows, a remote desktop that fills the screen sends every key to the other computer, also <kbd>Esc</kbd> and Tellhand’s shortcut. Windows tells Tellhand nothing about those keys. The bar stays on top, and a click on it pauses. [The guide](docs/commands.md#your-mouse-and-tellhand) names the setting that keeps the keys on this computer.
 
 **Code and tests.** `stop`, `cancel` and `finish` in [main.js](app/main.js), and [input-guard.js](app/input-guard.js) to notice that you’ve taken over. Tests: [input guard](test/input-guard.test.js), [Windows handover](test/windows-handover.test.js), [window lifecycle](test/window-lifecycle.test.js), and the [smoke test](scripts/smoke.js) in a real window.
 
 ## Pointing things out
 
-Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?” or say “Point to the Search button”, and Opensky marks it on your screen. You do the clicking.
+Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?” or say “Point to the Search button”, and Tellhand marks it on your screen. You do the clicking.
 
 | Mark | For |
 | --- | --- |
@@ -795,7 +794,7 @@ Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?�
 | Box | An area, such as a few rows |
 | Underline | A word or a number |
 
-If you name a button exactly, Opensky looks for it on your computer first. It can look beyond the short list it uses for numbers. If the search can’t finish or there isn’t exactly one match, your AI can help locate it. If you ask for something else too, as in “point to the Save button and click it”, your AI gets the whole request.
+If you name a button exactly, Tellhand looks for it on your computer first. It can look beyond the short list it uses for numbers. If the search can’t finish or there isn’t exactly one match, your AI can help locate it. If you ask for something else too, as in “point to the Save button and click it”, your AI gets the whole request.
 
 ### Rules
 
@@ -810,9 +809,9 @@ If you name a button exactly, Opensky looks for it on your computer first. It ca
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/mark-label.jpg" width="280" alt="Pointer"><br>Pointer<br><code>mark-label</code></td>
-<td align="center" width="33%"><img src="design/screens/mark-box.jpg" width="280" alt="Box"><br>Box<br><code>mark-box</code></td>
-<td align="center" width="33%"><img src="design/screens/mark-line.jpg" width="280" alt="Underline"><br>Underline<br><code>mark-line</code></td>
+<td align="center" width="33%">Pointer<br><code>mark-label</code></td>
+<td align="center" width="33%">Box<br><code>mark-box</code></td>
+<td align="center" width="33%">Underline<br><code>mark-line</code></td>
 </tr>
 </table>
 
@@ -820,7 +819,7 @@ If you name a button exactly, Opensky looks for it on your computer first. It ca
 
 ## Numbers
 
-A way to click by voice without describing anything. Say “Show numbers” and the visible buttons Opensky recognizes in the target window get numbers. Say “Click 7”, check the picture and allow it. It doesn’t need an AI.
+A way to click by voice without describing anything. Say “Show numbers” and the visible buttons Tellhand recognizes in the target window get numbers. Say “Click 7”, check the picture and allow it. It doesn’t need an AI.
 
 ### Rules
 
@@ -836,7 +835,7 @@ A way to click by voice without describing anything. Say “Show numbers” and 
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/mark-numbers.jpg" width="280" alt="Numbers"><br>Numbers<br><code>mark-numbers</code></td>
+<td align="center" width="33%">Numbers<br><code>mark-numbers</code></td>
 </tr>
 </table>
 
@@ -851,11 +850,11 @@ save workflow find-text ["find on page","type {{query}}"]
 run workflow find-text with ferry tickets
 ```
 
-Besides the built-in commands, a workflow can `wait`, `wait for` a button to appear, `expect` that it’s there, and `click` it by name. Control names can have up to 96 characters. Opensky checks fixed names when you save and values you fill in when you run the workflow.
+Besides the built-in commands, a workflow can `wait`, `wait for` a button to appear, `expect` that it’s there, and `click` it by name. Control names can have up to 96 characters. Tellhand checks fixed names when you save and values you fill in when you run the workflow.
 
 Each run starts at the first step. If you’ve already advanced a page by hand, a check such as `expect Current page 1` can prevent a second click on **Next**. Choose a control unique to that page or check which tab is selected.
 
-To start from a task, type `learn workflow find-text`, then ask Opensky to do the steps. The bar counts up to eight. Type `review workflow` to see and edit the proposed command. Enter saves the draft. **Stop**, Escape or `cancel workflow` discards it. If a step fails, can’t be verified or can’t be included, Opensky discards the whole draft. Learning ends after five idle minutes before review.
+To start from a task, type `learn workflow find-text`, then ask Tellhand to do the steps. The bar counts up to eight. Type `review workflow` to see and edit the proposed command. Enter saves the draft. **Stop**, Escape or `cancel workflow` discards it. If a step fails, can’t be verified or can’t be included, Tellhand discards the whole draft. Learning ends after five idle minutes before review.
 
 When all the page tabs stay visible, save `["expect selected Page 1","click Next","wait for selected Page 2"]`. Running this again from Page 2 stops before the click. Use `checked` or `unchecked` for a checkbox or switch, `selected` or `unselected` for a tab or radio button, and `expanded` or `collapsed` for a submenu. A missing state never means “off”. `expect named Selected photos` looks for the literal label.
 
@@ -885,14 +884,14 @@ When all the page tabs stay visible, save `["expect selected Page 1","click Next
 | --- | --- |
 | **REC-1** | A recording lasts 1 to 15 seconds and never has sound. |
 | **REC-2** | The bar shows red while it records. Red is kept for recording and deleting, so it always means something. |
-| **REC-3** | If an AI wants to record, Opensky asks you first, unless you chose **Never**. If you asked for it yourself with the built-in command, it starts. |
-| **REC-4** | Both stay on your computer. Opensky doesn’t upload them. |
+| **REC-3** | If an AI wants to record, Tellhand asks you first, unless you chose **Never**. If you asked for it yourself with the built-in command, it starts. |
+| **REC-4** | Both stay on your computer. Tellhand doesn’t upload them. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/bar-recording.jpg" width="280" alt="Recording"><br>Recording<br><code>bar-recording</code></td>
+<td align="center" width="33%">Recording<br><code>bar-recording</code></td>
 </tr>
 </table>
 
@@ -900,7 +899,7 @@ When all the page tabs stay visible, save `["expect selected Page 1","click Next
 
 ## Command line
 
-`opensky-cli` runs a request from a terminal or a script, without the bar. It’s for people who automate things. For now it runs from the source code.
+`tellhand-cli` runs a request from a terminal or a script, without the bar. It’s for people who automate things. For now it runs from the source code.
 
 ```sh
 npm run cli -- "open the downloads folder"
@@ -921,7 +920,7 @@ npm run cli -- "open the downloads folder"
 
 On X11 it sends a picture of all your displays, not only the main one. There’s no voice, recording, numbers or workflows yet. Typing by an AI doesn’t work on a Mac or on Windows, and nothing that needs your approval works on Windows. [The full guide](docs/cli.md)
 
-**Code and tests.** [opensky-cli.js](bin/opensky-cli.js) starts [cli.js](app/headless/cli.js), which uses [runner.js](app/headless/runner.js), [approve.js](app/headless/approve.js), [capture.js](app/headless/capture.js), [target.js](app/headless/target.js), [remote.js](app/headless/remote.js) and [open.js](app/headless/open.js). Tests: [CLI](test/headless-cli.test.js), [runner](test/headless-runner.test.js), [approve](test/headless-approve.test.js), [capture](test/headless-capture.test.js), [remote](test/headless-remote.test.js).
+**Code and tests.** [tellhand-cli.js](bin/tellhand-cli.js) starts [cli.js](app/headless/cli.js), which uses [runner.js](app/headless/runner.js), [approve.js](app/headless/approve.js), [capture.js](app/headless/capture.js), [target.js](app/headless/target.js), [remote.js](app/headless/remote.js) and [open.js](app/headless/open.js). Tests: [CLI](test/headless-cli.test.js), [runner](test/headless-runner.test.js), [approve](test/headless-approve.test.js), [capture](test/headless-capture.test.js), [remote](test/headless-remote.test.js).
 
 ## Settings
 
@@ -931,14 +930,14 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 | --- | --- | --- |
 | **Your AI** | The account or key, the model, the speed with ChatGPT, live conversation | What you chose in setup |
 | **Voice** | On or off, the language, who hears you, listening when the bar opens | On, automatic, on your computer, listening. On Linux, the AI hears you if it can |
-| **Ask before** | [When Opensky asks](#asking-first) | Only when it matters |
+| **Ask before** | [When Tellhand asks](#asking-first) | Only when it matters |
 | **Access** | [Each permission](#permissions), and one test for all of them | |
-| **Shortcut** | The keys that open Opensky | Ctrl + Space |
-| **Show Opensky in** | Menu bar or tray, Dock or taskbar, or both | Both |
+| **Shortcut** | The keys that open Tellhand | Ctrl + Space |
+| **Show Tellhand in** | Menu bar or tray, Dock or taskbar, or both | Both |
 | **Open at login** | Whether it starts with your computer | Off |
 | **More → What you can say** | Nothing. It’s a list to try | |
 | **More → Instructions** | Up to 3,000 characters that go with every request | Empty |
-| **More → Screen to share until you quit** | Which display Opensky sees, marks and records on Mac, Windows or X11 with multiple displays | The screen I’m using |
+| **More → Screen to share until you quit** | Which display Tellhand sees, marks and records on Mac, Windows or X11 with multiple displays | The screen I’m using |
 | **More → One window only** | Limit typed requests to one window on Mac, Windows or X11. Open the bar with the shortcut from that window and type `use this window` | Off |
 | **More → Slower mouse** | Moves slowly, so you can follow along | Off |
 | **More → Share button names** | Helps your AI find things. Names can include private text. Not shown for Gemini Live from Google AI Studio, which [never gets them](#seeing-the-screen) | Off |
@@ -961,25 +960,25 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings.jpg" width="280" alt="Settings"><br>Settings<br><code>settings</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-ai.jpg" width="280" alt="Your AI"><br>Your AI<br><code>settings-ai</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-ai-google.jpg" width="280" alt="Your AI with a Google key"><br>Your AI with a Google key<br><code>settings-ai-google</code></td>
+<td align="center" width="33%">Settings<br><code>settings</code></td>
+<td align="center" width="33%">Your AI<br><code>settings-ai</code></td>
+<td align="center" width="33%">Your AI with a Google key<br><code>settings-ai-google</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-switch.jpg" width="280" alt="Switch AI"><br>Switch AI<br><code>settings-switch</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-more.jpg" width="280" alt="More"><br>More<br><code>settings-more</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-instructions.jpg" width="280" alt="Instructions"><br>Instructions<br><code>settings-instructions</code></td>
+<td align="center" width="33%">Switch AI<br><code>settings-switch</code></td>
+<td align="center" width="33%">More<br><code>settings-more</code></td>
+<td align="center" width="33%">Instructions<br><code>settings-instructions</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-shortcut.jpg" width="280" alt="Shortcut"><br>Shortcut<br><code>settings-shortcut</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-shortcut-record.jpg" width="280" alt="Shortcut: recording"><br>Shortcut: recording<br><code>settings-shortcut-record</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-shortcut-taken.jpg" width="280" alt="Shortcut: already used"><br>Shortcut: already used<br><code>settings-shortcut-taken</code></td>
+<td align="center" width="33%">Shortcut<br><code>settings-shortcut</code></td>
+<td align="center" width="33%">Shortcut: recording<br><code>settings-shortcut-record</code></td>
+<td align="center" width="33%">Shortcut: already used<br><code>settings-shortcut-taken</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/win-settings.jpg" width="280" alt="Settings"><br>Settings<br><code>win-settings</code></td>
+<td align="center" width="33%">Settings<br><code>win-settings</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/settings-window.jpg" width="280" alt="One window only"><br>One window only<br><code>settings-window</code></td>
+<td align="center" width="33%">One window only<br><code>settings-window</code></td>
 </tr>
 </table>
 
@@ -987,34 +986,34 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 
 ## Menus, shortcut and login
 
-Opensky lives where you’d look for it: in the menu bar and the Dock on a Mac, or in the tray and the taskbar on Windows. The menu says what’s going on and has the few things people open it for. If something needs you, that comes first.
+Tellhand lives where you’d look for it: in the menu bar and the Dock on a Mac, or in the tray and the taskbar on Windows. The menu says what’s going on and has the few things people open it for. If something needs you, that comes first.
 
-The shortcut is Ctrl + Space. If that isn’t free, Opensky tries Alt + Space and then Ctrl + Alt + Space. On GNOME with Wayland, Hyprland, niri and Sway, people set the shortcut [in their desktop](docs/linux.md).
+The shortcut is Ctrl + Space. If that isn’t free, Tellhand tries Alt + Space and then Ctrl + Alt + Space. On GNOME with Wayland, Hyprland, niri and Sway, people set the shortcut [in their desktop](docs/linux.md).
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **HOME-1** | The menu only shows what works right now. While Opensky is busy, **Stop** is at the top. If the menu window closes or its contents crash, the next click recreates it with the current choices. A late error from the old menu can’t open another one. |
+| **HOME-1** | The menu only shows what works right now. While Tellhand is busy, **Stop** is at the top. If the menu window closes or its contents crash, the next click recreates it with the current choices. A late error from the old menu can’t open another one. |
 | **HOME-2** | If something is off, the way to fix it comes first. |
-| **HOME-3** | Back, Escape, Cancel, Close and a failed save keep the previous shortcut working. If another app takes those keys while you’re recording, Settings shows **Not set**. Opensky warns you about keys already in use. A shortcut uses the letter or digit on the key, on any keyboard. On a Mac whose keyboard needs Shift for digits, such as a French one, Opensky asks for another key instead of one that would never arrive. Shift as the only modifier works with F1 through F24, so typing a capital letter won’t open the bar. |
-| **HOME-4** | Opening at login is your choice. Opensky then waits quietly: no bar, no microphone, no sharing. |
-| **HOME-5** | **Quit Opensky** really quits, including its speech and AI programs. |
-| **HOME-6** | There’s only ever one Opensky running. Opening it again brings back the bar. |
-| **HOME-7** | On Mac, **Dock** and **Both** show the full Opensky app icon at launch and after opening a window. **Menu bar** hides it. If the Dock can’t appear, the menu stays available. |
+| **HOME-3** | Back, Escape, Cancel, Close and a failed save keep the previous shortcut working. If another app takes those keys while you’re recording, Settings shows **Not set**. Tellhand warns you about keys already in use. A shortcut uses the letter or digit on the key, on any keyboard. On a Mac whose keyboard needs Shift for digits, such as a French one, Tellhand asks for another key instead of one that would never arrive. Shift as the only modifier works with F1 through F24, so typing a capital letter won’t open the bar. |
+| **HOME-4** | Opening at login is your choice. Tellhand then waits quietly: no bar, no microphone, no sharing. |
+| **HOME-5** | **Quit Tellhand** really quits, including its speech and AI programs. |
+| **HOME-6** | There’s only ever one Tellhand running. Opening it again brings back the bar. |
+| **HOME-7** | On Mac, **Dock** and **Both** show the full Tellhand app icon at launch and after opening a window. **Menu bar** hides it. If the Dock can’t appear, the menu stays available. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/menu-mac.jpg" width="280" alt="Menu bar menu"><br>Menu bar menu<br><code>menu-mac</code></td>
-<td align="center" width="33%"><img src="design/screens/menu-dock.jpg" width="280" alt="Dock menu"><br>Dock menu<br><code>menu-dock</code></td>
-<td align="center" width="33%"><img src="design/screens/menu-working.jpg" width="280" alt="Menu while working"><br>Menu while working<br><code>menu-working</code></td>
+<td align="center" width="33%">Menu bar menu<br><code>menu-mac</code></td>
+<td align="center" width="33%">Dock menu<br><code>menu-dock</code></td>
+<td align="center" width="33%">Menu while working<br><code>menu-working</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/menu-mic-off.jpg" width="280" alt="Menu with the microphone off"><br>Menu with the microphone off<br><code>menu-mic-off</code></td>
-<td align="center" width="33%"><img src="design/screens/menu-tray.jpg" width="280" alt="Windows tray menu"><br>Windows tray menu<br><code>menu-tray</code></td>
-<td align="center" width="33%"><img src="design/screens/menu-taskbar.jpg" width="280" alt="Windows taskbar menu"><br>Windows taskbar menu<br><code>menu-taskbar</code></td>
+<td align="center" width="33%">Menu with the microphone off<br><code>menu-mic-off</code></td>
+<td align="center" width="33%">Windows tray menu<br><code>menu-tray</code></td>
+<td align="center" width="33%">Windows taskbar menu<br><code>menu-taskbar</code></td>
 </tr>
 </table>
 
@@ -1022,9 +1021,9 @@ The shortcut is Ctrl + Space. If that isn’t free, Opensky tries Alt + Space an
 
 ## When something is off
 
-Things go wrong: the internet drops, a key expires, a plan runs out. Opensky says what happened, what still works and what to do next, in normal words.
+Things go wrong: the internet drops, a key expires, a plan runs out. Tellhand says what happened, what still works and what to do next, in normal words.
 
-| What happened | What Opensky offers |
+| What happened | What Tellhand offers |
 | --- | --- |
 | The microphone is off | Turn it on. Typing still works |
 | The selected ChatGPT model can’t hear speech | Open Voice settings to turn on local transcription, or type instead |
@@ -1032,16 +1031,16 @@ Things go wrong: the internet drops, a key expires, a plan runs out. Opensky say
 | The company didn’t accept your key | Paste a new one |
 | You reached your plan’s limit | Use another AI |
 | ChatGPT signed you out | Sign in |
-| Your Codex is too old for the ChatGPT model | Let Opensky add its own copy |
+| Your Codex is too old for the ChatGPT model | Let Tellhand add its own copy |
 | The AI’s service fails or never answers, or ChatGPT’s connector stops during a request | Try again, or use another AI. It isn’t shown as a problem with your internet, key or sign-in |
 | Your server doesn’t answer, or answers with an error of its own | Try again, or use another AI |
-| Voice stopped or couldn’t start | Try again, or type. If the speech program inside Opensky stopped answering, Opensky has replaced it by then. The same goes for the private AI |
+| Voice stopped or couldn’t start | Try again, or type. If the speech program inside Tellhand stopped answering, Tellhand has replaced it by then. The same goes for the private AI |
 | The speech server you run yourself drops the connection before it answers | Restart it, then try again |
 | The model on your computer stopped | Try again, or use another AI |
-| The AI sent something Opensky can’t use | Try again, or use another AI |
-| Your own server gives two steps the same ID | Check the server, or use another AI. Opensky stops so that nothing happens twice |
-| A step isn’t possible, such as opening an app Opensky doesn’t know | Say it another way, or use another AI |
-| Opensky couldn’t see your screen | Try again. It isn’t shown as a problem with your AI or the internet |
+| The AI sent something Tellhand can’t use | Try again, or use another AI |
+| Your own server gives two steps the same ID | Check the server, or use another AI. Tellhand stops so that nothing happens twice |
+| A step isn’t possible, such as opening an app Tellhand doesn’t know | Say it another way, or use another AI |
+| Tellhand couldn’t see your screen | Try again. It isn’t shown as a problem with your AI or the internet |
 | A click changed nothing | Look again |
 | Windows blocked part or all of a step | Check the result and finish the step before you choose **Carry on** |
 
@@ -1049,27 +1048,27 @@ Things go wrong: the internet drops, a key expires, a plan runs out. Opensky say
 
 | Rule | What must stay true |
 | --- | --- |
-| **FIX-1** | Never a dead end. Every problem offers a next step. If Ollama’s model can’t see pictures, Opensky asks you to choose one that can. If Ollama or Studio takes more than two minutes, it suggests a smaller model or a shorter request. |
-| **FIX-2** | No error codes. Name the company or the thing, then the way out. If the local model can’t start, the steps help you with that model. A failed download has its own recovery steps. If a reply contains an error instead of an answer, Opensky keeps the service’s raw reply private. If the AI sends steps that Opensky can’t run, people don’t get the technical reason either. |
+| **FIX-1** | Never a dead end. Every problem offers a next step. If Ollama’s model can’t see pictures, Tellhand asks you to choose one that can. If Ollama or Studio takes more than two minutes, it suggests a smaller model or a shorter request. |
+| **FIX-2** | No error codes. Name the company or the thing, then the way out. If the local model can’t start, the steps help you with that model. A failed download has its own recovery steps. If a reply contains an error instead of an answer, Tellhand keeps the service’s raw reply private. If the AI sends steps that Tellhand can’t run, people don’t get the technical reason either. |
 | **FIX-3** | Messages and logs never contain a key. |
-| **FIX-4** | Opensky offers another AI. It never switches for you. When Google explicitly declines Gemini because of your location, both setup and live voice explain why. You can choose another AI. |
+| **FIX-4** | Tellhand offers another AI. It never switches for you. When Google explicitly declines Gemini because of your location, both setup and live voice explain why. You can choose another AI. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/off-offline.jpg" width="280" alt="Offline"><br>Offline<br><code>off-offline</code></td>
-<td align="center" width="33%"><img src="design/screens/off-key.jpg" width="280" alt="Key not accepted"><br>Key not accepted<br><code>off-key</code></td>
-<td align="center" width="33%"><img src="design/screens/off-limit.jpg" width="280" alt="Plan limit reached"><br>Plan limit reached<br><code>off-limit</code></td>
+<td align="center" width="33%">Offline<br><code>off-offline</code></td>
+<td align="center" width="33%">Key not accepted<br><code>off-key</code></td>
+<td align="center" width="33%">Plan limit reached<br><code>off-limit</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/off-signed-out.jpg" width="280" alt="Signed out"><br>Signed out<br><code>off-signed-out</code></td>
-<td align="center" width="33%"><img src="design/screens/off-server.jpg" width="280" alt="Server not answering"><br>Server not answering<br><code>off-server</code></td>
-<td align="center" width="33%"><img src="design/screens/off-signin.jpg" width="280" alt="Closed the sign-in"><br>Closed the sign-in<br><code>off-signin</code></td>
+<td align="center" width="33%">Signed out<br><code>off-signed-out</code></td>
+<td align="center" width="33%">Server not answering<br><code>off-server</code></td>
+<td align="center" width="33%">Closed the sign-in<br><code>off-signin</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/off-old-connector.jpg" width="280" alt="ChatGPT connector too old"><br>ChatGPT connector too old<br><code>off-old-connector</code></td>
-<td align="center" width="33%"><img src="design/screens/off-answer.jpg" width="280" alt="The AI’s answer can’t be used"><br>The AI’s answer can’t be used<br><code>off-answer</code></td>
+<td align="center" width="33%">ChatGPT connector too old<br><code>off-old-connector</code></td>
+<td align="center" width="33%">The AI’s answer can’t be used<br><code>off-answer</code></td>
 </tr>
 </table>
 
@@ -1077,32 +1076,32 @@ Things go wrong: the internet drops, a key expires, a plan runs out. Opensky say
 
 ## Updates
 
-Opensky keeps itself up to date. Once a day it asks GitHub whether there’s a new version, downloads it in the background and installs it when you quit.
+Tellhand keeps itself up to date. Once a day it asks GitHub whether there’s a new version, downloads it in the background and installs it when you quit.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **UPD-1** | Before the very first check, Opensky tells you that it will contact GitHub, and lets you turn it off. |
+| **UPD-1** | Before the very first check, Tellhand tells you that it will contact GitHub, and lets you turn it off. |
 | **UPD-2** | It never restarts by itself. |
 | **UPD-3** | An update is checked before it’s installed. On a Mac and on Windows, it must also be signed by the same publisher. |
 | **UPD-4** | The check contains nothing about you, your settings or what you do. GitHub sees your IP address, as any website does. |
 | **UPD-5** | A copy that can’t replace itself, such as the Windows ZIP, offers a release link during both manual and daily checks. |
-| **UPD-6** | If the daily check fails, Opensky doesn’t bother you. It tries again later. |
+| **UPD-6** | If the daily check fails, Tellhand doesn’t bother you. It tries again later. |
 | **UPD-7** | Leaving an update notice for Settings or another request dismisses it. It never starts a download or restart, and the next manual or daily check can run. |
 
 ### Screens
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="design/screens/update-daily.jpg" width="280" alt="Automatic updates"><br>Automatic updates<br><code>update-daily</code></td>
-<td align="center" width="33%"><img src="design/screens/update-getting.jpg" width="280" alt="Downloading"><br>Downloading<br><code>update-getting</code></td>
-<td align="center" width="33%"><img src="design/screens/update-ready.jpg" width="280" alt="Ready to restart"><br>Ready to restart<br><code>update-ready</code></td>
+<td align="center" width="33%">Automatic updates<br><code>update-daily</code></td>
+<td align="center" width="33%">Downloading<br><code>update-getting</code></td>
+<td align="center" width="33%">Ready to restart<br><code>update-ready</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/update-manual.jpg" width="280" alt="Can’t update itself"><br>Can’t update itself<br><code>update-manual</code></td>
-<td align="center" width="33%"><img src="design/screens/update-asks-less.jpg" width="280" alt="Fewer questions"><br>Fewer questions<br><code>update-asks-less</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-updates.jpg" width="280" alt="Updates"><br>Updates<br><code>settings-updates</code></td>
+<td align="center" width="33%">Can’t update itself<br><code>update-manual</code></td>
+<td align="center" width="33%">Fewer questions<br><code>update-asks-less</code></td>
+<td align="center" width="33%">Updates<br><code>settings-updates</code></td>
 </tr>
 </table>
 
@@ -1117,7 +1116,6 @@ There are four different things here, and it helps to keep them apart.
 | The app itself: menus, setup, settings | English, Korean, Simplified Chinese and Traditional Chinese. It follows your system, and uses English for the rest |
 | Built-in commands | Full in English, more in Chinese, and [the most common phrases](app/phrases.json) in many others |
 | What you say and what the AI answers | **Settings → Voice → Language**, or automatic. It depends on the speech program and your AI |
-| The guides | The README in [74 languages](docs/languages/README.md) |
 
 ### Rules
 
@@ -1125,7 +1123,7 @@ There are four different things here, and it helps to keep them apart.
 | --- | --- |
 | **LANG-1** | All app text can be translated, including tooltips, screen reader labels and permission messages. Nothing is written straight into a screen. The Gemini Live description names who receives your voice and screen in each language. |
 | **LANG-2** | There’s room for text that’s 40% longer than English, and for languages that read from right to left. |
-| **LANG-3** | If the speech program doesn’t know your language, Opensky says so instead of writing nonsense. |
+| **LANG-3** | If the speech program doesn’t know your language, Tellhand says so instead of writing nonsense. |
 
 **Code and tests.** [i18n.js](app/i18n.js) has the translations, and [languages.js](app/languages.js) the list of languages. Tests: [i18n](test/i18n.test.js), [languages](test/languages.test.js).
 
@@ -1148,7 +1146,7 @@ There are four different things here, and it helps to keep them apart.
 
 ### What stays on your computer
 
-Opensky keeps these in its own folder.
+Tellhand keeps these in its own folder.
 
 | File | What’s in it |
 | --- | --- |
@@ -1162,11 +1160,11 @@ Opensky keeps these in its own folder.
 
 | Rule | What must stay true |
 | --- | --- |
-| **DATA-1** | Opensky doesn’t collect anything about how you use it. |
-| **DATA-2** | Saved keys stay in the main part of the app. Its windows can’t read them back, and apps that Opensky opens don’t get them. |
+| **DATA-1** | Tellhand doesn’t collect anything about how you use it. |
+| **DATA-2** | Saved keys stay in the main part of the app. Its windows can’t read them back, and apps that Tellhand opens don’t get them. |
 | **DATA-3** | A new place that data goes to, a new permission or a new saved value is explained in SECURITY.md in the same change. |
 | **DATA-4** | The speech and AI programs inside the app only listen on your own computer, at a secret address. |
-| **DATA-5** | Opensky’s windows can’t open other pages, and have no more access than they need. |
+| **DATA-5** | Tellhand’s windows can’t open other pages, and have no more access than they need. |
 
 **Code and tests.** [providers.js](app/providers.js), [preload.js](app/preload.js), [setup-preload.js](app/setup-preload.js), [menu-preload.js](app/menu-preload.js) and [review-preload.js](app/controls/review-preload.js). Tests: [preload](test/preload.test.js), [provider environment](test/provider-environment.test.js), [Codex environment](test/codex-environment.test.js).
 
@@ -1180,23 +1178,23 @@ Opensky keeps these in its own folder.
 | Sends clicks and keys with | macOS itself | Windows itself | `xdotool` on X11, `wlrctl` and `wtype` on Hyprland, the system’s portal on GNOME |
 | Reads button names with | Accessibility | UI Automation | AT-SPI, on X11 |
 
-On Windows, a small signed program inside Opensky reads and presses other apps’ buttons. It’s ready when the app is, so nothing has to be put together on the person’s computer first.
+On Windows, a small signed program inside Tellhand reads and presses other apps’ buttons. It’s ready when the app is, so nothing has to be put together on the person’s computer first.
 
-The published Windows download is x64, and Windows on ARM runs it too. Speech and the private AI would be several times slower that way, so the download carries both programs for ARM as well. If a processor can’t run them, Opensky uses the x64 ones. The x64 package also keeps its second speech program for older PCs.
+The published Windows download is x64, and Windows on ARM runs it too. Speech and the private AI would be several times slower that way, so the download carries both programs for ARM as well. If a processor can’t run them, Tellhand uses the x64 ones. The x64 package also keeps its second speech program for older PCs.
 
-The [Windows ARM check](.github/workflows/windows-arm.yml) builds a separate development package on Windows 11 ARM. It checks the processor type of the app, input library and both local servers before testing speech and a question about a sample picture. It does not publish an installer.
+The [Windows ARM check](https://github.com/saadkamal/opensky/blob/main/.github/workflows/windows-arm.yml) builds a separate development package on Windows 11 ARM. It checks the processor type of the app, input library and both local servers before testing speech and a question about a sample picture. It does not publish an installer.
 
 **Linux isn’t one system.** What works depends on the desktop:
 
 | Desktop | What works |
 | --- | --- |
 | X11 | Everything that Linux has |
-| Hyprland and Omarchy | Opensky starts its windows on X11, while native Wayland tools handle input and capture. They’re as big as the display’s own scale says, also if `GDK_SCALE` says something else, without a frame or blur from Hyprland. One display. No numbers, and people set their own shortcuts |
-| GNOME with Wayland | Opensky starts its windows on X11 and uses the system portal for sharing. It reads the picture and the pointer’s place straight from PipeWire, which GNOME shares them with. The AppImage starts its replacement before exiting so the app can open after the first mount goes away. GNOME asks before sharing and shows an indicator. No numbers |
+| Hyprland and Omarchy | Tellhand starts its windows on X11, while native Wayland tools handle input and capture. They’re as big as the display’s own scale says, also if `GDK_SCALE` says something else, without a frame or blur from Hyprland. One display. No numbers, and people set their own shortcuts |
+| GNOME with Wayland | Tellhand starts its windows on X11 and uses the system portal for sharing. It reads the picture and the pointer’s place straight from PipeWire, which GNOME shares them with. The AppImage starts its replacement before exiting so the app can open after the first mount goes away. GNOME asks before sharing and shows an indicator. No numbers |
 | niri and Sway | An experiment with four commands: `scroll`, `screenshot`, `open` and `label` |
 | Others with Wayland, such as KDE Plasma and COSMIC | Not supported yet. A request that would pause there says so instead, because **Carry on** would only lead to the same pause again. If the login screen offers an X11 session, that works |
 
-On X11, GNOME’s newer apps, such as Files, Text Editor and Calculator, only say where things are inside their own window. Opensky asks X11 where that window is, so it looks in the right place. The older Text Editor in Ubuntu 22.04 can’t say what’s at a point, so its buttons have no names, and Opensky clicks what it sees in the picture.
+On X11, GNOME’s newer apps, such as Files, Text Editor and Calculator, only say where things are inside their own window. Tellhand asks X11 where that window is, so it looks in the right place. The older Text Editor in Ubuntu 22.04 can’t say what’s at a point, so its buttons have no names, and Tellhand clicks what it sees in the picture.
 
 [How to set up each Linux desktop](docs/linux.md)
 
@@ -1204,7 +1202,7 @@ On X11, GNOME’s newer apps, such as Files, Text Editor and Calculator, only sa
 
 ## How the app is put together
 
-Opensky is an [Electron](https://www.electronjs.org) app in plain JavaScript. There’s no framework and no build step for the code. One main process decides and acts. The windows only show things and report what you pressed.
+Tellhand is an [Electron](https://www.electronjs.org) app in plain JavaScript. There’s no framework and no build step for the code. One main process decides and acts. The windows only show things and report what you pressed.
 
 ```mermaid
 flowchart LR
@@ -1268,29 +1266,29 @@ flowchart LR
 | Check | What it does | When |
 | --- | --- | --- |
 | `npm run check` | Formatting and all automated tests, with pretend desktops and pretend AIs | Every code change |
-| `npm run smoke` | Opens real Opensky windows with simulated displays. Checks screen selection, delayed capture and Stop with [two screens](scripts/screen-fixture.js). Doesn’t contact an AI | Anything people see, or that touches the desktop |
+| `npm run smoke` | Opens real Tellhand windows with simulated displays. Checks screen selection, delayed capture and Stop with [two screens](scripts/screen-fixture.js). Doesn’t contact an AI | Anything people see, or that touches the desktop |
 | `npm run smoke:browser` | Waits for the local page to render. Checks isolation, named controls, missing previews, refusal, page changes, Stop and cleanup | Each desktop CI run |
 | `npm run bench:scroll` | [Scroll made-up pages](docs/desktop-benchmarks.md#scrolling) in a hidden window. Real scrolls must be noticed, and nothing else may count as one | Each desktop CI run |
 | [X11 screen check](scripts/x11-capture.js) | Open and release a stream twice and verify that both colored panels swap sides on a fresh 1920 × 1200 virtual display | Trusted builds on GitHub-hosted Linux |
 | [Windows input checks](scripts/windows-readback.js) | Verify one native click at the center of a local button, wheel movement, arrow events and typed text in temporary Chromium windows. A window change or cancellation must stop typing. | Trusted pull requests and pushes to main on GitHub-hosted Windows |
 | [Spoken requests](scripts/spoken-window.js) | The real app with real clicks, keys and pictures of the screen, and a pretend microphone, speech server and AI. Someone speaks, clicks the bar at every moment, moves the mouse, or takes over in another window. The text must land in the right window, or nowhere. With a second display, also requests on that one | Trusted pull requests and pushes to main, on GitHub-hosted Mac, Windows and Linux, and with two pretend displays on Linux |
 | `npm run bench:desktop` and `npm run bench:desktop:window` | [Verify task outcomes](docs/desktop-benchmarks.md) in memory and in a hidden Electron window, counting wrong actions and false pauses | Each desktop CI run |
-| `npm run test:voice` | [How well it hears spoken requests](docs/fast-voice.md) in a quiet and a noisy room, and what interrupts it. Needs the built speech server and a Mac’s voices | Changes to voice |
+| `npm run test:voice` | [How well it hears spoken requests](https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md) in a quiet and a noisy room, and what interrupts it. Needs the built speech server and a Mac’s voices | Changes to voice |
 | `npm run test:understanding` | [How well a real AI carries out everyday tasks](docs/desktop-benchmarks.md#everyday-tasks-with-a-real-ai) in stand-in apps. Uses your ChatGPT plan | Changes to what the AI is told, run by hand |
 | `npm run audit:deps` | Checks the packages we depend on | Changes to packages |
-| `npm run pack` | Builds the app on your computer, as **Opensky Dev** | Changes to packaging |
+| `npm run pack` | Builds the app on your computer, as **Tellhand Dev** | Changes to packaging |
 
 Every pull request runs these on Mac, Windows and Linux. The same job builds the app and, on Mac and Windows, tries the packaged speech and AI programs. A build command that exits unsuccessfully or is killed must fail the build. The [daily report test](docs/desktop-benchmarks.md#daily-report) sends synthetic speech through Whisper and checks the resulting draft in a hidden editor. Linux builds the same pinned speech server for this test only. Linux downloads still require a separate local speech server for transcription.
 
-What automated tests can’t tell us is how Opensky feels on a real computer: your microphone, your display, your apps. That’s why a report such as “I tried this on Windows 11 and it worked” is so useful.
+What automated tests can’t tell us is how Tellhand feels on a real computer: your microphone, your display, your apps. That’s why a report such as “I tried this on Windows 11 and it worked” is so useful.
 
-For a release, the Mac and Windows downloads are signed, the Mac one is also checked by Apple, and [a separate job](.github/workflows/verify-downloads.yml) downloads what was published and checks it. On the official hosted desktops, the checks compare the downloaded app code and assets with the release source and verify startup. The [release task test](scripts/test-release.sh) runs the hidden editor scenario with the downloaded speech server on Mac and Windows and a separate test server on Linux. Only [the maintainer](GOVERNANCE.md) publishes releases. [Every step](CONTRIBUTING.md#package-a-build)
+There are no signed Tellhand downloads yet. People build it from source, as the [README](README.md#build-it) explains. [What a release needs](CONTRIBUTING.md#publish-a-release)
 
 The [Windows launch check](scripts/test-windows-launch.ps1) uses a fresh temporary profile for each copy. If a helper still has a file open after the app exits, the check gives it up to five seconds to release the file. A profile that can’t be removed fails the check.
 
 ## What isn’t done yet
 
-Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the open issues](https://github.com/saadkamal/opensky/issues) have the bugs.
+Things we know about. [The open issues](https://github.com/jainampatel27/tellhand/issues) have the rest.
 
 | Gap | Where |
 | --- | --- |
@@ -1302,36 +1300,36 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 | The tile you drag into System Settings stays at the bottom of the screen. It should follow the window | [Permissions](#permissions) |
 | The cursor and highlight ring from the design aren’t built. The pointer mark does both jobs | [Pointing things out](#pointing-things-out) |
 | Numbers, and finding a button by its name, don’t work on Wayland | [Numbers](#numbers) |
-| Opensky sees just one display at a time, and needs a new picture for a window on another one. GNOME shares the display picked in its dialog. Hyprland needs a single one | [Seeing the screen](#seeing-the-screen) |
+| Tellhand sees just one display at a time, and needs a new picture for a window on another one. GNOME shares the display picked in its dialog. Hyprland needs a single one | [Seeing the screen](#seeing-the-screen) |
 
 ## Your first day
 
-1. **Use it.** [Download Opensky](README.md#download), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
+1. **Use it.** [Build Tellhand](README.md#build-it), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
 2. **Read [what happens when you ask for something](#what-happens-when-you-ask-for-something)** and [asking first](#asking-first). Those two explain most decisions in the code.
 3. **Look through [every screen](design/SCREENS.md)**, or open [the prototype](design/prototype.html) in your browser and click around.
 4. **Run it yourself.** You need Node.js 24. [CONTRIBUTING.md](CONTRIBUTING.md#run-a-local-copy) has the commands.
 5. **Follow one request through the code.** Start at `run` in [main.js](app/main.js) with “scroll down”, then with something only an AI can do.
 6. **Read [the security page](SECURITY.md)** before you change anything that clicks, types, asks or sends.
-7. **Pick something small.** Until 31 December 2026 we’re [focusing on fixing bugs](ANNOUNCEMENT.md), so a bug you can reproduce is the best place to start.
+7. **Pick something small.** A bug you can reproduce is the best place to start.
 
 ## Words we use
 
 | Word | What we mean |
 | --- | --- |
-| Bar | The small strip where you talk or type to Opensky |
-| Built-in command | A request Opensky understands without an AI |
+| Bar | The small strip where you talk or type to Tellhand |
+| Built-in command | A request Tellhand understands without an AI |
 | Batch | The 1 to 8 steps an AI sends at once |
-| Step or action | One thing Opensky does, such as a click |
+| Step or action | One thing Tellhand does, such as a click |
 | Question, review or approval | The window that asks before something that matters. The code says review |
 | Mark | A label, box or line on your screen. It never clicks |
 | Overlay | The see-through window that marks are drawn in |
-| Control | A button, link, tab or similar that Opensky knows by name |
+| Control | A button, link, tab or similar that Tellhand knows by name |
 | Frame | One picture of the screen |
 | Live conversation | An AI that hears you directly and follows along |
-| Connection or provider | The AI you chose, and how Opensky reaches it. The code says both |
+| Connection or provider | The AI you chose, and how Tellhand reaches it. The code says both |
 | Connector | OpenAI’s Codex program, which handles signing in with ChatGPT |
 | Driver | The code that sends clicks and keys on one system |
-| Takeover | You open the bar or use an input the task needs, so Opensky pauses |
+| Takeover | You open the bar or use an input the task needs, so Tellhand pauses |
 
 ## Keeping this guide true
 
@@ -1340,6 +1338,6 @@ A guide like this is only useful if you can trust it, so it changes together wit
 - **You changed how something behaves?** Update its rule and table here in the same pull request.
 - **You built something new?** Give it a section with the same parts, a row in [everything at a glance](#everything-at-a-glance) and its files in [the list](#the-files).
 - **You fixed a gap?** Remove it from [what isn’t done yet](#what-isnt-done-yet).
-- **You found something here that isn’t true?** That’s a bug, either in the guide or in the app. [Tell us](https://github.com/saadkamal/opensky/issues/new?template=bug.yml).
+- **You found something here that isn’t true?** That’s a bug, either in the guide or in the app. [Tell us](https://github.com/jainampatel27/tellhand/issues/new?template=bug.yml).
 
 `npm run check` makes sure that every screen is in this guide, that every link to a file works and that no two rules share a name. It can’t tell whether a sentence is still right. That’s up to us.

@@ -9,7 +9,7 @@ I chose the matching language in Opensky and sent the same clips to two multilin
 | Base · 148 MB | 8 of 12 | 38 ms | 59 ms |
 | Small · 488 MB | 10 of 12 | 89 ms | 120 ms |
 
-These times cover the local HTTP request, transcription and shortcut matching. The audio was already recorded. The timer excludes speaking, end-of-speech detection, vision inference and desktop input. See [the other latency tests](../latency.md) for different parts of the pipeline.
+These times cover the local HTTP request, transcription and shortcut matching. The audio was already recorded. The timer excludes speaking, end-of-speech detection, vision inference and desktop input. See [the other latency tests](https://github.com/saadkamal/opensky/blob/main/docs/latency.md) for different parts of the pipeline.
 
 ## What worked
 

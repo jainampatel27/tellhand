@@ -24,7 +24,7 @@ test("generated design files match their sources", async () => {
   assert.equal(design.read("SCREENS.md"), design.catalog(groups), rebuild);
 });
 
-test("every screen has a reason, a picture and a place in the flows", () => {
+test("every screen has a reason and a place in the flows", () => {
   const flows = design.read("FLOWS.md");
   const ids = items.map((item) => item.id);
   assert.equal(new Set(ids).size, ids.length, "Screen names must be unique.");
@@ -32,17 +32,8 @@ test("every screen has a reason, a picture and a place in the flows", () => {
     assert.match(id, /^[a-z\d-]+$/);
     assert.ok(title && why, `${id} needs a title and a reason.`);
     assert.equal(typeof run, "function");
-    assert.ok(
-      fs.existsSync(design.file("screens", `${id}.jpg`)),
-      `Run \`npm run design:screens -- ${id}\`.`,
-    );
     assert.ok(flows.includes(`\`${id}\``), `Add ${id} to design/FLOWS.md.`);
   }
-  assert.deepEqual(
-    fs.readdirSync(design.file("screens")).sort(),
-    ids.map((id) => `${id}.jpg`).sort(),
-    "Delete pictures of screens that no longer exist.",
-  );
 });
 
 test("the component guide describes the prototype", () => {
@@ -71,7 +62,7 @@ test("the product guide has every screen, and each rule has its own name", () =>
   const guide = app("PRODUCT.md");
   for (const { id } of items)
     assert.ok(
-      guide.includes(`"design/screens/${id}.jpg"`),
+      guide.includes(`<code>${id}</code>`),
       `Add ${id} to PRODUCT.md, under the feature it belongs to.`,
     );
   const rules = [...guide.matchAll(/^\| \*\*([A-Z]+-\d+)\*\* \|/gm)];

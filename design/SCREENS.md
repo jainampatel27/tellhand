@@ -21,51 +21,51 @@
 
 ### Welcome
 
-`welcome` · Shows what Opensky does before asking for anything.
+`welcome` · Shows what Tellhand does before asking for anything.
 
-<img src="screens/welcome.jpg" width="500" alt="Welcome" />
+[Open it](prototype.html#welcome)
 
 ### Turn on the microphone
 
 `mic` · One button. Says what the Mac will ask next.
 
-<img src="screens/mic.jpg" width="500" alt="Turn on the microphone" />
+[Open it](prototype.html#mic)
 
 ### The Mac asks
 
 `mic-prompt` · macOS · The system’s own prompt. It appears once, ever.
 
-<img src="screens/mic-prompt.jpg" width="500" alt="The Mac asks" />
+[Open it](prototype.html#mic-prompt)
 
 ### Try your voice
 
 `voice-try` · Proves voice works before any account exists. The list teaches what to say.
 
-<img src="screens/voice-try.jpg" width="500" alt="Try your voice" />
+[Open it](prototype.html#voice-try)
 
 ### It heard you
 
 `voice-heard` · The page really scrolls.
 
-<img src="screens/voice-heard.jpg" width="500" alt="It heard you" />
+[Open it](prototype.html#voice-heard)
 
 ### Shortcut
 
 `shortcut` · Learned by pressing it.
 
-<img src="screens/shortcut.jpg" width="500" alt="Shortcut" />
+[Open it](prototype.html#shortcut)
 
 ### Shortcut pressed
 
 `shortcut-done` · The bar appears where it will always appear.
 
-<img src="screens/shortcut-done.jpg" width="500" alt="Shortcut pressed" />
+[Open it](prototype.html#shortcut-done)
 
 ### Ready
 
 `ready` · Above the clouds. Lists what is on.
 
-<img src="screens/ready.jpg" width="500" alt="Ready" />
+[Open it](prototype.html#ready)
 
 ## Choose your AI
 
@@ -73,97 +73,97 @@
 
 `ai` · One recommendation, three alternatives.
 
-<img src="screens/ai.jpg" width="500" alt="Four ways" />
+[Open it](prototype.html#ai)
 
 ### ChatGPT: sign in
 
-`chatgpt` · Opensky installs the connector, then opens the browser.
+`chatgpt` · Tellhand installs the connector, then opens the browser.
 
-<img src="screens/chatgpt.jpg" width="500" alt="ChatGPT: sign in" />
+[Open it](prototype.html#chatgpt)
 
 ### ChatGPT: ready
 
 `chatgpt-done` · The model is chosen, and waits for confirmation.
 
-<img src="screens/chatgpt-done.jpg" width="500" alt="ChatGPT: ready" />
+[Open it](prototype.html#chatgpt-done)
 
 ### On this computer
 
 `local` · Checks memory and space before offering the download.
 
-<img src="screens/local.jpg" width="500" alt="On this computer" />
+[Open it](prototype.html#local)
 
 ### On this computer: downloading
 
 `local-getting` · Setup carries on while it downloads.
 
-<img src="screens/local-getting.jpg" width="500" alt="On this computer: downloading" />
+[Open it](prototype.html#local-getting)
 
 ### On this computer: download stopped
 
 `local-stopped` · Keeps what it has.
 
-<img src="screens/local-stopped.jpg" width="500" alt="On this computer: download stopped" />
+[Open it](prototype.html#local-stopped)
 
 ### On this computer: not enough space
 
 `local-space` · Says how much to free, and offers another way.
 
-<img src="screens/local-space.jpg" width="500" alt="On this computer: not enough space" />
+[Open it](prototype.html#local-space)
 
 ### API key: empty
 
 `key` · Names the services it works with, and where the key goes.
 
-<img src="screens/key.jpg" width="500" alt="API key: empty" />
+[Open it](prototype.html#key)
 
 ### API key: Google
 
 `key-google` · Live model first. Says the voice goes to Google.
 
-<img src="screens/key-google.jpg" width="500" alt="API key: Google" />
+[Open it](prototype.html#key-google)
 
 ### API key: OpenRouter
 
 `key-openrouter` · Terra first, with speech turned into text locally.
 
-<img src="screens/key-openrouter.jpg" width="500" alt="API key: OpenRouter" />
+[Open it](prototype.html#key-openrouter)
 
 ### API key: which service?
 
 `key-which` · Asks only when the key could be from two places.
 
-<img src="screens/key-which.jpg" width="500" alt="API key: which service?" />
+[Open it](prototype.html#key-which)
 
 ### API key: not recognized
 
 `key-unknown` · Says which keys work.
 
-<img src="screens/key-unknown.jpg" width="500" alt="API key: not recognized" />
+[Open it](prototype.html#key-unknown)
 
 ### Your own server
 
 `server` · An address, and a key only if needed.
 
-<img src="screens/server.jpg" width="500" alt="Your own server" />
+[Open it](prototype.html#server)
 
 ### Your own server: connected
 
 `server-done` · Lists its models and marks the ones that can’t see.
 
-<img src="screens/server-done.jpg" width="500" alt="Your own server: connected" />
+[Open it](prototype.html#server-done)
 
 ### Your own server: type the model
 
 `server-name` · Some services list models under names that don’t work.
 
-<img src="screens/server-name.jpg" width="500" alt="Your own server: type the model" />
+[Open it](prototype.html#server-name)
 
 ### Your own server: no answer
 
 `server-none` · Three things to check, and one button.
 
-<img src="screens/server-none.jpg" width="500" alt="Your own server: no answer" />
+[Open it](prototype.html#server-none)
 
 ## Permissions
 
@@ -171,31 +171,31 @@
 
 `access` · macOS · Whole rows are buttons.
 
-<img src="screens/access.jpg" width="500" alt="Two permissions" />
+[Open it](prototype.html#access)
 
-### Drag Opensky into the list
+### Drag Tellhand into the list
 
 `access-drag` · macOS · A helper floats under System Settings.
 
-<img src="screens/access-drag.jpg" width="500" alt="Drag Opensky into the list" />
+[Open it](prototype.html#access-drag)
 
 ### Both on
 
 `access-done` · macOS · Ends on how to stop it.
 
-<img src="screens/access-done.jpg" width="500" alt="Both on" />
+[Open it](prototype.html#access-done)
 
 ### Linux: voice
 
 `linux-voice` · Linux · Honest about what isn’t built in yet.
 
-<img src="screens/linux-voice.jpg" width="500" alt="Linux: voice" />
+[Open it](prototype.html#linux-voice)
 
 ### Linux: share your screen
 
 `linux-share` · Linux · One system dialog covers both permissions.
 
-<img src="screens/linux-share.jpg" width="500" alt="Linux: share your screen" />
+[Open it](prototype.html#linux-share)
 
 ## Practice
 
@@ -203,31 +203,31 @@
 
 `practice-1` · On their real desktop, and easy to undo.
 
-<img src="screens/practice-1.jpg" width="500" alt="Task 1: do it for me" />
+[Open it](prototype.html#practice-1)
 
 ### Task 1: done
 
 `practice-1-done` · The whole screen changes.
 
-<img src="screens/practice-1-done.jpg" width="500" alt="Task 1: done" />
+[Open it](prototype.html#practice-1-done)
 
 ### Task 2: show me how
 
 `practice-2` · It points. They click.
 
-<img src="screens/practice-2.jpg" width="500" alt="Task 2: show me how" />
+[Open it](prototype.html#practice-2)
 
 ### Task 3: ask me first
 
 `practice-3` · Their first approval happens somewhere harmless.
 
-<img src="screens/practice-3.jpg" width="500" alt="Task 3: ask me first" />
+[Open it](prototype.html#practice-3)
 
 ### Task 3: done
 
 `practice-3-done` · A tidier desktop than they started with.
 
-<img src="screens/practice-3-done.jpg" width="500" alt="Task 3: done" />
+[Open it](prototype.html#practice-3-done)
 
 ## The bar
 
@@ -235,67 +235,67 @@
 
 `bar` · 240 by 42. Pointing at it shows Settings without moving the microphone.
 
-<img src="screens/bar.jpg" width="500" alt="Idle" />
+[Open it](prototype.html#bar)
 
 ### Typing
 
 `bar-typing` · Settings appears only now.
 
-<img src="screens/bar-typing.jpg" width="500" alt="Typing" />
+[Open it](prototype.html#bar-typing)
 
 ### Listening
 
-`bar-listening` · The ridge follows the voice.
+`bar-listening` · The bars follow the voice.
 
-<img src="screens/bar-listening.jpg" width="500" alt="Listening" />
+[Open it](prototype.html#bar-listening)
 
 ### Working
 
 `bar-working` · Says what it is doing, with Stop always there.
 
-<img src="screens/bar-working.jpg" width="500" alt="Working" />
+[Open it](prototype.html#bar-working)
 
 ### Its own pointer
 
-`bar-pointer` · Opensky shows where it acts. Your mouse stays yours.
+`bar-pointer` · Tellhand shows where it acts. Your mouse stays yours.
 
-<img src="screens/bar-pointer.jpg" width="500" alt="Its own pointer" />
+[Open it](prototype.html#bar-pointer)
 
 ### Done
 
 `bar-done` · Clears itself after two seconds.
 
-<img src="screens/bar-done.jpg" width="500" alt="Done" />
+[Open it](prototype.html#bar-done)
 
 ### Reply
 
 `bar-reply` · Answers, and points at the evidence.
 
-<img src="screens/bar-reply.jpg" width="500" alt="Reply" />
+[Open it](prototype.html#bar-reply)
 
 ### Long reply
 
 `bar-long` · Grows to a limit, then scrolls.
 
-<img src="screens/bar-long.jpg" width="500" alt="Long reply" />
+[Open it](prototype.html#bar-long)
 
 ### Recording
 
-`bar-recording` · The only red in Opensky.
+`bar-recording` · The only red in Tellhand.
 
-<img src="screens/bar-recording.jpg" width="500" alt="Recording" />
+[Open it](prototype.html#bar-recording)
 
 ### Paused
 
 `bar-paused` · Typing takes control back. Moving the mouse doesn’t.
 
-<img src="screens/bar-paused.jpg" width="500" alt="Paused" />
+[Open it](prototype.html#bar-paused)
 
 ### Didn’t catch that
 
 `bar-missed` · No error, just another go.
 
-<img src="screens/bar-missed.jpg" width="500" alt="Didn’t catch that" />
+[Open it](prototype.html#bar-missed)
 
 ## Asking first
 
@@ -303,75 +303,75 @@
 
 `ask-send` · The question names the action. The line below shows exactly what.
 
-<img src="screens/ask-send.jpg" width="500" alt="Send" />
+[Open it](prototype.html#ask-send)
 
 ### Click
 
 `ask-click` · Shows a picture of the button.
 
-<img src="screens/ask-click.jpg" width="500" alt="Click" />
+[Open it](prototype.html#ask-click)
 
 ### Type
 
 `ask-type` · Shows the exact words.
 
-<img src="screens/ask-type.jpg" width="500" alt="Type" />
+[Open it](prototype.html#ask-type)
 
 ### Pay
 
 `ask-pay` · Amount first. Needs a click or a key, so a video can’t say yes.
 
-<img src="screens/ask-pay.jpg" width="500" alt="Pay" />
+[Open it](prototype.html#ask-pay)
 
 ### Delete
 
 `ask-delete` · Names the files. Needs a click or a key too.
 
-<img src="screens/ask-delete.jpg" width="500" alt="Delete" />
+[Open it](prototype.html#ask-delete)
 
 ### Record
 
 `ask-record` · Says how long, and that there is no sound.
 
-<img src="screens/ask-record.jpg" width="500" alt="Record" />
+[Open it](prototype.html#ask-record)
 
 ### Cancelled by accident
 
 `ask-cancelled` · Keeps the work for one more try.
 
-<img src="screens/ask-cancelled.jpg" width="500" alt="Cancelled by accident" />
+[Open it](prototype.html#ask-cancelled)
 
 ### No answer
 
 `ask-timeout` · Silence is a no.
 
-<img src="screens/ask-timeout.jpg" width="500" alt="No answer" />
+[Open it](prototype.html#ask-timeout)
 
 ## On screen marks
 
 ### Pointer
 
-`mark-label` · Opensky’s own arrow. Never covers the target.
+`mark-label` · Tellhand’s own arrow. Never covers the target.
 
-<img src="screens/mark-label.jpg" width="500" alt="Pointer" />
+[Open it](prototype.html#mark-label)
 
 ### Box
 
 `mark-box` · For an area.
 
-<img src="screens/mark-box.jpg" width="500" alt="Box" />
+[Open it](prototype.html#mark-box)
 
 ### Underline
 
 `mark-line` · For a word or number.
 
-<img src="screens/mark-line.jpg" width="500" alt="Underline" />
+[Open it](prototype.html#mark-line)
 
 ### Numbers
 
 `mark-numbers` · Say the number to click it.
 
-<img src="screens/mark-numbers.jpg" width="500" alt="Numbers" />
+[Open it](prototype.html#mark-numbers)
 
 ## Settings
 
@@ -379,127 +379,127 @@
 
 `settings` · Eight rows. Each says its current value.
 
-<img src="screens/settings.jpg" width="500" alt="Settings" />
+[Open it](prototype.html#settings)
 
 ### Your AI
 
 `settings-ai` · Switch the model without leaving.
 
-<img src="screens/settings-ai.jpg" width="500" alt="Your AI" />
+[Open it](prototype.html#settings-ai)
 
 ### Your AI with a Google key
 
 `settings-ai-google` · Live conversation appears only where it exists.
 
-<img src="screens/settings-ai-google.jpg" width="500" alt="Your AI with a Google key" />
+[Open it](prototype.html#settings-ai-google)
 
 ### Switch AI
 
 `settings-switch` · The same four ways as setup.
 
-<img src="screens/settings-switch.jpg" width="500" alt="Switch AI" />
+[Open it](prototype.html#settings-switch)
 
 ### Voice
 
 `settings-voice` · On or off, the language, and where the sound goes.
 
-<img src="screens/settings-voice.jpg" width="500" alt="Voice" />
+[Open it](prototype.html#settings-voice)
 
 ### Voice heard by ChatGPT
 
 `settings-voice-chatgpt` · Only with ChatGPT. On Linux it starts this way.
 
-<img src="screens/settings-voice-chatgpt.jpg" width="500" alt="Voice heard by ChatGPT" />
+[Open it](prototype.html#settings-voice-chatgpt)
 
 ### Voice with a live conversation
 
 `settings-voice-google` · Any other AI: one line says who hears you.
 
-<img src="screens/settings-voice-google.jpg" width="500" alt="Voice with a live conversation" />
+[Open it](prototype.html#settings-voice-google)
 
 ### Language
 
 `settings-language` · Each language in its own script. Search for the rest.
 
-<img src="screens/settings-language.jpg" width="500" alt="Language" />
+[Open it](prototype.html#settings-language)
 
 ### Ask before
 
 `settings-ask` · Three choices. The suggested one asks when a mistake would cost something.
 
-<img src="screens/settings-ask.jpg" width="500" alt="Ask before" />
+[Open it](prototype.html#settings-ask)
 
 ### Ask before: never
 
 `settings-ask-never` · The risk is stated in plain words.
 
-<img src="screens/settings-ask-never.jpg" width="500" alt="Ask before: never" />
+[Open it](prototype.html#settings-ask-never)
 
 ### Access
 
 `settings-access` · What each permission is for, and one button that proves it works.
 
-<img src="screens/settings-access.jpg" width="500" alt="Access" />
+[Open it](prototype.html#settings-access)
 
 ### Computer check
 
 `settings-checks` · Checks the desktop without sending input.
 
-<img src="screens/settings-checks.jpg" width="500" alt="Computer check" />
+[Open it](prototype.html#settings-checks)
 
 ### Computer check with a problem
 
 `settings-checks-off` · If a check fails, the others still run and the row offers a way back.
 
-<img src="screens/settings-checks-off.jpg" width="500" alt="Computer check with a problem" />
+[Open it](prototype.html#settings-checks-off)
 
 ### Shortcut
 
 `settings-shortcut` · Shows real keys, so people recognize them on the keyboard.
 
-<img src="screens/settings-shortcut.jpg" width="500" alt="Shortcut" />
+[Open it](prototype.html#settings-shortcut)
 
 ### Shortcut: recording
 
 `settings-shortcut-record` · Saves as soon as the keys are pressed. Nothing to confirm.
 
-<img src="screens/settings-shortcut-record.jpg" width="500" alt="Shortcut: recording" />
+[Open it](prototype.html#settings-shortcut-record)
 
 ### Shortcut: already used
 
 `settings-shortcut-taken` · macOS · Names the app that has it.
 
-<img src="screens/settings-shortcut-taken.jpg" width="500" alt="Shortcut: already used" />
+[Open it](prototype.html#settings-shortcut-taken)
 
 ### More
 
 `settings-more` · Everything most people never need.
 
-<img src="screens/settings-more.jpg" width="500" alt="More" />
+[Open it](prototype.html#settings-more)
 
 ### One window only
 
 `settings-window` · Until you choose a window, nothing can be shared.
 
-<img src="screens/settings-window.jpg" width="500" alt="One window only" />
+[Open it](prototype.html#settings-window)
 
 ### What you can say
 
 `settings-commands` · Examples to copy, not a manual.
 
-<img src="screens/settings-commands.jpg" width="500" alt="What you can say" />
+[Open it](prototype.html#settings-commands)
 
 ### Instructions
 
 `settings-instructions` · Says where the text goes and what to leave out.
 
-<img src="screens/settings-instructions.jpg" width="500" alt="Instructions" />
+[Open it](prototype.html#settings-instructions)
 
 ### Updates
 
 `settings-updates` · The version, when it last checked, one button.
 
-<img src="screens/settings-updates.jpg" width="500" alt="Updates" />
+[Open it](prototype.html#settings-updates)
 
 ## Menus
 
@@ -507,135 +507,135 @@
 
 `menu-mac` · macOS · The state, then the things people open it for.
 
-<img src="screens/menu-mac.jpg" width="500" alt="Menu bar menu" />
+[Open it](prototype.html#menu-mac)
 
 ### Dock menu
 
 `menu-dock` · macOS · Drawn by macOS in the real app.
 
-<img src="screens/menu-dock.jpg" width="500" alt="Dock menu" />
+[Open it](prototype.html#menu-dock)
 
 ### Menu while working
 
 `menu-working` · macOS · Stop comes first.
 
-<img src="screens/menu-working.jpg" width="500" alt="Menu while working" />
+[Open it](prototype.html#menu-working)
 
 ### Menu with the microphone off
 
 `menu-mic-off` · macOS · The fix comes first.
 
-<img src="screens/menu-mic-off.jpg" width="500" alt="Menu with the microphone off" />
+[Open it](prototype.html#menu-mic-off)
 
 ### Windows tray menu
 
 `menu-tray` · Windows · The same menu, above the taskbar.
 
-<img src="screens/menu-tray.jpg" width="500" alt="Windows tray menu" />
+[Open it](prototype.html#menu-tray)
 
 ### Windows taskbar menu
 
-`menu-taskbar` · Windows · For people who keep Opensky on the taskbar.
+`menu-taskbar` · Windows · For people who keep Tellhand on the taskbar.
 
-<img src="screens/menu-taskbar.jpg" width="500" alt="Windows taskbar menu" />
+[Open it](prototype.html#menu-taskbar)
 
 ## When something is off
 
 ### Pressed Don’t Allow
 
-`off-mic` · macOS · The Mac won’t ask again, so Opensky opens the switch.
+`off-mic` · macOS · The Mac won’t ask again, so Tellhand opens the switch.
 
-<img src="screens/off-mic.jpg" width="500" alt="Pressed Don’t Allow" />
+[Open it](prototype.html#off-mic)
 
 ### Microphone switch
 
-`off-mic-settings` · macOS · Opensky notices and carries on.
+`off-mic-settings` · macOS · Tellhand notices and carries on.
 
-<img src="screens/off-mic-settings.jpg" width="500" alt="Microphone switch" />
+[Open it](prototype.html#off-mic-settings)
 
 ### Closed the sign-in
 
 `off-signin` · Says nothing changed, then offers the same step again.
 
-<img src="screens/off-signin.jpg" width="500" alt="Closed the sign-in" />
+[Open it](prototype.html#off-signin)
 
 ### Skipped a permission
 
 `off-access` · macOS · Says what won’t work.
 
-<img src="screens/off-access.jpg" width="500" alt="Skipped a permission" />
+[Open it](prototype.html#off-access)
 
 ### A task needs a permission
 
 `off-task` · macOS · Turn it on and the task finishes.
 
-<img src="screens/off-task.jpg" width="500" alt="A task needs a permission" />
+[Open it](prototype.html#off-task)
 
 ### Finished with something off
 
 `off-ready` · macOS · Setup never blocks.
 
-<img src="screens/off-ready.jpg" width="500" alt="Finished with something off" />
+[Open it](prototype.html#off-ready)
 
 ### Microphone turned off later
 
 `off-mic-later` · Typing still works, and the fix is one button.
 
-<img src="screens/off-mic-later.jpg" width="500" alt="Microphone turned off later" />
+[Open it](prototype.html#off-mic-later)
 
 ### Offline
 
 `off-offline` · Says what still works.
 
-<img src="screens/off-offline.jpg" width="500" alt="Offline" />
+[Open it](prototype.html#off-offline)
 
 ### Key not accepted
 
 `off-key` · Names the service, so they know which key to replace.
 
-<img src="screens/off-key.jpg" width="500" alt="Key not accepted" />
+[Open it](prototype.html#off-key)
 
 ### Plan limit reached
 
 `off-limit` · Offers another AI instead of a dead end.
 
-<img src="screens/off-limit.jpg" width="500" alt="Plan limit reached" />
+[Open it](prototype.html#off-limit)
 
 ### Signed out
 
 `off-signed-out` · Confirms nothing was lost.
 
-<img src="screens/off-signed-out.jpg" width="500" alt="Signed out" />
+[Open it](prototype.html#off-signed-out)
 
 ### ChatGPT connector too old
 
 `off-old-connector` · One press gets a newer one. Their own Codex stays as it is.
 
-<img src="screens/off-old-connector.jpg" width="500" alt="ChatGPT connector too old" />
+[Open it](prototype.html#off-old-connector)
 
 ### Server not answering
 
 `off-server` · The two likely causes, then Try again.
 
-<img src="screens/off-server.jpg" width="500" alt="Server not answering" />
+[Open it](prototype.html#off-server)
 
 ### The AI’s answer can’t be used
 
 `off-answer` · Normal words instead of the technical reason.
 
-<img src="screens/off-answer.jpg" width="500" alt="The AI’s answer can’t be used" />
+[Open it](prototype.html#off-answer)
 
 ### Couldn’t confirm a click
 
 `off-unsure` · Stops instead of clicking twice.
 
-<img src="screens/off-unsure.jpg" width="500" alt="Couldn’t confirm a click" />
+[Open it](prototype.html#off-unsure)
 
 ### Protected window
 
 `off-protected` · Windows · Says why it can’t click, and hands over for one step.
 
-<img src="screens/off-protected.jpg" width="500" alt="Protected window" />
+[Open it](prototype.html#off-protected)
 
 ## Updates
 
@@ -643,31 +643,31 @@
 
 `update-asks-less` · Said once to people whose earlier version saved every click.
 
-<img src="screens/update-asks-less.jpg" width="500" alt="Fewer questions" />
+[Open it](prototype.html#update-asks-less)
 
 ### Automatic updates
 
-`update-daily` · Names GitHub before Opensky contacts it for the first time.
+`update-daily` · Names GitHub before Tellhand contacts it for the first time.
 
-<img src="screens/update-daily.jpg" width="500" alt="Automatic updates" />
+[Open it](prototype.html#update-daily)
 
 ### Downloading
 
 `update-getting` · Never in the way. People keep working.
 
-<img src="screens/update-getting.jpg" width="500" alt="Downloading" />
+[Open it](prototype.html#update-getting)
 
 ### Ready to restart
 
 `update-ready` · Never restarts by itself.
 
-<img src="screens/update-ready.jpg" width="500" alt="Ready to restart" />
+[Open it](prototype.html#update-ready)
 
 ### Can’t update itself
 
 `update-manual` · For a copy that runs from a disk image or an unpacked archive.
 
-<img src="screens/update-manual.jpg" width="500" alt="Can’t update itself" />
+[Open it](prototype.html#update-manual)
 
 ## Windows
 
@@ -675,34 +675,34 @@
 
 `win-welcome` · Windows · Square corners, close button on the right.
 
-<img src="screens/win-welcome.jpg" width="500" alt="Welcome" />
+[Open it](prototype.html#win-welcome)
 
 ### Microphone
 
 `win-mic` · Windows · Windows doesn’t show a prompt.
 
-<img src="screens/win-mic.jpg" width="500" alt="Microphone" />
+[Open it](prototype.html#win-mic)
 
 ### Choose your AI
 
 `win-ai` · Windows · Says “this PC”, never “this Mac”.
 
-<img src="screens/win-ai.jpg" width="500" alt="Choose your AI" />
+[Open it](prototype.html#win-ai)
 
 ### Shortcut
 
 `win-shortcut` · Windows · The key caps match a Windows keyboard.
 
-<img src="screens/win-shortcut.jpg" width="500" alt="Shortcut" />
+[Open it](prototype.html#win-shortcut)
 
 ### Practice
 
 `win-practice` · Windows · No permission step on Windows.
 
-<img src="screens/win-practice.jpg" width="500" alt="Practice" />
+[Open it](prototype.html#win-practice)
 
 ### Settings
 
 `win-settings` · Windows · Tray and Taskbar instead of Menu bar and Dock.
 
-<img src="screens/win-settings.jpg" width="500" alt="Settings" />
+[Open it](prototype.html#win-settings)

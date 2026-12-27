@@ -27,7 +27,7 @@ const { twoScreens } = require("./screen-fixture");
 const { translate } = require("../app/i18n");
 const fs = require("node:fs");
 const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  require("node:path").join(require("node:os").tmpdir(), "tellhand-test-"),
 );
 app.setPath("userData", dir);
 // Keep a login entry out of the real desktop config while the smoke test runs.
@@ -37,8 +37,8 @@ app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
 delete process.env.DEEPSEEK_API_KEY;
-process.env.OPENSKY_CUSTOM_API_KEY = "synthetic-gateway-key";
-process.env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
+process.env.TELLHAND_CUSTOM_API_KEY = "synthetic-gateway-key";
+process.env.TELLHAND_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;
@@ -64,7 +64,7 @@ if (process.platform === "win32") {
 }
 // The screen is simulated here. Don’t ask GNOME to share the real one.
 delete process.env.WAYLAND_DISPLAY;
-delete process.env.OPENSKY_WAYLAND_LOCAL;
+delete process.env.TELLHAND_WAYLAND_LOCAL;
 // Linux test machines have no system key store. Simulate one that starts locked
 // so setup can show that no key is saved until it opens.
 const store = { locked: process.platform === "linux" };
@@ -80,7 +80,7 @@ if (process.platform === "linux")
         .toString(),
   });
 // Speech servers are simulated here. npm run test:whisper runs the real one.
-process.env.OPENSKY_WHISPER_PORT = "8178";
+process.env.TELLHAND_WHISPER_PORT = "8178";
 if (process.platform === "linux") {
   const probe = require("node:path").join(__dirname, "smoke-wayland.js");
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
@@ -91,7 +91,7 @@ if (process.platform === "linux") {
     );
     assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
     if (scenario === "niri") assert.match(stdout, /Local commands only/);
-    else assert.match(stderr, /OPENSKY_WAYLAND_LOCAL requires/);
+    else assert.match(stderr, /TELLHAND_WAYLAND_LOCAL requires/);
   }
   console.log("Wayland local-only startup passed");
 }
@@ -203,7 +203,7 @@ function checkCompactBounds(bar) {
 }
 
 require("../app/main");
-assert.equal(process.env.OPENSKY_CUSTOM_API_KEY, undefined);
+assert.equal(process.env.TELLHAND_CUSTOM_API_KEY, undefined);
 app
   .whenReady()
   .then(async () => {
@@ -269,7 +269,7 @@ app
     // session hidden. An explicit second launch in the same mode reveals it.
     bar.hide();
     const secondLaunch = (args, waylandOnly) =>
-      app.emit("second-instance", {}, ["opensky", ...args], dir, {
+      app.emit("second-instance", {}, ["tellhand", ...args], dir, {
         waylandOnly,
       });
     secondLaunch(["--login"], false);
@@ -299,7 +299,7 @@ app
       assert.equal(art.getSize().width, 1024);
       assert(
         dockImage?.toBitmap().equals(art.toBitmap()),
-        "Expected Opensky's app artwork in the Dock",
+        "Expected Tellhand's app artwork in the Dock",
       );
       await run('sky.invoke("set", "show", "bar")');
       await until(() => !app.dock.isVisible(), "menu bar only");
@@ -634,7 +634,7 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "tellhand.desktop",
       );
       await run(row("Open at login") + ".click()");
       await check("prefs.startAtLogin === true");
@@ -950,7 +950,7 @@ app
       check(
         `$("sheet").dataset.kind === "notice" && $("sheet").innerText.includes(${JSON.stringify(text)})`,
       );
-    // Opensky says that it updates itself before it asks GitHub anything. The
+    // Tellhand says that it updates itself before it asks GitHub anything. The
     // message never covers Settings or what someone is typing.
     {
       const shown = `!$("sheet").hidden && $("sheet").dataset.kind === "offer"`;
@@ -1018,13 +1018,13 @@ app
       // process promise too. A second check can then finish normally.
       updates.latest = async () => null;
       const first = updates.check();
-      await notice("Opensky is up to date");
+      await notice("Tellhand is up to date");
       await run("openSettings()");
       await until(() => !updates.checking, "closing the update notice");
       await first;
       await run("closeSettings()");
       const second = updates.check();
-      await notice("Opensky is up to date");
+      await notice("Tellhand is up to date");
       await run('$("sheet").querySelector(".pri").click()');
       await until(() => !updates.checking, "answering the update notice");
       await second;
@@ -1149,7 +1149,7 @@ app
         Math.hypot(...offset) < 74,
         "Pointer started too far from its target: " + offset,
       );
-    // Opensky's own pointer: one at a time, with its tip on the exact place.
+    // Tellhand's own pointer: one at a time, with its tip on the exact place.
     overlay.webContents.send("mark", { action: "pointer", x: 100, y: 100 });
     overlay.webContents.send("mark", { action: "pointer", x: 500, y: 400 });
     overlay.webContents.send("mark", { action: "tap" });
@@ -1200,7 +1200,7 @@ app
       await waitForLabel("Test" + i);
       times.push(performance.now() - begin);
     }
-    if (process.env.OPENSKY_SAMPLE_TIMES)
+    if (process.env.TELLHAND_SAMPLE_TIMES)
       logTiming(
         JSON.stringify({ labelMs: times.map((t) => Number(t.toFixed(3))) }),
       );
@@ -1833,7 +1833,7 @@ app
         await until(() => displayAnswers.length === 3, "a refusal");
         assert.equal(displayAnswers[2], null);
         await check(
-          'window.shareError === "Opensky couldn’t see the screen." && !opening',
+          'window.shareError === "Tellhand couldn’t see the screen." && !opening',
         );
       } finally {
         screen.getAllDisplays = all;
@@ -1924,9 +1924,9 @@ app
     }
     // The bar and its settings follow the language of the computer.
     for (const [locale, ask, language] of [
-      ["ko-KR", "Opensky에 요청하세요…", "ko"],
-      ["zh-Hans", translate("zh-Hans", "Ask Opensky…"), "zh-Hans"],
-      ["zh-Hant", translate("zh-Hant", "Ask Opensky…"), "zh-Hant"],
+      ["ko-KR", "Tellhand에 요청하세요…", "ko"],
+      ["zh-Hans", translate("zh-Hans", "Ask Tellhand…"), "zh-Hans"],
+      ["zh-Hant", translate("zh-Hant", "Ask Tellhand…"), "zh-Hant"],
     ]) {
       await run(
         `setUiLanguage("${locale}"); prefs.locale = "${locale}"; applyPrefs(prefs)`,
@@ -1953,7 +1953,7 @@ app
       entries({ tr: (text) => text, keys: [], settings: true }).at(-1).id,
       "quit",
     );
-    // Every window has to close first. One that refuses keeps Opensky running.
+    // Every window has to close first. One that refuses keeps Tellhand running.
     const quitting = new Promise((resolve) =>
       app.once("will-quit", (event) => {
         event.preventDefault();

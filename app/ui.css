@@ -1,4 +1,4 @@
-/* Parts shared by every Opensky window. See design/COMPONENTS.md. */
+/* Parts shared by every Tellhand window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
@@ -144,12 +144,10 @@ button svg {
   width: 16px;
 }
 .rnd.mic {
-  background: linear-gradient(
-    160deg,
-    var(--color-ice),
-    var(--color-sky) 60%,
-    var(--color-indigo)
-  );
+  background: var(--color-accent);
+}
+.rnd.mic:hover {
+  background: var(--color-sky);
 }
 .rnd.stop {
   background: var(--color-primary);
@@ -279,7 +277,7 @@ button.ln:disabled {
 }
 .sw::after {
   background: var(--color-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-small);
   content: "";
   height: 17px;
   left: 2px;

@@ -1,5 +1,9 @@
 /* Setup, the drag helper and the practice panel. See design/COMPONENTS.md. */
 #win {
+  background: linear-gradient(
+    var(--color-surface-top),
+    var(--color-surface-bottom)
+  );
   border-radius: var(--radius-window);
   height: 596px;
   overflow: hidden;
@@ -7,14 +11,15 @@
   width: 720px;
 }
 #sky {
-  background: linear-gradient(
-    var(--color-surface-top),
-    var(--color-surface-bottom)
-  );
   height: 100%;
   inset: 0;
   position: absolute;
+  transition: opacity var(--motion-move);
   width: 100%;
+}
+/* Nothing moves behind a heading, or behind the cards below it. */
+#win:has(.copy.top) #sky {
+  opacity: 0;
 }
 #scrim {
   background: linear-gradient(
@@ -24,9 +29,6 @@
   inset: 0;
   position: absolute;
   transition: opacity var(--motion-arrive);
-}
-.bright #scrim {
-  opacity: 0;
 }
 #win::after {
   border-radius: inherit;
@@ -74,7 +76,7 @@
   background: var(--color-fill-hover);
 }
 
-/* Altimeter */
+/* Progress: one mark for each step */
 #rail {
   height: 368px;
   left: 20px;
@@ -85,21 +87,24 @@
 }
 #rail i {
   background: var(--color-primary);
-  height: 1.5px;
+  border-radius: var(--radius-small);
+  display: none;
+  height: 3px;
   left: 0;
-  opacity: 0.3;
+  opacity: 0.25;
   position: absolute;
-  width: 7px;
+  width: 12px;
 }
 #rail .tall {
-  opacity: 0.6;
-  width: 13px;
+  display: block;
 }
 #rail .done {
-  opacity: 1;
+  opacity: 0.7;
 }
 #rail #needle {
-  height: 2.5px;
+  background: var(--color-ice);
+  display: block;
+  height: 3px;
   opacity: 1;
   transition: top var(--motion-climb) var(--ease-out);
   width: 20px;
@@ -155,12 +160,6 @@ h1 {
   bottom: auto;
   top: 56px;
 }
-.bright .copy h1 {
-  color: var(--color-on-light);
-}
-.bright .copy .sub {
-  color: var(--color-on-light-2);
-}
 .foot {
   align-items: center;
   bottom: 24px;
@@ -174,17 +173,9 @@ h1 {
   flex: 1;
 }
 .foot .btn {
-  box-shadow: 0 10px 26px -10px var(--color-glow);
   font-size: var(--size-body);
   min-height: 42px;
   padding: 8px 22px;
-}
-.foot .btn:disabled {
-  box-shadow: none;
-}
-.bright .foot .btn.pri {
-  background: var(--color-accent);
-  color: var(--color-text);
 }
 .rnd.back {
   height: 38px;
@@ -195,10 +186,6 @@ h1 {
 }
 .win .rnd.back {
   border-radius: var(--radius-pill);
-}
-.bright .rnd.back {
-  background: color-mix(in srgb, var(--color-on-light) 12%, transparent);
-  color: var(--color-on-light);
 }
 .stage {
   display: grid;
@@ -240,12 +227,7 @@ h1 {
 /* Microphone */
 .micbig {
   animation: call 2.2s ease-out infinite;
-  background: linear-gradient(
-    160deg,
-    var(--color-ice),
-    var(--color-sky) 55%,
-    var(--color-indigo)
-  );
+  background: var(--color-accent);
   border-radius: 50%;
   display: grid;
   height: 112px;
@@ -344,7 +326,7 @@ h1 {
 }
 .way {
   align-items: center;
-  background: color-mix(in srgb, var(--color-surface-solid) 76%, transparent);
+  background: var(--color-surface-solid);
   border-radius: var(--radius-card);
   box-shadow: inset 0 0 0 1px var(--color-line);
   display: flex;
@@ -382,12 +364,12 @@ h1 {
 }
 .way.big {
   align-items: flex-start;
-  background: linear-gradient(
-    165deg,
-    var(--color-sky),
-    var(--color-accent) 55%,
-    var(--color-indigo)
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 9%,
+    var(--color-surface-solid)
   );
+  box-shadow: inset 0 0 0 1.5px var(--color-outline);
   flex-direction: column;
   grid-row: 1 / 4;
   padding: 26px;
@@ -423,7 +405,7 @@ h1 {
 
 /* Cards */
 .card {
-  background: color-mix(in srgb, var(--color-surface-solid) 80%, transparent);
+  background: var(--color-surface-solid);
   border-radius: var(--radius-sheet);
   box-shadow: inset 0 0 0 1px var(--color-line);
   left: 72px;
@@ -537,12 +519,12 @@ h1 {
 }
 .logo {
   animation: rise var(--motion-climb) var(--ease-out) both;
-  border-radius: 25%;
-  height: 104px;
-  left: 68px;
+  border-radius: 22%;
+  height: 88px;
+  left: 72px;
   position: absolute;
-  top: 74px;
-  width: 104px;
+  top: 80px;
+  width: 88px;
 }
 .sum {
   display: flex;
@@ -555,9 +537,10 @@ h1 {
 }
 .sum > * {
   align-items: center;
-  background: color-mix(in srgb, var(--color-primary) 76%, transparent);
-  border-radius: var(--radius-card);
-  color: var(--color-on-light);
+  background: var(--color-surface-solid);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text);
   display: flex;
   font-size: var(--size-label);
   font-weight: 570;
@@ -566,14 +549,15 @@ h1 {
   padding: 7px 16px 7px 11px;
 }
 .sum button {
-  background: color-mix(in srgb, var(--color-warn) 30%, var(--color-primary));
+  box-shadow: inset 0 0 0 1px var(--color-warn);
+  color: var(--color-warn);
 }
 .sum u {
   text-underline-offset: 3px;
 }
 .tog {
   align-items: center;
-  color: var(--color-on-light);
+  color: var(--color-text);
   display: flex;
   font-size: var(--size-label);
   font-weight: 550;

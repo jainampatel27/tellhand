@@ -27,7 +27,7 @@ test("Windows gamepad state cannot masquerade as typing or mask real keys", () =
     assert.equal(windowsTyping(state), true);
     held.delete(key);
   }
-  // Characters that Opensky sends, and the switches of an input method, which
+  // Characters that Tellhand sends, and the switches of an input method, which
   // can stay down.
   for (const key of [0xe5, 0xe7, 0xf0, 0xf2, 0xf3, 0xf4]) held.add(key);
   assert.equal(windowsTyping(state), false);

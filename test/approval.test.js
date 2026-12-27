@@ -335,7 +335,7 @@ test("the AI hears what every effect means, and what has none", () => {
   assert.equal(Math.min(...places), places[effects.indexOf("none")]);
 });
 
-test("anything Opensky can’t place asks first", () => {
+test("anything Tellhand can’t place asks first", () => {
   assert.equal(cost(click(), {}), "unknown");
   assert.equal(cost(press("enter"), { app: browser }), "unknown");
   assert.equal(cost(press("enter", "none"), { app: null }), "unknown");
@@ -392,7 +392,7 @@ test("paying, deleting, commands and unfamiliar keys need a hand", () => {
   assert(!needsHand({ action: "record" }, "record"));
 });
 
-test("“Accept All” that Opensky can’t read can be allowed by voice", () => {
+test("“Accept All” that Tellhand can’t read can be allowed by voice", () => {
   const ask = (step, options) => {
     const kind = cost(step, {});
     const hand = needsHand(step, kind);
@@ -423,7 +423,7 @@ test("the question names the action and shows the exact words", () => {
     { voice: true, keys: "⌘ ⇧ Return", platform: "darwin" },
   );
   assert.equal(send.title, "Send this?");
-  assert.match(send.details, /^“Hi”\nOpensky will click “Send” in Slack\.$/);
+  assert.match(send.details, /^“Hi”\nTellhand will click “Send” in Slack\.$/);
   assert.equal(send.no, "Don’t send");
   assert.equal(send.how, "Say “Allow” or “Don’t send”");
   const pay = question(
@@ -459,7 +459,7 @@ test("Page Up and Page Down keep their two-word names in a question", () => {
   assert.equal(review.title, "Send this?");
   assert.equal(
     review.details,
-    "Opensky will press Ctrl + Page Down in Google Chrome.",
+    "Tellhand will press Ctrl + Page Down in Google Chrome.",
   );
   assert.equal(step.text, "ctrl+pagedown");
 });

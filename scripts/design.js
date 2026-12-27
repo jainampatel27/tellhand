@@ -74,7 +74,7 @@ ${items
 
 \`${id}\`${os ? ` · ${systems[os]}` : ""} · ${why}
 
-<img src="screens/${id}.jpg" width="500" alt="${title}" />
+[Open it](prototype.html#${id})
 `,
   )
   .join("")}`,

@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Opensky design prototype</title>
+    <title>Tellhand design prototype</title>
     <style>
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
-        --color-text: #ffffff;
-        --color-text-2: #d3e3fad9;
-        --color-text-3: #c9dcf8b8;
-        --color-on-light: #0a2350;
-        --color-surface-top: #22365ff7;
-        --color-surface-bottom: #101c3afa;
-        --color-surface-solid: #1a2a4d;
-        --color-well: #04102c99;
+        --color-text: #f6f6f7;
+        --color-text-2: #dfe1e6d9;
+        --color-text-3: #dcdee3b3;
+        --color-on-light: #1a1b1d;
+        --color-surface-top: #242528f7;
+        --color-surface-bottom: #1b1c1ffa;
+        --color-surface-solid: #202124;
+        --color-well: #0c0d0e99;
         --color-line: #ffffff1f;
-        --color-fill: #ffffff1c;
-        --color-fill-hover: #ffffff30;
+        --color-fill: #ffffff17;
+        --color-fill-hover: #ffffff2b;
         --color-primary: #ffffff;
-        --color-accent: #1763e6;
-        --color-sky: #268bff;
-        --color-ice: #66d7ff;
-        --color-indigo: #3844df;
-        --color-ok: #4fe0b0;
-        --color-warn: #ffc861;
-        --color-stop: #ff8d85;
-        --color-shadow: #020715a6;
-        --color-glow: #7cc4ff80;
+        --color-accent: #3a6bc9;
+        --color-sky: #5b8fe8;
+        --color-ice: #8fb8ff;
+        --color-indigo: #3558a8;
+        --color-ok: #6fd6a8;
+        --color-warn: #f2c063;
+        --color-stop: #ff8f85;
+        --color-shadow: #000000a6;
+        --color-glow: #8fb8ff59;
         --color-outline: #ffffff80;
-        --color-off: #59637a;
-        --color-key-face: #d7e7fa;
-        --color-key-side: #7f9fc6;
-        --color-daylight: #eef6ff;
-        --color-on-light-2: #2b4a76;
+        --color-off: #63666d;
+        --color-key-face: #e4e5e8;
+        --color-key-side: #9a9da4;
+        --color-daylight: #f1f1f3;
+        --color-on-light-2: #50535a;
         --size-display: 36px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -50,13 +50,13 @@
         --space-5: 20px;
         --space-6: 24px;
         --space-8: 40px;
-        --radius-window: 24px;
-        --radius-sheet: 22px;
-        --radius-card: 20px;
-        --radius-tile: 14px;
-        --radius-control: 10px;
+        --radius-window: 16px;
+        --radius-sheet: 14px;
+        --radius-card: 12px;
+        --radius-tile: 10px;
+        --radius-control: 8px;
         --radius-small: 6px;
-        --radius-pill: 999px;
+        --radius-pill: 8px;
         --motion-quick: 200ms;
         --motion-move: 400ms;
         --motion-arrive: 700ms;
@@ -73,11 +73,11 @@
         --radius-pill: 8px;
       }
       /* tokens:end */
-      /* Layout idea: one window, one continuous climb. The scene fills the window;
-   the left rail is an altimeter that shows progress. Copy sits low and left. */
+      /* Layout idea: one window over a quiet row of voice bars;
+   the left rail shows progress. Copy sits low and left. */
       :root {
         color-scheme: light dark;
-        --ink: #071126;
+        --ink: var(--color-surface-solid);
         --ui:
           -apple-system, BlinkMacSystemFont, "SF Pro Display",
           "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
@@ -140,9 +140,9 @@
         user-select: none;
         -webkit-user-select: none;
         background:
-          radial-gradient(900px 500px at 15% 0%, #4b6c96 0, transparent 70%),
-          radial-gradient(800px 600px at 100% 100%, #1d3557 0, transparent 70%),
-          #2d4666;
+          radial-gradient(900px 500px at 15% 0%, #8d9198 0, transparent 70%),
+          radial-gradient(800px 600px at 100% 100%, #54585f 0, transparent 70%),
+          #6c7077;
       }
       #stage :focus-visible {
         outline: 2px solid #fff;
@@ -152,7 +152,7 @@
         position: absolute;
         inset: 0 0 auto;
         height: 26px;
-        background: #0b152a59;
+        background: #15161859;
         backdrop-filter: blur(20px);
         display: flex;
         align-items: center;
@@ -207,8 +207,8 @@
         background: var(--ink);
         box-shadow:
           0 0 0 1px var(--color-line),
-          0 40px 80px -20px #030814b0,
-          0 12px 28px #03081466;
+          0 40px 80px -20px #000000b0,
+          0 12px 28px #00000066;
         transition:
           transform 0.7s var(--ease-out),
           opacity 0.5s,
@@ -232,14 +232,14 @@
         width: 100%;
         height: 100%;
       }
+      #win:has(.copy.top) #scene {
+        opacity: 0;
+      }
       #scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(#040a1c00 45%, #040a1cb8 88%);
+        background: linear-gradient(transparent 45%, #1b1c1fc7 88%);
         transition: opacity 0.8s;
-      }
-      .bright #scrim {
-        opacity: 0;
       }
       #close {
         position: absolute;
@@ -284,7 +284,7 @@
           );
       }
 
-      /* altimeter */
+      /* progress rail */
       #rail {
         position: absolute;
         left: 20px;
@@ -297,18 +297,18 @@
       #rail .tick {
         position: absolute;
         left: 0;
-        width: 7px;
-        height: 1.5px;
+        display: none;
+        width: 12px;
+        height: 3px;
         border-radius: var(--radius-small);
         background: #fff;
         opacity: 0.3;
       }
       #rail .tick.maj {
-        width: 13px;
-        opacity: 0.6;
+        display: block;
       }
       #rail .tick.done {
-        opacity: 1;
+        opacity: 0.7;
       }
       #needle {
         position: absolute;
@@ -316,13 +316,8 @@
         width: 22px;
         height: 3px;
         border-radius: var(--radius-small);
-        background: #fff;
-        box-shadow: 0 0 14px #bfe6ff;
+        background: var(--color-ice);
         transition: top 1.4s var(--ease-out);
-      }
-      .bright #rail .tick,
-      .bright #needle {
-        background: #fff;
       }
 
       #view {
@@ -373,12 +368,6 @@
         bottom: auto;
         top: 56px;
       }
-      .bright .copy h1 {
-        color: #0a2350;
-      }
-      .bright .copy .sub {
-        color: #234673;
-      }
       .foot {
         position: absolute;
         left: 20px;
@@ -407,10 +396,6 @@
       .back svg {
         width: 18px;
       }
-      .bright .back {
-        background: #0a235018;
-        color: #0a2350;
-      }
       .btn {
         height: 42px;
         padding: 0 22px;
@@ -431,23 +416,16 @@
       .btn.pri {
         background: #fff;
         color: var(--color-on-light);
-        box-shadow:
-          0 8px 24px -8px #7cc4ff99,
-          inset 0 -1px 0 #0a235022;
+        box-shadow: none;
       }
       .btn.pri:hover {
-        background: #e6f4ff;
+        background: #e4e5e8;
       }
       .btn.pri:disabled {
         background: var(--color-fill);
         color: #ffffff80;
         box-shadow: none;
         cursor: default;
-      }
-      .bright .btn.pri {
-        background: #0f5fe0;
-        color: #fff;
-        box-shadow: 0 10px 24px -8px #0f5fe0aa;
       }
       .btn.sec {
         background: var(--color-fill);
@@ -487,12 +465,12 @@
       }
 
       .glass {
-        background: linear-gradient(#1b2f5cb3, #0d1a3ac7);
+        background: var(--surface);
         backdrop-filter: blur(28px) saturate(1.5);
         box-shadow:
           0 0 0 1px var(--color-fill),
           inset 0 1px 0 #ffffff2e,
-          0 24px 50px -16px #02071599;
+          0 24px 50px -16px #00000099;
       }
       .demo,
       .demo.paper {
@@ -507,8 +485,8 @@
         color: #14233d;
         border-radius: 16px;
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 30px 60px -20px #020715b0;
+          0 0 0 1px #1a1b1d14,
+          0 30px 60px -20px #000000b0;
         overflow: hidden;
       }
 
@@ -565,12 +543,7 @@
         width: 19px;
       }
       .rnd.mic {
-        background: linear-gradient(
-          160deg,
-          var(--color-ice),
-          var(--color-sky) 60%,
-          var(--color-indigo)
-        );
+        background: var(--color-accent);
       }
       .rnd.stop {
         background: #fff;
@@ -731,7 +704,7 @@
         height: 8px;
         border-radius: 50%;
         background: var(--f);
-        box-shadow: 0 0 0 2px #14305f;
+        box-shadow: 0 0 0 2px #242528;
       }
       #tb {
         padding: 0;
@@ -755,11 +728,11 @@
         gap: 9px;
         padding: 7px 9px;
         border-radius: 19px;
-        background: #dcebff40;
+        background: #ffffff40;
         backdrop-filter: blur(24px);
         box-shadow:
           0 0 0 1px #ffffff4d,
-          0 12px 30px -8px #04102c80;
+          0 12px 30px -8px #00000080;
         z-index: 16;
       }
       #shelf > * {
@@ -938,9 +911,9 @@
       .way:hover {
         transform: translateY(-3px);
         box-shadow:
-          0 0 0 1.5px #bfe2ff,
+          0 0 0 1.5px #d5d6da,
           inset 0 1px 0 #ffffff40,
-          0 30px 50px -16px #020715cc;
+          0 30px 50px -16px #000000cc;
       }
       .way strong {
         font-size: var(--size-heading);
@@ -962,11 +935,8 @@
       .way.big {
         grid-row: 1/3;
         padding: 26px;
-        background: linear-gradient(165deg, #3d9bff, #1e63e6 55%, #2b3fcb);
-        box-shadow:
-          0 0 0 1px #ffffff40,
-          inset 0 1px 0 #ffffff66,
-          0 30px 60px -18px #0b3fae;
+        background: #333437;
+        box-shadow: inset 0 0 0 1.5px var(--color-outline);
       }
       .way.big strong {
         font-size: var(--size-title);
@@ -1075,7 +1045,7 @@
         display: block;
         height: 100%;
         width: 0;
-        background: linear-gradient(90deg, var(--color-sky), #9be7ff);
+        background: linear-gradient(90deg, var(--color-sky), #8fb8ff);
         border-radius: var(--radius-small);
       }
       .key {
@@ -1119,7 +1089,7 @@
         z-index: 30;
         display: grid;
         place-items: center;
-        background: #040a1c66;
+        background: #00000066;
         animation: fade 0.25s;
       }
       @keyframes fade {
@@ -1131,7 +1101,7 @@
         width: 270px;
         border-radius: 26px;
         padding: 20px 16px 16px;
-        background: #33415ef2;
+        background: #2c2d31f2;
         backdrop-filter: blur(40px);
         box-shadow:
           0 0 0 1px #ffffff2b,
@@ -1310,7 +1280,7 @@
       .list.hot {
         box-shadow:
           0 0 0 2.5px #4da3ff,
-          0 0 40px #268bff66;
+          0 0 40px #5b8fe866;
         background: #2c3b58;
       }
       .app {
@@ -1345,7 +1315,7 @@
         width: 36px;
         height: 21px;
         border-radius: var(--radius-control);
-        background: #59637a;
+        background: var(--color-off);
         position: relative;
         transition: background 0.3s;
         flex: none;
@@ -1396,7 +1366,7 @@
         border-radius: var(--radius-card);
         display: block;
         pointer-events: none;
-        box-shadow: 0 12px 26px -6px #0a3fb8;
+        box-shadow: 0 12px 26px -10px var(--color-shadow);
       }
       .tile .gh {
         position: absolute;
@@ -1478,20 +1448,20 @@
         position: relative;
         text-align: left;
         padding: 18px 20px;
-        color: #16305c;
+        color: #1a1b1d;
         font-size: var(--size-heading);
         font-weight: 560;
         letter-spacing: -0.01em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: linear-gradient(175deg, #fff, #d7e7fa);
+        background: linear-gradient(175deg, #fff, #e4e5e8);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -3px 6px #8fb3de66,
-          0 14px 0 #8eacd2,
-          0 15px 0 1px #6b8cb8,
-          0 40px 50px -8px #020715cc;
+          inset 0 -3px 6px #b9bbc166,
+          0 14px 0 #9a9da4,
+          0 15px 0 1px #7c7f86,
+          0 40px 50px -8px #000000cc;
         transition:
           transform 0.14s,
           box-shadow 0.14s;
@@ -1504,11 +1474,11 @@
         transform: translateY(11px);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -2px 6px #8fb3de88,
-          0 3px 0 #8eacd2,
-          0 4px 0 1px #6b8cb8,
-          0 14px 24px -4px #020715cc,
-          0 0 70px #66d7ffaa;
+          inset 0 -2px 6px #b9bbc188,
+          0 3px 0 #9a9da4,
+          0 4px 0 1px #7c7f86,
+          0 14px 24px -4px #000000cc,
+          0 0 70px #8fb8ffaa;
       }
       .win .kc {
         border-radius: 12px;
@@ -1549,8 +1519,8 @@
         border: 3px solid var(--color-sky);
         border-radius: var(--radius-card);
         box-shadow:
-          0 0 0 5px #268bff33,
-          0 0 30px #268bff88;
+          0 0 0 5px #5b8fe833,
+          0 0 30px #5b8fe888;
         animation: ring 0.6s var(--ease-out);
         pointer-events: none;
         z-index: 3;
@@ -1580,7 +1550,7 @@
         --w2: #edf3fa;
         --t: #17263f;
         --t2: #5b6d8a;
-        --l: #0a235016;
+        --l: #1a1b1d16;
       }
       #daily.dark {
         --w: #1c2230;
@@ -1609,8 +1579,8 @@
         background: var(--w);
         color: var(--t);
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 40px 80px -20px #030814a0;
+          0 0 0 1px #1a1b1d14,
+          0 40px 80px -20px #000000a0;
         overflow: hidden;
         display: grid;
         animation: in 0.5s var(--ease-out);
@@ -1770,7 +1740,7 @@
         font-size: var(--size-system);
         line-height: 1.25;
         color: #fff;
-        text-shadow: 0 1px 3px #04102cc0;
+        text-shadow: 0 1px 3px #000000c0;
         transition:
           transform 0.7s cubic-bezier(0.5, 0, 0.2, 1),
           opacity 0.25s 0.5s;
@@ -1784,7 +1754,7 @@
         background: var(--g);
         box-shadow:
           0 0 0 2px #fff,
-          0 6px 14px -4px #04102c90;
+          0 6px 14px -4px #00000090;
         position: relative;
         overflow: hidden;
       }
@@ -1805,7 +1775,7 @@
         width: 36px;
         height: 46px;
         background: #fff;
-        box-shadow: 0 6px 14px -4px #04102c90;
+        box-shadow: 0 6px 14px -4px #00000090;
       }
       .ico.doc i::after {
         left: 7px;
@@ -1817,7 +1787,7 @@
       }
       .ico.fold i {
         overflow: visible;
-        box-shadow: 0 8px 16px -4px #04102c90;
+        box-shadow: 0 8px 16px -4px #00000090;
         background: linear-gradient(#8fd0ff, #4aa5f5);
         width: 58px;
         height: 42px;
@@ -2194,7 +2164,7 @@
       /* things to say */
       .hd {
         padding: 15px 20px;
-        border-bottom: 1px solid #0a235014;
+        border-bottom: 1px solid #1a1b1d14;
         font-weight: 640;
         font-size: var(--size-lead);
       }
@@ -2235,19 +2205,12 @@
         width: 112px;
         height: 112px;
         border-radius: 50%;
-        background: linear-gradient(
-          160deg,
-          #8be4ff,
-          var(--color-sky) 55%,
-          var(--color-indigo)
-        );
+        background: var(--color-accent);
         display: grid;
         place-items: center;
         box-shadow:
-          inset 0 2px 0 #ffffff80,
-          0 0 0 12px #66d7ff1f,
-          0 0 0 28px #66d7ff12,
-          0 30px 60px #0b3fae;
+          0 0 0 12px #8fb8ff1f,
+          0 0 0 28px #8fb8ff12;
         transition: transform 0.3s var(--ease-out);
       }
       .micbig:hover {
@@ -2262,22 +2225,16 @@
       }
       @keyframes call {
         0% {
-          box-shadow:
-            inset 0 2px 0 #ffffff80,
-            0 0 0 0 #66d7ff88,
-            0 30px 60px #0b3fae;
+          box-shadow: 0 0 0 0 #8fb8ff88;
         }
         70%,
         100% {
-          box-shadow:
-            inset 0 2px 0 #ffffff80,
-            0 0 0 46px #66d7ff00,
-            0 30px 60px #0b3fae;
+          box-shadow: 0 0 0 46px #8fb8ff00;
         }
       }
       .micbig.no {
         animation: none;
-        background: linear-gradient(160deg, #5f6f8e, #36435f);
+        background: var(--color-off);
         box-shadow:
           inset 0 2px 0 #ffffff40,
           0 0 0 12px #ffffff0d;
@@ -2289,7 +2246,7 @@
         height: 5px;
         border-radius: var(--radius-small);
         background: #fff;
-        box-shadow: 0 0 0 4px #475672;
+        box-shadow: 0 0 0 4px var(--color-off);
         transform: rotate(45deg);
       }
       .st.no {
@@ -2328,19 +2285,19 @@
       }
       .btn.hit {
         transform: scale(0.95);
-        background: #bfe2ff !important;
+        background: #d5d6da !important;
       }
       .sum button {
-        background: #fff3d6;
-        color: #5b3c00;
-        border-radius: 20px;
+        background: var(--color-surface-solid);
+        color: var(--color-warn);
+        border-radius: var(--radius-control);
         padding: 9px 16px 9px 11px;
         font-size: var(--size-label);
         font-weight: 570;
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: inset 0 0 0 1px var(--color-line);
       }
       .sum button u {
         text-underline-offset: 3px;
@@ -2353,7 +2310,7 @@
         border-radius: 10px;
         box-shadow:
           0 0 0 2.5px #4da3ff,
-          0 0 34px #268bff77;
+          0 0 34px #5b8fe877;
         cursor: pointer;
         width: 100%;
         text-align: left;
@@ -2375,17 +2332,16 @@
         flex-wrap: wrap;
       }
       .sum span {
-        background: #ffffffb8;
-        backdrop-filter: blur(20px);
-        color: #12326a;
-        border-radius: 20px;
+        background: var(--color-surface-solid);
+        color: var(--color-text);
+        border-radius: var(--radius-control);
         padding: 9px 16px 9px 11px;
         font-size: var(--size-label);
         font-weight: 570;
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: inset 0 0 0 1px var(--color-line);
       }
       .sum .st {
         width: 20px;
@@ -2396,12 +2352,12 @@
       }
       .logo {
         position: absolute;
-        left: 68px;
-        top: 74px;
-        width: 104px;
-        height: 104px;
-        border-radius: 27px;
-        box-shadow: 0 30px 50px -14px #0a3f94b0;
+        left: 72px;
+        top: 80px;
+        width: 88px;
+        height: 88px;
+        border-radius: 22%;
+        box-shadow: none;
         animation: rise 1.3s var(--ease-out) both;
       }
       @keyframes rise {
@@ -2415,15 +2371,15 @@
         align-items: center;
         gap: 10px;
         font-size: var(--size-label);
-        color: #12326a;
+        color: var(--color-text);
         font-weight: 550;
       }
       .tog .sw {
         margin: 0;
-        background: #7d9cc4;
+        background: var(--color-off);
       }
       .tog .sw.on {
-        background: #0f5fe0;
+        background: var(--color-accent);
       }
 
       #daily {
@@ -2652,8 +2608,8 @@
         border-radius: var(--radius-control);
         display: grid;
         place-items: center;
-        background: linear-gradient(#fff, #d7e7fa);
-        box-shadow: 0 4px 0 #8eacd2;
+        background: linear-gradient(#fff, #e4e5e8);
+        box-shadow: 0 4px 0 #9a9da4;
         color: var(--color-on-light);
         font-size: var(--size-body);
         font-weight: 600;
@@ -2782,7 +2738,7 @@
         top: 2px;
         width: 26px;
         height: 26px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%231763e6' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%233a6bc9' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
           center/contain no-repeat;
       }
       .mk.pt.up::before {
@@ -2797,7 +2753,7 @@
         border-radius: var(--radius-control);
         box-shadow:
           0 0 0 2px #ffffffd9,
-          0 0 24px #268bff66;
+          0 0 24px #5b8fe866;
       }
       .mk.li {
         height: 4px;
@@ -2935,7 +2891,7 @@
     <div id="fit">
       <div id="stage">
         <div id="menubar">
-          <b class="m">Opensky</b><span class="m">File</span
+          <b class="m">Tellhand</b><span class="m">File</span
           ><span class="m">Edit</span><span class="m">View</span
           ><span class="w" style="--c: #58b6ff"></span
           ><span class="w" style="--c: #e9eef6"></span
@@ -2945,12 +2901,11 @@
             class="w"
             id="tb"
             data-a="openbar"
-            aria-label="Opensky in the taskbar"
+            aria-label="Tellhand in the taskbar"
           ></button
-          ><button id="tray" data-a="tray" aria-label="Opensky menu">
-            <svg viewBox="14 22 98 78">
-              <path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z" />
-              <path fill="#ffffffa6" d="m38 95 33-24 23 17-24-6z" />
+          ><button id="tray" data-a="tray" aria-label="Tellhand menu">
+            <svg viewBox="26 26 76 76">
+              <path fill="#fff" d="M36 36h56v20a36 36 0 0 1-36 36H36z" />
             </svg></button
           ><i>9:41</i>
         </div>
@@ -2995,7 +2950,7 @@
       const ICON =
         "data:image/svg+xml," +
         encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="s" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#s)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#f6f6f7"/><path fill="#1a1b1d" d="M36 36h56v20a36 36 0 0 1-36 36H36z"/></svg>',
         );
       const img = `<img src="${ICON}" alt="">`;
       const I = {
@@ -3077,35 +3032,21 @@
       /* ---------- scene ---------- */
       const scene = $("#scene"),
         wall = $("#wall");
-      let cx = scene.getContext("2d");
+      const cx = scene.getContext("2d");
       function paper() {
         const r = scale * Math.min(2, devicePixelRatio);
-        for (const [el, a] of [
-          [wall, 0.8],
-          [$("#night"), 0.06],
+        for (const [el, top, bottom] of [
+          [wall, "#c3c7cd", "#8e939b"],
+          [$("#night"), "#3a3c41", "#1f2023"],
         ]) {
-          const c = document.createElement("canvas");
-          c.width = 720 * r;
-          c.height = 600 * r;
-          const keep = [cx, alt, altTo, level];
-          cx = c.getContext("2d");
-          alt = altTo = a;
-          level = 0;
-          draw(52000, c.width);
-          [cx, alt, altTo, level] = keep;
           el.width = 800 * r;
           el.height = 720 * r;
-          el.getContext("2d").drawImage(
-            c,
-            0,
-            0,
-            c.width,
-            c.height,
-            -32 * r,
-            0,
-            864 * r,
-            720 * r,
-          );
+          const c = el.getContext("2d");
+          const g = c.createLinearGradient(0, 0, 0, el.height);
+          g.addColorStop(0, top);
+          g.addColorStop(1, bottom);
+          c.fillStyle = g;
+          c.fillRect(0, 0, el.width, el.height);
         }
       }
       const hash = (n) => {
@@ -3118,158 +3059,26 @@
             u = f * f * (3 - 2 * f);
           return hash(i) * (1 - u) + hash(i + 1) * u;
         };
-      const ridge = (x, s) => {
-        let v = 0,
-          a = 0.56,
-          f = 1;
-        for (let o = 0; o < 6; o++) {
-          v += a * (1 - Math.abs(2 * vn(x * f + s + o * 17) - 1));
-          a *= 0.46;
-          f *= 2.07;
-        }
-        return v;
-      };
-      const L = [
-        [292, 150, 0.011, 3],
-        [342, 140, 0.0125, 41],
-        [396, 128, 0.0105, 87],
-        [462, 112, 0.0095, 133],
-        [540, 96, 0.008, 211],
-      ].map(([y, a, f, s]) => ({
-        y,
-        a,
-        h: Array.from({ length: 241 }, (_, i) => ridge(i * 3 * f, s)),
-      }));
-      const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
-        mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t),
-        css = (c, a = 1) => `rgba(${c.map(Math.round)},${a})`;
-      const K = [
-        [0, "#050a1c", "#0e2554", "#3a72b4", "#040819"],
-        [0.5, "#08205a", "#1d5dc0", "#8fcbf6", "#051233"],
-        [1, "#0f5bd6", "#49a5f8", "#d9f2ff", "#123c86"],
-      ].map((k) => [k[0], ...k.slice(1).map(hex)]);
-      const pal = (a) => {
-        const i = a < 0.5 ? 0 : 1,
-          t = (a - K[i][0]) / 0.5;
-        return [1, 2, 3, 4].map((j) => mix(K[i][j], K[i + 1][j], t));
-      };
-      const ss = (a, b, x) => {
-        x = Math.max(0, Math.min(1, (x - a) / (b - a)));
-        return x * x * (3 - 2 * x);
-      };
-      const puff = (seed, flat) => {
-        const c = document.createElement("canvas");
-        c.width = 420;
-        c.height = 200;
-        const g = c.getContext("2d");
-        for (const [col, dy] of [
-          ["130,178,232", 14],
-          ["255,255,255", 0],
-        ])
-          for (let i = 0; i < 64; i++) {
-            const u = hash(seed + i) + hash(seed + i + 99) - 1,
-              x = 210 + u * 165,
-              r = (16 + hash(seed + i * 3) * 36) * (1 - Math.abs(u) * 0.5),
-              y =
-                142 -
-                hash(seed + i * 7) * (flat ? 20 : 74) * (1 - Math.abs(u)) +
-                dy;
-            const q = g.createRadialGradient(x, y - r * 0.25, 0, x, y, r);
-            q.addColorStop(0, `rgba(${col},.5)`);
-            q.addColorStop(1, `rgba(${col},0)`);
-            g.fillStyle = q;
-            g.fillRect(x - r, y - r, 2 * r, 2 * r);
-          }
-        return c;
-      };
-      const CL = [puff(5), puff(23), puff(61), puff(90, 1)];
+      // Setup shows faint bars on graphite. The desktop behind it is plain.
       function draw(t, w = scene.width) {
         alt += (altTo - alt) * (still ? 1 : 0.022);
         if (Math.abs(altTo - alt) < 0.0005) alt = altTo;
-        const [top, mid, hor, ink] = pal(alt),
-          k = w / 720;
+        const k = w / 720;
         cx.setTransform(k, 0, 0, k, 0, 0);
-        let g = cx.createLinearGradient(0, 0, 0, 470);
-        g.addColorStop(0, css(top));
-        g.addColorStop(0.55, css(mid));
-        g.addColorStop(1, css(hor));
+        const g = cx.createLinearGradient(0, 0, 0, 600);
+        g.addColorStop(0, "#242528");
+        g.addColorStop(1, "#1b1c1f");
         cx.fillStyle = g;
         cx.fillRect(0, 0, 720, 600);
-        const sa = 1 - ss(0.1, 0.5, alt);
-        if (sa > 0)
-          for (let i = 0; i < 120; i++) {
-            const y = hash(i + 9) * 340;
-            cx.fillStyle = `rgba(225,240,255,${sa * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * (0.75 + 0.25 * Math.sin(t / 900 + i))})`;
-            const r = hash(i + 200) > 0.93 ? 1.9 : 1.05;
-            cx.fillRect(hash(i) * 720, y + alt * 90, r, r);
-          }
-        g = cx.createRadialGradient(
-          540,
-          330 - alt * 60,
-          0,
-          540,
-          330 - alt * 60,
-          380,
-        );
-        g.addColorStop(0, css(mix(hor, [255, 255, 255], 0.5), 0.5));
-        g.addColorStop(1, css(hor, 0));
-        cx.fillStyle = g;
-        cx.fillRect(0, 0, 720, 600);
-        const fall = ss(0.68, 1, alt);
-        L.forEach((l, d) => {
-          const dy = alt * 26 * d + fall * (120 + d * 95),
-            c = mix(mix(hor, mid, 0.35), ink, [0.2, 0.42, 0.63, 0.83, 0.97][d]),
-            px = ((t / 1000) * (0.4 + d * 0.35)) % 360;
+        cx.fillStyle = "#8fb8ff";
+        cx.globalAlpha = 0.07 + alt * 0.07;
+        for (let i = 0; i < 45; i++) {
+          const tall = 24 + vn(i * 0.55 + t / 2600) * 250;
           cx.beginPath();
-          cx.moveTo(0, 600);
-          for (let i = 0; i <= 240; i++) {
-            const x = i * 3,
-              w =
-                d > 1
-                  ? level *
-                    (d - 1) *
-                    16 *
-                    Math.sin(i * 0.21 + t / 110 + d) *
-                    Math.exp(-Math.pow((x - 360) / 230, 2))
-                  : 0;
-            cx.lineTo(x, l.y + dy - (l.h[i] - 0.42) * l.a * 1.5 - w);
-          }
-          cx.lineTo(720, 600);
-          cx.closePath();
-          g = cx.createLinearGradient(0, l.y + dy - 80, 0, l.y + dy + 130);
-          g.addColorStop(0, css(c));
-          g.addColorStop(1, css(mix(c, hor, d < 4 ? 0.42 - d * 0.08 : 0)));
-          cx.fillStyle = g;
+          cx.roundRect(5 + i * 16, 216 - tall / 2, 6, tall, 3);
           cx.fill();
-          cx.strokeStyle = css(mix(c, [255, 255, 255], 0.5), 0.34 - d * 0.06);
-          cx.lineWidth = 1;
-          cx.stroke();
-          if (d < 4 && alt < 0.9) {
-            cx.globalAlpha = 0.13 * (1 - fall);
-            cx.drawImage(CL[3], -60 + px - 180, l.y + dy - 70, 560, 150);
-            cx.drawImage(CL[3], 330 + px - 180, l.y + dy - 60, 560, 150);
-            cx.globalAlpha = 1;
-          }
-        });
-        const ca = ss(0.66, 0.98, alt);
-        if (ca > 0) {
-          cx.globalAlpha = ca;
-          for (let r = 0; r < 5; r++)
-            for (let i = 0; i < 6; i++) {
-              const s = 0.9 + r * 0.32,
-                x =
-                  ((i * 190 + r * 83 + (t / 1000) * (2 + r * 2.2)) % 1140) -
-                  330,
-                y = 292 + r * 62 + (1 - ca) * 260;
-              cx.drawImage(CL[(i + r) % 3], x, y, 420 * s * 0.8, 200 * s * 0.8);
-            }
-          cx.globalAlpha = 1;
-          g = cx.createLinearGradient(0, 400, 0, 560);
-          g.addColorStop(0, "rgba(236,247,255,0)");
-          g.addColorStop(1, `rgba(236,247,255,${0.96 * ca})`);
-          cx.fillStyle = g;
-          cx.fillRect(0, 400, 720, 200);
         }
+        cx.globalAlpha = 1;
       }
       function wave(c, t) {
         const r = Math.min(2, devicePixelRatio * scale) || 1;
@@ -3280,25 +3089,17 @@
         const g = c.getContext("2d");
         g.setTransform(r, 0, 0, r, 0, 0);
         g.clearRect(0, 0, 132, 34);
-        [
-          [0.5, "#66d7ff55", 1.7],
-          [1, "#eaf7ff", 1],
-        ].forEach(([s, col, ph]) => {
-          g.beginPath();
-          g.moveTo(0, 32);
-          for (let x = 0; x <= 132; x += 2) {
-            const e = Math.sin((Math.PI * x) / 132),
-              n = ridge(x * 0.034 + t / (900 * ph), 5 + ph * 9);
-            g.lineTo(
-              x,
-              32 - e * (3 + n * (5 + level * 25)) * (s === 1 ? 0.85 : 1.12),
+        g.fillStyle = "#8fb8ff";
+        for (let i = 0; i < 19; i++) {
+          const edge = Math.sin((Math.PI * (i + 0.5)) / 19),
+            tall = Math.min(
+              34,
+              4 + edge * (0.12 + level) * vn(i * 0.9 + t / 260) * 30,
             );
-          }
-          g.lineTo(132, 32);
-          g.closePath();
-          g.fillStyle = col;
+          g.beginPath();
+          g.roundRect(1 + i * 7, 17 - tall / 2, 4, tall, 2);
           g.fill();
-        });
+        }
       }
       function frame(t) {
         const target = talk
@@ -3314,7 +3115,7 @@
 
       /* ---------- pieces ---------- */
       const bar = (st, txt = "", o = {}) =>
-        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Opensky" placeholder="${txt || "Ask Opensky…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
+        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Tellhand" placeholder="${txt || "Ask Tellhand…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
       const dock = (h) => {
         const d = $("#dock");
         if (h == null) return d.classList.add("up");
@@ -3362,7 +3163,7 @@
       const V = {
         welcome() {
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Opensky sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Opensky</button>', false)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Tellhand sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Tellhand</button>', false)}`,
           );
           go(async () => {
             for (;;)
@@ -3400,7 +3201,7 @@
             );
           const no = off("mic") && mac();
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky will take you straight to it.") : copy("Let Opensky hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Tellhand will take you straight to it.") : copy("Let Tellhand hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
           );
         },
         listen() {
@@ -3419,7 +3220,7 @@
           const row = (id, n, s) =>
             `<div class="ln"><span class="st" id="${id}"></span><div>${n}<small>${s}</small></div><span class="r" id="${id}r"></span></div>`;
           view(
-            `${copy("Connecting ChatGPT", "Opensky handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useChatGPT" disabled>Use ChatGPT</button>')}`,
+            `${copy("Connecting ChatGPT", "Tellhand handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useChatGPT" disabled>Use ChatGPT</button>')}`,
           );
           go(async () => {
             await sleep(500);
@@ -3443,7 +3244,7 @@
           $("#cr").textContent = "GPT-6.1 Terra";
           $("#view h1").textContent = "ChatGPT is ready";
           $("#view .sub").textContent =
-            "Opensky picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
+            "Tellhand picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
           $("#nx").disabled = false;
         },
         local() {
@@ -3482,7 +3283,7 @@
         },
         key() {
           view(
-            `${copy("Paste your API key", "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
+            `${copy("Paste your API key", "Tellhand works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
               ["Google", "AIza-sample-key"],
               ["OpenAI", "sk-proj-sample-key"],
               ["OpenRouter", "sk-or-sample-key"],
@@ -3586,7 +3387,7 @@
             return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} style="padding:20px 0"><span class="st ${on ? "ok" : P[k] === false ? "no" : ""}" style="width:30px;height:30px"></span><div style="font-size:var(--size-heading);font-weight:600">${t}<small style="font-weight:450">${P[k] === false ? x : d}</small></div><span class="r">${on ? "On" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
           };
           view(
-            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
+            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Tellhand help on screen", all ? "Say or press Stop at any time to end what Tellhand is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Tellhand into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Tellhand can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Tellhand can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
           );
         },
         shortcut() {
@@ -3644,7 +3445,7 @@
             dock(
               sheet(
                 bar("idle"),
-                `<b style="font-size:var(--size-heading)">${see ? "Opensky can’t see your screen" : "Opensky isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
+                `<b style="font-size:var(--size-heading)">${see ? "Tellhand can’t see your screen" : "Tellhand isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
               ),
             );
             return;
@@ -3680,7 +3481,7 @@
               '<span class="ring"><b>Click this one</b></span>',
             );
             dock(bar("ok", "It’s on the left", { w: 270 }));
-            c = ["There it is", "Click it yourself, or ask Opensky to do it."];
+            c = ["There it is", "Click it yourself, or ask Tellhand to do it."];
           }
           if (p === 2) {
             dock(bar("work", "Finding your screenshots", { w: 380 }));
@@ -3734,7 +3535,7 @@
         ready() {
           dock();
           view(`<img class="logo" src="${ICON}" alt="">
-  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Opensky is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Opensky</button>`)}`);
+  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Tellhand is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Tellhand</button>`)}`);
         },
         daily(m = "idle") {
           const k = { traymenu: "tray", dockmenu: "dock" }[m];
@@ -3806,7 +3607,7 @@
               dock(
                 sheet(
                   bar("idle"),
-                  `<b style="font-size:var(--size-heading)">Opensky can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
+                  `<b style="font-size:var(--size-heading)">Tellhand can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
                 ),
               ),
             settings: () => dock(PAGES[S.page || "main"]()),
@@ -3826,7 +3627,7 @@
             getting: () =>
               dock(
                 note(
-                  "Getting Opensky 0.10",
+                  "Getting Tellhand 0.10",
                   "You can keep working.",
                   "",
                   '<div class="up1"><i style="width:42%"></i></div>',
@@ -3835,7 +3636,7 @@
             asksless: () =>
               dock(
                 note(
-                  "Opensky asks less now",
+                  "Tellhand asks less now",
                   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
                   b1("Change", 'data-go="settings:ask"') +
                     b2("OK", 'data-m="idle"'),
@@ -3844,7 +3645,7 @@
             checks: () =>
               dock(
                 note(
-                  "Opensky keeps itself up to date",
+                  "Tellhand keeps itself up to date",
                   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
                   b1("Turn off", 'data-checks="off"') +
                     b2("Keep on", 'data-checks="on"'),
@@ -3853,7 +3654,7 @@
             update: () =>
               dock(
                 note(
-                  "Opensky 0.10 is ready",
+                  "Tellhand 0.10 is ready",
                   "It restarts in a few seconds and keeps your settings.",
                   b1("Later", 'data-m="idle"') + b2("Restart", 'data-m="idle"'),
                 ),
@@ -3861,7 +3662,7 @@
             elsewhere: () =>
               dock(
                 note(
-                  "Opensky 0.10 is available",
+                  "Tellhand 0.10 is available",
                   "This copy can’t update itself. Download the new one.",
                   b1("Later", 'data-m="idle"') +
                     b2("View release", 'data-m="idle"'),
@@ -3906,7 +3707,7 @@
               dock(
                 note(
                   "ChatGPT needs a newer connector",
-                  `The one on ${here()} is too old for this model. Opensky adds its own and leaves yours as it is.`,
+                  `The one on ${here()} is too old for this model. Tellhand adds its own and leaves yours as it is.`,
                   b1("Not now", 'data-m="idle"') +
                     b2("Add it", 'data-go="chatgpt"'),
                 ),
@@ -3926,7 +3727,7 @@
               dock(
                 note(
                   "That didn’t work",
-                  "The AI sent something Opensky can’t use. Try again, or use another AI.",
+                  "The AI sent something Tellhand can’t use. Try again, or use another AI.",
                   b1("Use another AI", 'data-pg="switch"') +
                     b2("Try again", 'data-m="work"'),
                 ),
@@ -3935,7 +3736,7 @@
               dock(
                 note(
                   "Did that work?",
-                  "Opensky couldn’t confirm the result. It stopped to avoid a second click.",
+                  "Tellhand couldn’t confirm the result. It stopped to avoid a second click.",
                   b1("Stop", 'data-m="idle"') +
                     b2("Look again", 'data-m="work"'),
                 ),
@@ -3952,7 +3753,7 @@
               dock(
                 note(
                   "No answer, so nothing was sent",
-                  "Opensky waits 24 seconds, then cancels to be safe.",
+                  "Tellhand waits 24 seconds, then cancels to be safe.",
                   b1("Discard", 'data-m="idle"') +
                     b2("Ask me again", 'data-m="approve"'),
                 ),
@@ -3961,7 +3762,7 @@
               go(() =>
                 yesno(
                   "Share this sheet with Sam?",
-                  "Opensky will click “Send” in Google Sheets. Sam will be able to edit.",
+                  "Tellhand will click “Send” in Google Sheets. Sam will be able to edit.",
                   "Cancel",
                   '<div class="pic"><u>Send<span class="ring"></span></u></div>',
                   "Shared with Sam",
@@ -4089,8 +3890,8 @@
         inDock = () => S.where !== "bar";
       const state = () =>
         ({
-          listen: ["Listening", "#66d7ff"],
-          work: ["Reading your budget", "#66d7ff"],
+          listen: ["Listening", "#8fb8ff"],
+          work: ["Reading your budget", "#8fb8ff"],
           approve: ["Waiting for you", "#ffc861"],
           blocked: ["Microphone is off", "#ffc861"],
         })[
@@ -4099,7 +3900,7 @@
             : S.mode === "idle" && off("mic")
               ? "blocked"
               : S.mode
-        ] || ["Ready", "#4fe0b0"];
+        ] || ["Ready", "#6fd6a8"];
       function places() {
         const d = S.step === "daily",
           [t, f] = state(),
@@ -4118,7 +3919,7 @@
             .map((c) => `<span style="--c:${c}"></span>`)
             .join("") +
           (inDock()
-            ? `<button id="dk1" data-a="openbar" aria-label="Opensky in the Dock">${img}</button>`
+            ? `<button id="dk1" data-a="openbar" aria-label="Tellhand in the Dock">${img}</button>`
             : "") +
           '<span style="--c:linear-gradient(#c8d2e0,#8593a8)"></span>';
         for (const e of [$("#tray"), $("#tb"), $("#dk1")])
@@ -4138,10 +3939,10 @@
             `<button data-a="${a}">${l}${x ? `<span>${x}</span>` : ""}</button>`;
         m.innerHTML =
           (k === "tray"
-            ? `<div class="top">${img}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
+            ? `<div class="top">${img}<div><b>Tellhand</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
             : "") +
           (busy ? it("stop", "Stop") : "") +
-          it("openbar", "Ask Opensky", keyName()) +
+          it("openbar", "Ask Tellhand", keyName()) +
           (S.mode === "listen"
             ? it("stop", "Stop listening")
             : busy || off("mic")
@@ -4151,7 +3952,7 @@
           it("settings", "Settings…", mac() ? "⌘ ," : "") +
           (k === "tray" ? it("upd", "Check for updates") : "") +
           "<hr>" +
-          it("quit", "Quit Opensky", mac() && k === "tray" ? "⌘ Q" : "");
+          it("quit", "Quit Tellhand", mac() && k === "tray" ? "⌘ Q" : "");
         m.hidden = false;
         const b = $(
             k === "tray" ? "#tray" : mac() ? "#dk1" : "#tb",
@@ -4178,7 +3979,7 @@
       }
       function gnome() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Opensky wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
+          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Tellhand wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
         $("#ri").onclick = (e) => {
           e.stopPropagation();
           e.currentTarget.classList.toggle("on");
@@ -4247,9 +4048,9 @@
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
           return `<div class="glass sheet">${bar("idle", "", { close: "idle" })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
-            "Show Opensky in",
+            "Show Tellhand in",
             "",
-            `<span class="where" role="group" aria-label="Show Opensky in">${[
+            `<span class="where" role="group" aria-label="Show Tellhand in">${[
               ["bar", mac() ? "Menu bar" : "Tray"],
               ["dock", mac() ? "Dock" : "Taskbar"],
               ["both", "Both"],
@@ -4314,7 +4115,7 @@
         voice() {
           return page(
             "Voice",
-            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Opensky opens", "", sw(S.set.auto !== false, "auto", "Start listening when Opensky opens"))}${
+            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Tellhand opens", "", sw(S.set.auto !== false, "auto", "Start listening when Tellhand opens"))}${
               S.ai === "ChatGPT"
                 ? line(
                     `Turn speech into text on ${here()}`,
@@ -4358,7 +4159,7 @@
                 "Suggested",
               ],
               ["Every click and keystroke", "Slower. You approve each step."],
-              ["Never", "Opensky acts without checking with you."],
+              ["Never", "Tellhand acts without checking with you."],
             ])}<p class="tip ${a === 2 ? "w" : ""}">${a === 2 ? "A wrong click could send, buy or delete something. Stop still works at any time." : "You can always say or press Stop."}</p>`,
           );
         },
@@ -4371,7 +4172,7 @@
             check(
               "Screen capture",
               off
-                ? "Turn on screen access and reopen Opensky."
+                ? "Turn on screen access and reopen Tellhand."
                 : "The test picture was discarded.",
               !off,
             ) +
@@ -4406,7 +4207,7 @@
               .map((x) => `<b>${x}</b>`)
               .join(
                 "",
-              )}</div><p class="tip" style="text-align:center">Opens and hides Opensky from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
+              )}</div><p class="tip" style="text-align:center">Opens and hides Tellhand from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
           );
         },
         keysrec() {
@@ -4426,7 +4227,7 @@
         more() {
           return page(
             "More",
-            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Opensky should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
+            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Tellhand should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
           );
         },
         cmds() {
@@ -4459,14 +4260,14 @@
         upd() {
           return page(
             "Updates",
-            `${line("Opensky 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
+            `${line("Tellhand 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
             "more",
           );
         },
       };
       function browser() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Opensky to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Opensky never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
+          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Tellhand to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Tellhand never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
       }
       function coach(h, p, b, done) {
         const c = $("#coach");
@@ -4656,7 +4457,7 @@
         $("#kb").innerHTML =
           v.startsWith("sk-") && v.length > 8
             ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
-            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
+            : `<div class="from">${v.length > 8 ? "Tellhand doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
       }
       function addr() {
         const u = $("#u").value.trim(),
@@ -4701,7 +4502,7 @@
             W(22, 22, 40, 4, "#b9c9de") +
             W(22, 33, 52, 4, "#d5dfec") +
             W(22, 44, 34, 4, "#d5dfec") +
-            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#268bff" stroke-width="3"/>',
+            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#5b8fe8" stroke-width="3"/>',
         ],
         [
           "“Where did I go over budget?”",
@@ -4797,7 +4598,7 @@
             )
             .join(
               "",
-            )}${mic ? `<button class="app ask2" data-a="micon">${img}Opensky<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Opensky to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Opensky in the list" : "Drag Opensky into the list"}</b><p id="hp">${mic ? "Opensky will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
+            )}${mic ? `<button class="app ask2" data-a="micon">${img}Tellhand<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Tellhand to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Tellhand in the list" : "Drag Tellhand into the list"}</b><p id="hp">${mic ? "Tellhand will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
         if (mic) return;
         const t = $("#tile");
         let s = null;
@@ -4857,7 +4658,7 @@
         $(".helper .link").style.visibility = "hidden";
         $("#ls").insertAdjacentHTML(
           "beforeend",
-          `<div class="app new">${img}Opensky<span class="sw" id="nsw"></span></div>`,
+          `<div class="app new">${img}Tellhand<span class="sw" id="nsw"></span></div>`,
         );
         await sleep(420);
         $("#nsw").classList.add("on");
@@ -4867,7 +4668,7 @@
         $("#ht").textContent = all ? "All set" : "That’s on";
         $("#hp").textContent =
           k === "scr"
-            ? "Opensky reopens itself and picks up where you were."
+            ? "Tellhand reopens itself and picks up where you were."
             : S.step === "access" && !all
               ? "Opening the second list."
               : "Taking you back.";
@@ -4907,7 +4708,6 @@
           menu();
         }
         places();
-        $("#win").classList.toggle("bright", id === "ready");
         if (id !== "practice") dock();
         if (id === "welcome") {
           S.perm = {};
@@ -4997,7 +4797,7 @@
             return V.listen();
           }
           $("#over").innerHTML =
-            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Opensky” would like to access the microphone.</b><p>Opensky listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
+            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Tellhand” would like to access the microphone.</b><p>Tellhand listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
         },
         nomic() {
           S.perm.mic = false;
@@ -5093,7 +4893,7 @@
             $("#nsw").classList.add("on");
             S.perm.mic = true;
             S.voice = true;
-            $("#ht").textContent = "Opensky can hear you";
+            $("#ht").textContent = "Tellhand can hear you";
             $("#hp").textContent = "Taking you back.";
             await sleep(1200);
             closeSys();
@@ -5337,7 +5137,7 @@
       $("#jump").innerHTML = STEPS.map(
         (s) => `<button data-s="${s[0]}">${s[1]}</button>`,
       ).join("");
-      /* Every screen in Opensky. DESIGN.md, the pictures and the tests are built from this list. */
+      /* Every screen in Tellhand. DESIGN.md, the pictures and the tests are built from this list. */
       const press = (q) => {
         const e = $(q);
         if (!e) throw Error("No " + q);
@@ -5376,7 +5176,7 @@
             [
               "welcome",
               "Welcome",
-              "Shows what Opensky does before asking for anything.",
+              "Shows what Tellhand does before asking for anything.",
               () => at("welcome"),
             ],
             [
@@ -5451,7 +5251,7 @@
             [
               "chatgpt",
               "ChatGPT: sign in",
-              "Opensky installs the connector, then opens the browser.",
+              "Tellhand installs the connector, then opens the browser.",
               async () => {
                 at("ai");
                 A.chatgpt();
@@ -5500,7 +5300,7 @@
                 A.local();
                 $("#view h1").textContent = "The download stopped";
                 $("#view .sub").textContent =
-                  "The connection dropped. Opensky kept the first 1.1 GB and can carry on from there.";
+                  "The connection dropped. Tellhand kept the first 1.1 GB and can carry on from there.";
                 $("#d").className = "st no";
                 $("#p").style.width = "58%";
                 $("#dr").textContent = "1.1 of 1.9 GB";
@@ -5635,7 +5435,7 @@
             ],
             [
               "access-drag",
-              "Drag Opensky into the list",
+              "Drag Tellhand into the list",
               "A helper floats under System Settings.",
               () => {
                 at("access");
@@ -5750,7 +5550,7 @@
             [
               "bar-listening",
               "Listening",
-              "The ridge follows the voice.",
+              "The bars follow the voice.",
               () => mode("listen"),
             ],
             [
@@ -5762,7 +5562,7 @@
             [
               "bar-pointer",
               "Its own pointer",
-              "Opensky shows where it acts. Your mouse stays yours.",
+              "Tellhand shows where it acts. Your mouse stays yours.",
               async () => {
                 mode("work");
                 await cur($("#over1"), 0.5, 0.5);
@@ -5789,7 +5589,7 @@
             [
               "bar-recording",
               "Recording",
-              "The only red in Opensky.",
+              "The only red in Tellhand.",
               () => mode("rec"),
             ],
             [
@@ -5865,7 +5665,7 @@
             [
               "mark-label",
               "Pointer",
-              "Opensky’s own arrow. Never covers the target.",
+              "Tellhand’s own arrow. Never covers the target.",
               () => mode("label"),
             ],
             ["mark-box", "Box", "For an area.", () => mode("box")],
@@ -6084,7 +5884,7 @@
             [
               "menu-taskbar",
               "Windows taskbar menu",
-              "For people who keep Opensky on the taskbar.",
+              "For people who keep Tellhand on the taskbar.",
               () => mode("dockmenu"),
               "win",
             ],
@@ -6096,7 +5896,7 @@
             [
               "off-mic",
               "Pressed Don’t Allow",
-              "The Mac won’t ask again, so Opensky opens the switch.",
+              "The Mac won’t ask again, so Tellhand opens the switch.",
               () => {
                 at("voice");
                 press("[data-a=askmic]");
@@ -6107,7 +5907,7 @@
             [
               "off-mic-settings",
               "Microphone switch",
-              "Opensky notices and carries on.",
+              "Tellhand notices and carries on.",
               () => {
                 at("voice");
                 S.perm.mic = false;
@@ -6247,7 +6047,7 @@
             [
               "update-daily",
               "Automatic updates",
-              "Names GitHub before Opensky contacts it for the first time.",
+              "Names GitHub before Tellhand contacts it for the first time.",
               () => mode("checks"),
             ],
             [

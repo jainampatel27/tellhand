@@ -290,7 +290,7 @@ test("setup waits for the microphone's switch in Windows, then goes on by itself
   prefs.permissions = { mic: "test" };
   page.emit("prefs", { ...prefs });
   page.emit("go", "mic");
-  assert.equal(page.heading, "Let Opensky hear you");
+  assert.equal(page.heading, "Let Tellhand hear you");
   prefs.permissions = { mic: "settings" };
   await page.button.onclick();
   assert.equal(page.heading, "The microphone is off");
@@ -471,7 +471,7 @@ test("the Linux voice setup link opens the Whisper instructions", async () => {
   const target = main.match(/voiceGuide:\s*"([^"]+)"/)?.[1];
   assert.equal(
     target,
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/jainampatel27/tellhand/blob/main/docs/local.md#add-voice-with-whisper",
   );
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
   assert.match(guide, /^## Add voice with Whisper$/m);
@@ -807,10 +807,10 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     context.go("shortcut");
     assert.equal(context.heading, "Open it from the " + place, platform);
     context.go("ready");
-    assert.equal(context.heading, "Opensky is ready", platform);
+    assert.equal(context.heading, "Tellhand is ready", platform);
     assert(
       live.textContent.startsWith(
-        "Opensky is ready. Open it from the " +
+        "Tellhand is ready. Open it from the " +
           place +
           " whenever you need it.",
       ),
