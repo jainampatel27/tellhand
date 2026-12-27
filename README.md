@@ -4,7 +4,9 @@
 
 <p align="center">Tell your computer what to do, by voice or text. Free and open source, for macOS, Windows and Linux.</p>
 
-> **Built on [Opensky](https://github.com/saadkamal/opensky) by [Saad Kamal](https://github.com/saadkamal) and its contributors.** They made the app. Tellhand is an independent version of Opensky 0.9.18 with its own name, look and icon. It isn’t made or endorsed by the Opensky project or by OpenAI. If you want the original, with signed downloads, [get Opensky](https://github.com/saadkamal/opensky).
+> **Tellhand is a fork of [Opensky](https://github.com/saadkamal/opensky), created and owned by [@saadkamal](https://github.com/saadkamal) (Saad Kamal) with its [contributors](https://github.com/saadkamal/opensky/graphs/contributors).** They made the app. This fork is based on Opensky 0.9.18 and changes the name, look and icon. For the original, with signed downloads, [get Opensky](https://github.com/saadkamal/opensky).
+>
+> Opensky was inspired by [Skydive](https://openai.com/index/meet-skydive/), a product of [OpenAI](https://openai.com). Tellhand contains no Skydive code, and it isn’t made or endorsed by OpenAI or the Opensky project.
 
 <p align="center"><img src="docs/screenshots/setup-welcome.png" width="560" alt="The first setup screen: Your computer, by voice"></p>
 
@@ -115,6 +117,11 @@ Tellhand has no account, server or analytics of its own. With an online AI, your
 
 ## Credits and license
 
-Tellhand is based on [Opensky](https://github.com/saadkamal/opensky), copyright 2026 Saad Kamal and Opensky contributors. Both are under the [MIT license](LICENSE), and Opensky’s full history is kept in this repository.
+| Project | Who made it | How it relates to Tellhand |
+| --- | --- | --- |
+| [Opensky](https://github.com/saadkamal/opensky) | [@saadkamal](https://github.com/saadkamal) and [contributors](https://github.com/saadkamal/opensky/graphs/contributors) | The original app. Tellhand is a fork of it and uses its code |
+| [Skydive](https://openai.com/index/meet-skydive/) | [OpenAI](https://openai.com) | The product that inspired Opensky. None of its code is used here |
+
+Opensky is copyright 2026 Saad Kamal and Opensky contributors. Both Opensky and Tellhand are under the [MIT license](LICENSE), and Opensky’s history up to this fork is kept in this repository. Skydive and ChatGPT are OpenAI’s products and names.
 
 It includes [whisper.cpp](https://github.com/ggml-org/whisper.cpp), [llama.cpp](https://github.com/ggml-org/llama.cpp), [Tesseract](https://github.com/robertknight/tesseract-wasm) and [Electron](https://www.electronjs.org), each under its own license. AI services and models have their own terms.
