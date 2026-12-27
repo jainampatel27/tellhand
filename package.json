@@ -4,7 +4,7 @@
   "version": "0.9.18",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "Tellhand contributors, based on Opensky by Saad Kamal and Opensky contributors",
+  "author": "Saad Kamal and Opensky contributors and Tellhand contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
