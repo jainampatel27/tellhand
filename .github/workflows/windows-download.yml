@@ -1,0 +1,62 @@
+name: Windows download
+# Builds, installs and starts the Windows app. It has no access to releases.
+# The maintainer checks the result and adds the files to a release by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-download-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Installer · windows-latest
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check package sources and install hooks before installation
+        run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - name: Build the installer and the ZIP
+        run: npm run dist -- --win nsis zip --x64 --publish never
+      - name: Recognize speech with the packaged program
+        run: npm run test:whisper -- dist/win-unpacked/resources/whisper
+      - name: Start the local AI program
+        run: npm run test:llama -- dist/win-unpacked/resources/llama
+      - name: Install Tellhand, compare its code and start it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = node -p "require('./package.json').version"
+          $setup = "dist/Tellhand-$version-win-x64-Setup.exe"
+          $root = Join-Path $env:RUNNER_TEMP 'Tellhand'
+          $install = Start-Process $setup -ArgumentList '/S', "/D=$root" -Wait -PassThru
+          if ($install.ExitCode) { throw "Setup failed ($($install.ExitCode))" }
+          Get-Process Tellhand -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 2
+          node scripts/verify-package.js (Join-Path $root 'resources') "v$version"
+          if ($LASTEXITCODE) { throw 'The installed app does not match the source.' }
+          ./scripts/test-windows-launch.ps1 -Root $root
+      - name: List checksums
+        shell: bash
+        run: |
+          mkdir download
+          cp dist/Tellhand-*-win-x64-Setup.exe dist/Tellhand-*-win-x64.zip download/
+          cd download && sha256sum * | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tellhand-windows
+          path: download/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
