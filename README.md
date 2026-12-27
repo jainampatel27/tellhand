@@ -24,9 +24,19 @@ Say or type what you want. Tellhand opens apps, points to buttons, clicks, scrol
   <img src="docs/screenshots/bar-reply.png" width="300" alt="An answer in the bar">
 </p>
 
-## Build it
+## Download
 
-There are no ready-made downloads yet, so you build Tellhand from source.
+**[Download Tellhand for Mac](https://github.com/jainampatel27/tellhand/releases/download/v0.9.18/Tellhand-0.9.18-mac-arm64.dmg)** (183 MB). You need a Mac with Apple silicon (M1 or later) and macOS 13 or later.
+
+1. Open the downloaded file and drag Tellhand to **Applications**.
+2. Open Tellhand. macOS says it can’t check the app, because it isn’t signed with an Apple developer certificate. Close that message.
+3. Open **System Settings → Privacy & Security**, scroll down and choose **Open Anyway** next to Tellhand. You only do this once for each version.
+
+Only do this for a copy from [this project’s releases](https://github.com/jainampatel27/tellhand/releases). You can compare it with `SHA256SUMS` there. New versions don’t install themselves, so download them again.
+
+There’s no download for Windows, Linux or Intel Macs yet. Build Tellhand from source there.
+
+## Build it
 
 **You need**
 

@@ -25,6 +25,8 @@ For the tray icon, your desktop needs a status notifier host. To save an API key
 
 ## 2. Install Tellhand
 
+Tellhand has no Linux download yet. [Build it from source](../README.md#build-it) for now. Once a release includes Linux files, follow these steps.
+
 Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [Tellhand 0.9.18](https://github.com/jainampatel27/tellhand/releases/tag/v0.9.18). From your downloads folder, verify the file you downloaded.
 
 ```sh
